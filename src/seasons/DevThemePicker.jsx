@@ -3,6 +3,18 @@ import { ALL, EVENTS } from "./calendar";
 // Selector para probar los temas mientras se desarrolla. Solo se monta con `npm run dev`
 // (ver App.jsx); en la web publicada no existe. Cambia ?tema= o ?fecha= y recarga.
 
+// "31/12/2026" -> "2026-12-31"; vacío -> "" (vuelve a la fecha real); inválido -> null.
+const toIso = (v) => {
+  if (!v) return "";
+  const m = v.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  if (!m) return null;
+  const [d, mo, y] = [+m[1], +m[2], +m[3]];
+  const date = new Date(y, mo - 1, d);
+  if (date.getMonth() !== mo - 1 || date.getDate() !== d) return null; // p. ej. 31/02
+  return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+};
+const toEs = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+
 const label = (t) => (typeof t.badge === "function" ? t.badge(new Date()) : t.badge).es;
 
 export default function DevThemePicker() {
@@ -29,7 +41,21 @@ export default function DevThemePicker() {
           {ALL.filter((t) => !EVENTS.includes(t)).map((t) => <option key={t.id} value={t.id}>{label(t)}</option>)}
         </optgroup>
       </select>
-      <input type="date" value={q.get("fecha") || ""} onChange={(e) => go("fecha", e.target.value)} title="Probar una fecha" />
+      {/* La fecha se escribe como dd/mm/aaaa y se aplica con Enter o "Ir". */}
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        const v = toIso(new FormData(e.currentTarget).get("fecha").trim());
+        if (v !== null) go("fecha", v);
+        else e.currentTarget.elements.fecha.setCustomValidity("Usa dd/mm/aaaa");
+        e.currentTarget.reportValidity();
+      }}>
+        <input
+          name="fecha" defaultValue={toEs(q.get("fecha"))} placeholder="dd/mm/aaaa" size="10"
+          inputMode="numeric" autoComplete="off" title="Probar una fecha (dd/mm/aaaa)"
+          onInput={(e) => e.currentTarget.setCustomValidity("")}
+        />
+        <button type="submit">Ir</button>
+      </form>
     </div>
   );
 }

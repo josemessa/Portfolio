@@ -88,9 +88,10 @@ export const EVENTS = [
   {
     id: "inocentes", match: onDay(12, 28), icon: "MaskHappy",
     accent: ["#ff6b3d", "#ec5a2b"],
+    // Solo monigotes de papel (sin nada navideño, aunque caiga en plenas fiestas).
     fx: [
-      { kind: "snow", colors: ["#ffffff", "#e8f4ff"], colorsLight: ["#b9c6d6", "#c9d6e6"], count: 45 },
-      { kind: "shapes", shapes: [["doll", 4], ["cane", 1], ["hat", 1]], size: [26, 42], count: 12 },
+      { kind: "shapes", shapes: [["doll", 1]], size: [18, 28], speed: [30, 55], count: 14 },
+      { kind: "shapes", shapes: [["doll", 1]], size: [36, 54], speed: [18, 32], count: 8 },
     ],
     badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
     info: { es: "En España, el 28 de diciembre es el día de las bromas, como el April Fools'. La tradición es pegar monigotes de papel en la espalda de la gente.", en: "In Spain, December 28th is the day for pranks, like April Fools'. The tradition is to stick paper dolls on people's backs." },
