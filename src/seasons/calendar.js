@@ -8,6 +8,7 @@
 //           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
 //   badge   texto de la etiqueta { es, en }
+//   name    (días con ...weekOf) nombre con artículo para anunciarlo desde el lunes
 //           (fx y badge también pueden ser una función de la fecha, ver Nochevieja)
 //   info    (opcional) explicación que se abre al pulsar la etiqueta { es, en }
 //   stamp   (opcional) texto del sello del expediente en "Sobre mí"
@@ -48,11 +49,22 @@ function feria(date) {
   return between(date, addDays(start, -1), addDays(start, 7));
 }
 
+// Días señalados que se anuncian toda la semana: del lunes hasta el propio día.
+// `day(año)` da la fecha del evento. El día exacto gana a todo; los días previos
+// solo se muestran si no hay otro evento (ver themeFor) y cambian el texto (ver soon).
+const weekOf = (m, d) => {
+  const day = typeof m === "function" ? m : (y) => ymd(y, m, d);
+  return { day, match: (date) => date.getTime() === day(date.getFullYear()).getTime() };
+};
+const monday = (date) => addDays(date, -((date.getDay() + 6) % 7));
+const previewing = (theme, date) => {
+  if (!theme.day) return false;
+  const day = theme.day(date.getFullYear());
+  return date < day && date >= monday(day);
+};
+
 // Día del Programador: día 256 del año (13 de septiembre, 12 en bisiestos).
-function programmer(date) {
-  const y = date.getFullYear();
-  return date.getTime() === ymd(y, 1, 256).getTime();
-}
+const programmerDay = (y) => ymd(y, 1, 256);
 
 // Carnaval de Málaga: del sábado 57 días antes de Pascua al domingo 49 días antes
 // (cuadra con 2025: 22 feb - 2 mar, y 2026: 7 - 15 feb).
@@ -111,7 +123,8 @@ export const EVENTS = [
     stamp: { es: "Año nuevo", en: "New year" },
   },
   {
-    id: "sanvalentin", match: onDay(2, 14), icon: "Heart",
+    id: "sanvalentin", ...weekOf(2, 14),
+    name: { es: "San Valentín", en: "Valentine's Day" }, icon: "Heart",
     accent: ["#ff5c8a", "#d63a6a"],
     fx: [
       { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 16 },
@@ -120,27 +133,31 @@ export const EVENTS = [
     badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
   },
   {
-    id: "andalucia", match: onDay(2, 28), icon: "Flag",
+    id: "andalucia", ...weekOf(2, 28),
+    name: { es: "el Día de Andalucía", en: "Andalusia Day" }, icon: "Flag",
     accent: ["#2ecc71", "#138a48"],
     fx: { kind: "confetti", colors: ["#2ecc71", "#ffffff", "#138a48"], colorsLight: ["#2ecc71", "#138a48", "#a7e9c3"], count: 55 },
     badge: { es: "Feliz Día de Andalucía", en: "Happy Andalusia Day" },
     info: { es: "Fiesta de Andalucía: recuerda el referéndum de autonomía del 28 de febrero de 1980.", en: "Andalusia's regional day, marking the autonomy referendum of 28 February 1980." },
   },
   {
-    id: "8m", match: onDay(3, 8), icon: "FlowerTulip",
+    id: "8m", ...weekOf(3, 8),
+    name: { es: "el 8M, Día Internacional de la Mujer", en: "International Women's Day (8M)" }, icon: "FlowerTulip",
     accent: ["#b57bff", "#8a4fe0"],
     fx: { kind: "petals", colors: ["#b57bff", "#d9b8ff", "#8a4fe0"], count: 30 },
     badge: { es: "8M · Día Internacional de la Mujer", en: "8M · International Women's Day" },
   },
   {
-    id: "pi", match: onDay(3, 14), icon: "Pi",
+    id: "pi", ...weekOf(3, 14),
+    name: { es: "el Día de π", en: "Pi Day" }, icon: "Pi",
     accent: ["#4fc3f7", "#1a7fc0"],
     fx: { kind: "glyphs", chars: "3.14159265358979323846264338327950288419716939937510π", colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 40 },
     badge: { es: "Día de π · 3,14159…", en: "Pi Day · 3.14159…" },
     info: { es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π.", en: "March 14th is written 3/14, like the first digits of π." },
   },
   {
-    id: "libro", match: onDay(4, 23), icon: "BookOpen",
+    id: "libro", ...weekOf(4, 23),
+    name: { es: "el Día del Libro", en: "World Book Day" }, icon: "BookOpen",
     accent: ["#e8b04a", "#9a6512"],
     fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
     badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
@@ -148,7 +165,8 @@ export const EVENTS = [
     stamp: { es: "Caso literario", en: "Literary case" },
   },
   {
-    id: "friki", match: onDay(5, 25), icon: "GameController",
+    id: "friki", ...weekOf(5, 25),
+    name: { es: "el Día del Orgullo Friki", en: "Geek Pride Day" }, icon: "GameController",
     accent: ["#4cff9a", "#0f9d58"],
     fx: [
       // Piezas de bloques cayendo rectas, más alguna moneda y corazón de 8 bits.
@@ -160,13 +178,15 @@ export const EVENTS = [
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
   },
   {
-    id: "orgullo", match: onDay(6, 28), icon: "Rainbow",
+    id: "orgullo", ...weekOf(6, 28),
+    name: { es: "el Orgullo LGTBIQ+", en: "Pride Day" }, icon: "Rainbow",
     accent: ["#ff5fa2", "#d6337a"],
     fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
     badge: { es: "Orgullo LGTBIQ+", en: "Pride" },
   },
   {
-    id: "programador", match: programmer, icon: "Code",
+    id: "programador", ...weekOf(programmerDay),
+    name: { es: "el Día del Programador", en: "Programmers' Day" }, icon: "Code",
     accent: ["#39d98a", "#0f8a50"],
     fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
     badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
@@ -369,7 +389,32 @@ export const SEASONS = [
 export const ALL = [...EVENTS, ...SEASONS];
 
 export function themeFor(date) {
-  return EVENTS.find((e) => e.match(date)) || SEASONS.find((s) => s.match(date)) || SEASONS[0];
+  return EVENTS.find((e) => e.match(date))
+    || EVENTS.find((e) => previewing(e, date)) // semana previa de un día señalado
+    || SEASONS.find((s) => s.match(date)) || SEASONS[0];
+}
+
+// Textos de los días previos: "Este jueves es el Día del Orgullo Friki".
+function soon(theme, date) {
+  const day = theme.day(date.getFullYear());
+  const fmt = (lang, opts) => new Intl.DateTimeFormat(lang, opts).format(day);
+  const wd = { es: fmt("es-ES", { weekday: "long" }), en: fmt("en-GB", { weekday: "long" }) };
+  const full = {
+    es: fmt("es-ES", { weekday: "long", day: "numeric", month: "long" }).replace(",", ""),
+    en: fmt("en-GB", { weekday: "long", day: "numeric", month: "long" }),
+  };
+  const tomorrow = addDays(date, 1).getTime() === day.getTime();
+  const { es, en } = theme.name;
+  return {
+    ...theme,
+    badge: tomorrow
+      ? { es: `Mañana es ${es}`, en: `Tomorrow is ${en}` }
+      : { es: `Este ${wd.es} es ${es}`, en: `This ${wd.en} is ${en}` },
+    info: {
+      es: `Esta semana se celebra ${es}: será el ${full.es}.`,
+      en: `${en} is this week, on ${full.en}.`,
+    },
+  };
 }
 
 // Tema activo, con prueba manual por URL: ?tema=<id> o ?fecha=AAAA-MM-DD
@@ -382,7 +427,8 @@ export function currentTheme(now = new Date()) {
     const f = q.get("fecha")?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (f) date = ymd(+f[1], +f[2], +f[3]);
   } catch { /* sin window */ }
-  const theme = forced || themeFor(date);
+  let theme = forced || themeFor(date);
+  if (previewing(theme, date)) theme = soon(theme, date);
   // Campos que dependen de la fecha (p. ej. el año en Nochevieja).
   const at = (v) => (typeof v === "function" ? v(date) : v);
   return { ...theme, fx: at(theme.fx), badge: at(theme.badge) };
