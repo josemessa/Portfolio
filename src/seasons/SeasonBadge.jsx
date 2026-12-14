@@ -7,6 +7,7 @@ const ICONS = {
   Champagne: () => import("@phosphor-icons/react/dist/csr/Champagne"),
   Flag: () => import("@phosphor-icons/react/dist/csr/Flag"),
   Pi: () => import("@phosphor-icons/react/dist/csr/Pi"),
+  BookOpen: () => import("@phosphor-icons/react/dist/csr/BookOpen"),
   GameController: () => import("@phosphor-icons/react/dist/csr/GameController"),
   Code: () => import("@phosphor-icons/react/dist/csr/Code"),
   TreeEvergreen: () => import("@phosphor-icons/react/dist/csr/TreeEvergreen"),

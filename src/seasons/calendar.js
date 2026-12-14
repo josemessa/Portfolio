@@ -164,6 +164,18 @@ export const EVENTS = [
     },
   },
   {
+    id: "libro", ...weekOf(4, 23),
+    name: { es: "el Día del Libro", en: "World Book Day" }, icon: "BookOpen",
+    accent: ["#e8b04a", "#9a6512"],
+    fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
+    badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
+    info: {
+      es: "El 23 de abril es el Día Internacional del Libro, elegido por la UNESCO en 1995 porque es la fecha con la que se recuerda la muerte de Cervantes y de Shakespeare, en 1616. Y la novela negra es una de mis aficiones.",
+      en: "April 23rd is World Book Day, chosen by UNESCO in 1995 because it's the date that commemorates the deaths of Cervantes and Shakespeare in 1616. And crime fiction is one of my favourite things.",
+    },
+    stamp: { es: "Caso literario", en: "Literary case" },
+  },
+  {
     id: "friki", ...weekOf(5, 25),
     name: { es: "el Día del Orgullo Friki", en: "Geek Pride Day" }, icon: "GameController",
     accent: ["#4cff9a", "#0f9d58"],
