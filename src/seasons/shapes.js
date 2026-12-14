@@ -552,5 +552,26 @@ export const SHAPES = {
     ctx.fillStyle = "rgb(255 255 255 / .55)";
     for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) ctx.fillRect(-s * 0.12 + c * s * 0.14, -s * 0.28 + r * s * 0.14, s * 0.09, s * 0.09);
   },
+
+  // Libro abierto: tapas de color, páginas blancas y unas líneas de texto.
+  book(ctx, s, light, p) {
+    const w = s * 0.46, h = s * 0.34;
+    ctx.fillStyle = p.color || "#9a6512";
+    ctx.beginPath(); ctx.moveTo(0, -h + s * 0.04); ctx.quadraticCurveTo(-w * 0.5, -h - s * 0.06, -w - s * 0.04, -h + s * 0.02);
+    ctx.lineTo(-w - s * 0.04, h + s * 0.06); ctx.quadraticCurveTo(-w * 0.5, h - s * 0.02, 0, h + s * 0.08);
+    ctx.quadraticCurveTo(w * 0.5, h - s * 0.02, w + s * 0.04, h + s * 0.06); ctx.lineTo(w + s * 0.04, -h + s * 0.02);
+    ctx.quadraticCurveTo(w * 0.5, -h - s * 0.06, 0, -h + s * 0.04); ctx.closePath(); ctx.fill();
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(0, -h + s * 0.06);
+      ctx.quadraticCurveTo(side * w * 0.5, -h - s * 0.04, side * w, -h); ctx.lineTo(side * w, h);
+      ctx.quadraticCurveTo(side * w * 0.5, h - s * 0.06, 0, h + s * 0.03); ctx.closePath();
+      paper(ctx, light, "#faf6ec");
+      ctx.strokeStyle = "rgb(0 0 0 / .22)"; ctx.lineWidth = Math.max(1, s * 0.025);
+      for (let i = 0; i < 4; i++) {
+        const y = -h * 0.55 + i * h * 0.4;
+        ctx.beginPath(); ctx.moveTo(side * w * 0.18, y); ctx.lineTo(side * w * (i === 3 ? 0.55 : 0.82), y); ctx.stroke();
+      }
+    }
+  },
 };
 

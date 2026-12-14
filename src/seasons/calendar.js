@@ -167,7 +167,11 @@ export const EVENTS = [
     id: "libro", ...weekOf(4, 23),
     name: { es: "el Día del Libro", en: "World Book Day" }, icon: "BookOpen",
     accent: ["#e8b04a", "#9a6512"],
-    fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
+    fx: [
+      { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 22 },
+      // Libros abiertos de colores y alguna lupa de detective (por la novela negra).
+      { kind: "shapes", shapes: [["book", 3], ["magnifier", 1]], colors: ["#9a6512", "#b23a48", "#2f5d8a", "#2e7d4f", "#1a1a1f"], size: [30, 46], count: 12 },
+    ],
     badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
     info: {
       es: "El 23 de abril es el Día Internacional del Libro, elegido por la UNESCO en 1995 porque es la fecha con la que se recuerda la muerte de Cervantes y de Shakespeare, en 1616. Y la novela negra es una de mis aficiones.",
