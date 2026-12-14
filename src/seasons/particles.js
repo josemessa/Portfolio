@@ -140,7 +140,6 @@ export const KINDS = {
     },
   },
 
-  // Píxeles que caen a saltos, como en un juego de 8 bits.
   // Estrellas fijas que titilan y, de vez en cuando, una estrella fugaz.
   stars: {
     spawn(w, h, first, colors) {
