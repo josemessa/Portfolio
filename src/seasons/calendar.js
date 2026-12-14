@@ -8,6 +8,7 @@
 //           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
 //   badge   texto de la etiqueta { es, en }
+//   info    (opcional) explicación que se abre al pulsar la etiqueta { es, en }
 //   stamp   (opcional) texto del sello del expediente en "Sobre mí"
 //
 // Para probar un tema: ?tema=halloween   o una fecha: ?fecha=2026-10-30
@@ -88,6 +89,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["doll", 4], ["cane", 1], ["hat", 1]], size: [26, 42], count: 12 },
     ],
     badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
+    info: { es: "En España, el 28 de diciembre es el día de las bromas, como el April Fools'. La tradición es pegar monigotes de papel en la espalda de la gente.", en: "In Spain, December 28th is the day for pranks, like April Fools'. The tradition is to stick paper dolls on people's backs." },
     stamp: { es: "¡Inocente!", en: "Gotcha!" },
   },
   {
@@ -98,6 +100,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["grapes", 3], ["star", 1]], count: 10 },
     ],
     badge: { es: "Feliz año nuevo", en: "Happy new year" },
+    info: { es: "En España se toman doce uvas, una por cada campanada de medianoche, para tener suerte el año nuevo.", en: "In Spain we eat twelve grapes, one per midnight chime, for luck in the new year." },
     stamp: { es: "Año nuevo", en: "New year" },
   },
   {
@@ -114,6 +117,7 @@ export const EVENTS = [
     accent: ["#2ecc71", "#138a48"],
     fx: { kind: "confetti", colors: ["#2ecc71", "#ffffff", "#138a48"], colorsLight: ["#2ecc71", "#138a48", "#a7e9c3"], count: 55 },
     badge: { es: "Feliz Día de Andalucía", en: "Happy Andalusia Day" },
+    info: { es: "Fiesta de Andalucía: recuerda el referéndum de autonomía del 28 de febrero de 1980.", en: "Andalusia's regional day, marking the autonomy referendum of 28 February 1980." },
   },
   {
     id: "8m", match: onDay(3, 8), icon: "FlowerTulip",
@@ -126,12 +130,14 @@ export const EVENTS = [
     accent: ["#4fc3f7", "#1a7fc0"],
     fx: { kind: "glyphs", chars: "3.14159265358979323846264338327950288419716939937510π", colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 40 },
     badge: { es: "Día de π · 3,14159…", en: "Pi Day · 3.14159…" },
+    info: { es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π.", en: "March 14th is written 3/14, like the first digits of π." },
   },
   {
     id: "libro", match: onDay(4, 23), icon: "BookOpen",
     accent: ["#e8b04a", "#9a6512"],
     fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
     badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
+    info: { es: "El 23 de abril es el Día Internacional del Libro. Y la novela negra es una de mis aficiones.", en: "April 23rd is World Book Day. And crime fiction is one of my favourite things." },
     stamp: { es: "Caso literario", en: "Literary case" },
   },
   {
@@ -142,6 +148,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["coin", 2], ["pixelheart", 2]], size: [20, 30], count: 12 },
     ],
     badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
+    info: { es: "Un día para celebrar los videojuegos, el cómic y la ciencia ficción. Nació en España en 2006.", en: "A day to celebrate video games, comics and sci-fi. It started in Spain in 2006." },
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
   },
   {
@@ -155,6 +162,7 @@ export const EVENTS = [
     accent: ["#39d98a", "#0f8a50"],
     fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
     badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
+    info: { es: "Se celebra el día 256 del año porque 256 es el número de valores distintos que caben en un byte (8 bits).", en: "It falls on day 256 of the year because that's how many different values fit in one byte (8 bits)." },
     stamp: { es: "0x100", en: "0x100" },
   },
 
@@ -167,6 +175,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
     ],
     badge: { es: "Mundial 2030 · esta vez también en casa", en: "World Cup 2030 · partly at home this time" },
+    info: { es: "El Mundial 2030 se juega en España, Portugal y Marruecos, con partidos en Sudamérica por el centenario del torneo.", en: "The 2030 World Cup is hosted by Spain, Portugal and Morocco, with games in South America for the tournament's centenary." },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
@@ -217,6 +226,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["clapper", 2], ["star", 1]], size: [24, 38], count: 10 },
     ],
     badge: { es: "Festival de Cine de Málaga", en: "Málaga Film Festival" },
+    info: { es: "El festival de cine en español de Málaga, cada año a finales de invierno.", en: "Málaga's Spanish-language film festival, every year at the end of winter." },
     stamp: { es: "Caso de película", en: "Movie case" },
   },
   {
@@ -227,6 +237,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 12 },
     ],
     badge: { es: "Semana de la Gamescom", en: "Gamescom week" },
+    info: { es: "La gran feria de videojuegos de Europa, que se celebra cada agosto en Colonia (Alemania).", en: "Europe's biggest video game fair, held every August in Cologne, Germany." },
     stamp: { es: "Pulsa start", en: "Press start" },
   },
   {
@@ -237,6 +248,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["magnifier", 2], ["fedora", 2]], size: [24, 38], count: 10 },
     ],
     badge: { es: "Semana Negra de Gijón · temporada de novela negra", en: "Gijón Black Week · crime fiction season" },
+    info: { es: "Festival de novela negra que se celebra cada julio en Gijón. La novela negra es una de mis aficiones.", en: "A crime fiction festival held every July in Gijón. Crime fiction is one of my favourite things." },
     stamp: { es: "Semana negra", en: "Black week" },
   },
   {
@@ -248,6 +260,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["star", 1], ["tree", 1]], size: [22, 34], count: 8 },
     ],
     badge: { es: "Advent of Code · un puzzle al día hasta el 12", en: "Advent of Code · one puzzle a day until the 12th" },
+    info: { es: "Un calendario de adviento para programadores: cada día se desbloquea un puzzle de código, y cada uno resuelto da estrellas.", en: "An advent calendar for programmers: a coding puzzle unlocks every day, and each one you solve earns stars." },
     stamp: { es: "Puzzle resuelto", en: "Puzzle solved" },
   },
 
@@ -280,6 +293,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["lantern", 2], ["fan", 1]], colors: ["#ff4f6d", "#2ecc71", "#f5c542", "#4fc3f7"], size: [26, 42], count: 12 },
     ],
     badge: { es: "¡Feria de Málaga!", en: "Málaga Fair!" },
+    info: { es: "Una semana de fiesta en agosto: casetas, flamenco, farolillos y abanicos por todo Málaga.", en: "A week-long party in August: fair booths, flamenco, paper lanterns and fans all over Málaga." },
   },
   {
     id: "halloween", match: inRange(1024, 1031), icon: "Ghost",
@@ -299,6 +313,7 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["pixelheart", 1], ["coin", 1]], size: [18, 26], count: 6 },
     ],
     badge: { es: "Hacktoberfest · el mes del open source", en: "Hacktoberfest · open source month" },
+    info: { es: "Durante octubre, desarrolladores de todo el mundo contribuyen a proyectos de código abierto.", en: "Throughout October, developers all over the world contribute to open source projects." },
     stamp: { es: "PR aceptada", en: "PR merged" },
   },
 ];
@@ -339,6 +354,7 @@ export const SEASONS = [
       { kind: "shapes", shapes: [["flake", 3], ["crystal", 2], ["icicle", 1]], size: [22, 40], count: 16 },
     ],
     badge: { es: "En Málaga no nieva, pero aquí sí", en: "It never snows in Málaga. Here it does." },
+    info: { es: "Málaga tiene uno de los inviernos más suaves de Europa, así que la nieve la ponemos aquí.", en: "Málaga has one of the mildest winters in Europe, so the snow happens here instead." },
   },
 ];
 

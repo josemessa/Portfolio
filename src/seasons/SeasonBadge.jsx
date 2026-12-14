@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { X } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { X, Info } from "@phosphor-icons/react";
 
 // Cada icono se descarga aparte y solo el del tema activo (importarlos todos sumaba ~90 KB).
 const ICONS = {
@@ -38,10 +38,26 @@ function useIcon(name) {
   return Icon;
 }
 
-// Etiqueta del evento sobre el saludo del hero. La X apaga la decoración;
-// apagada queda solo el icono, que la vuelve a encender.
+// Etiqueta del evento sobre el saludo del hero. Si el evento tiene "info", al pulsarla
+// se abre una explicación. La X apaga la decoración; apagada queda solo el icono,
+// que la vuelve a encender.
 export default function SeasonBadge({ theme, off, toggle, lang, t }) {
   const Icon = useIcon(theme.icon);
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+
+  // La explicación se cierra al pulsar fuera o con Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   const icon = (cls) =>
     Icon ? <Icon size={16} weight="duotone" className={cls} /> : <span className={`${cls} season-badge__ph`} />;
 
@@ -53,13 +69,33 @@ export default function SeasonBadge({ theme, off, toggle, lang, t }) {
     );
   }
 
+  const info = theme.info?.[lang];
+
   return (
-    <p className="season-badge">
-      {icon("season-badge__icon")}
-      <span>{theme.badge[lang]}</span>
+    <div className="season-badge" ref={box}>
+      {info ? (
+        <button
+          className="season-badge__main"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="season-info"
+        >
+          {icon("season-badge__icon")}
+          <span>{theme.badge[lang]}</span>
+          <Info size={14} weight="bold" className="season-badge__more" aria-hidden="true" />
+        </button>
+      ) : (
+        <span className="season-badge__main">
+          {icon("season-badge__icon")}
+          <span>{theme.badge[lang]}</span>
+        </span>
+      )}
       <button className="season-badge__close" onClick={toggle} aria-label={t.off} title={t.off}>
         <X size={12} weight="bold" />
       </button>
-    </p>
+      {info && (
+        <p id="season-info" className="season-badge__info" role="note" hidden={!open}>{info}</p>
+      )}
+    </div>
   );
 }

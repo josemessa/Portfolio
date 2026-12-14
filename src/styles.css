@@ -178,6 +178,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding-inline: var(--pa
 main { overflow-x: clip; } /* 100vw incluye la barra de scroll: evita el desplazamiento lateral */
 
 .season-badge {
+  position: relative;
   display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.4rem;
   padding: .35rem .45rem .35rem .8rem; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
@@ -185,6 +186,22 @@ main { overflow-x: clip; } /* 100vw incluye la barra de scroll: evita el desplaz
 }
 .season-badge__icon { color: var(--accent); flex: none; }
 .season-badge__ph { display: inline-block; width: 16px; height: 16px; }
+.season-badge__main {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left;
+}
+button.season-badge__main { cursor: pointer; }
+.season-badge__more { color: var(--muted); flex: none; transition: color .2s; }
+button.season-badge__main:hover .season-badge__more,
+button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var(--accent); }
+.season-badge__info {
+  position: absolute; top: calc(100% + .5rem); left: 0; z-index: 2;
+  width: max-content; max-width: min(36ch, calc(100vw - 2 * var(--pad)));
+  padding: .8rem 1rem; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  color: var(--muted); font-size: .88rem; line-height: 1.5;
+}
+.season-badge__info[hidden] { display: none; }
 .season-badge__close, .season-badge--off {
   display: inline-grid; place-items: center; border-radius: 999px; cursor: pointer;
   border: 0; background: transparent; color: var(--muted); transition: color .2s, background-color .2s;
