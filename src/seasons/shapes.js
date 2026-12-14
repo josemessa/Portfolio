@@ -1,4 +1,4 @@
-// Dibujos vectoriales para las partículas "shapes". Cada función pinta centrada en (0,0)
+// Dibujos vectoriales de la decoración de temporada. Cada función pinta centrada en (0,0)
 // con tamaño s (≈ alto total). `light` = tema claro: lo blanco lleva contorno para verse.
 
 const TAU = Math.PI * 2;
@@ -404,5 +404,16 @@ export const SHAPES = {
     ctx.fillRect(-s * 0.32, -s * 0.035, s * 0.16, s * 0.07); ctx.fillRect(-s * 0.275, -s * 0.08, s * 0.07, s * 0.16);
     ctx.fillStyle = "#ff4f6d"; circle(ctx, s * 0.24, -s * 0.04, s * 0.045); ctx.fill();
     ctx.fillStyle = "#4fc3f7"; circle(ctx, s * 0.33, s * 0.04, s * 0.045); ctx.fill();
+  },
+
+  // Arcoíris.
+  rainbow(ctx, s) {
+    const cols = ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"];
+    const w = s * 0.07;
+    ctx.lineWidth = w; ctx.lineCap = "butt";
+    cols.forEach((c, i) => {
+      ctx.strokeStyle = c;
+      ctx.beginPath(); ctx.arc(0, s * 0.25, s * 0.5 - w * (i + 0.5), Math.PI, TAU); ctx.stroke();
+    });
   },
 };
