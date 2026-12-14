@@ -4,9 +4,8 @@
 //
 // Cada tema define:
 //   accent  [oscuro, claro]  color de énfasis en cada modo
-//   art     dos o tres dibujos grandes para el hero y contacto (ver SeasonArt.jsx):
-//           "tree" (dibujo de shapes.js), ["fan", "#2ecc71"] (dibujo con su color)
-//           o { text: "π", font: "serif" | "mono", color: [oscuro, claro] }
+//   fx      animación de fondo: una capa o una lista de capas { kind, colors, count, ... }
+//           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
 //   badge   texto de la etiqueta { es, en }
 //   info    (opcional) explicación que se abre al pulsar la etiqueta { es, en }
@@ -85,7 +84,10 @@ export const EVENTS = [
   {
     id: "inocentes", match: onDay(12, 28), icon: "MaskHappy",
     accent: ["#ff6b3d", "#ec5a2b"],
-    art: ["doll", "hat", "doll"],
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#e8f4ff"], colorsLight: ["#b9c6d6", "#c9d6e6"], count: 45 },
+      { kind: "shapes", shapes: [["doll", 4], ["cane", 1], ["hat", 1]], size: [26, 42], count: 12 },
+    ],
     badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
     info: { es: "En España, el 28 de diciembre es el día de las bromas, como el April Fools'. La tradición es pegar monigotes de papel en la espalda de la gente.", en: "In Spain, December 28th is the day for pranks, like April Fools'. The tradition is to stick paper dolls on people's backs." },
     stamp: { es: "¡Inocente!", en: "Gotcha!" },
@@ -93,7 +95,10 @@ export const EVENTS = [
   {
     id: "nochevieja", match: inRange(1231, 101), icon: "Champagne",
     accent: ["#f5c542", "#a87b12"],
-    art: ["grapes", "star", "grapes"],
+    fx: [
+      { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], colorsLight: ["#d9a514", "#ff6b3d", "#2f74e8", "#e23a7a"], count: 3 },
+      { kind: "shapes", shapes: [["grapes", 3], ["star", 1]], count: 10 },
+    ],
     badge: { es: "Feliz año nuevo", en: "Happy new year" },
     info: { es: "En España se toman doce uvas, una por cada campanada de medianoche, para tener suerte el año nuevo.", en: "In Spain we eat twelve grapes, one per midnight chime, for luck in the new year." },
     stamp: { es: "Año nuevo", en: "New year" },
@@ -101,33 +106,36 @@ export const EVENTS = [
   {
     id: "sanvalentin", match: onDay(2, 14), icon: "Heart",
     accent: ["#ff5c8a", "#d63a6a"],
-    art: [["heart", "#ff3d6e"], ["heart", "#ff9bb8"], ["heart", "#ff5c8a"]],
+    fx: [
+      { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 16 },
+      { kind: "shapes", shapes: [["heart", 1]], colors: ["#ff5c8a", "#ff3d6e", "#ff9bb8"], size: [20, 32], count: 10 },
+    ],
     badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
   },
   {
     id: "andalucia", match: onDay(2, 28), icon: "Flag",
     accent: ["#2ecc71", "#138a48"],
-    art: [["fan", "#2ecc71"], "sun", ["fan", "#138a48"]],
+    fx: { kind: "confetti", colors: ["#2ecc71", "#ffffff", "#138a48"], colorsLight: ["#2ecc71", "#138a48", "#a7e9c3"], count: 55 },
     badge: { es: "Feliz Día de Andalucía", en: "Happy Andalusia Day" },
     info: { es: "Fiesta de Andalucía: recuerda el referéndum de autonomía del 28 de febrero de 1980.", en: "Andalusia's regional day, marking the autonomy referendum of 28 February 1980." },
   },
   {
     id: "8m", match: onDay(3, 8), icon: "FlowerTulip",
     accent: ["#b57bff", "#8a4fe0"],
-    art: [["flower", "#b57bff"], ["flower", "#d9b8ff"], ["flower", "#8a4fe0"]],
+    fx: { kind: "petals", colors: ["#b57bff", "#d9b8ff", "#8a4fe0"], count: 30 },
     badge: { es: "8M · Día Internacional de la Mujer", en: "8M · International Women's Day" },
   },
   {
     id: "pi", match: onDay(3, 14), icon: "Pi",
     accent: ["#4fc3f7", "#1a7fc0"],
-    art: [{ text: "π", font: "serif", color: ["#4fc3f7", "#1a7fc0"] }, { text: "3,14", font: "mono", color: ["#9fdcfb", "#5aa9da"] }, { text: "∞", font: "serif", color: ["#4fc3f7", "#1a7fc0"] }],
+    fx: { kind: "glyphs", chars: "3.14159265358979323846264338327950288419716939937510π", colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 40 },
     badge: { es: "Día de π · 3,14159…", en: "Pi Day · 3.14159…" },
     info: { es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π.", en: "March 14th is written 3/14, like the first digits of π." },
   },
   {
     id: "libro", match: onDay(4, 23), icon: "BookOpen",
     accent: ["#e8b04a", "#9a6512"],
-    art: ["magnifier", { text: "¿?", font: "serif", color: ["#e8b04a", "#9a6512"] }, "fedora"],
+    fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
     badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
     info: { es: "El 23 de abril es el Día Internacional del Libro. Y la novela negra es una de mis aficiones.", en: "April 23rd is World Book Day. And crime fiction is one of my favourite things." },
     stamp: { es: "Caso literario", en: "Literary case" },
@@ -135,7 +143,10 @@ export const EVENTS = [
   {
     id: "friki", match: onDay(5, 25), icon: "GameController",
     accent: ["#4cff9a", "#0f9d58"],
-    art: ["gamepad", "pixelheart", "coin"],
+    fx: [
+      { kind: "pixels", colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542"], count: 26 },
+      { kind: "shapes", shapes: [["coin", 2], ["pixelheart", 2]], size: [20, 30], count: 12 },
+    ],
     badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
     info: { es: "Un día para celebrar los videojuegos, el cómic y la ciencia ficción. Nació en España en 2006.", en: "A day to celebrate video games, comics and sci-fi. It started in Spain in 2006." },
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
@@ -143,13 +154,13 @@ export const EVENTS = [
   {
     id: "orgullo", match: onDay(6, 28), icon: "Rainbow",
     accent: ["#ff5fa2", "#d6337a"],
-    art: ["rainbow", ["heart", "#e40303"], "rainbow"],
+    fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
     badge: { es: "Orgullo LGTBIQ+", en: "Pride" },
   },
   {
     id: "programador", match: programmer, icon: "Code",
     accent: ["#39d98a", "#0f8a50"],
-    art: [{ text: "{ }", font: "mono", color: ["#39d98a", "#0f8a50"] }, { text: "0x100", font: "mono", color: ["#7cc9a2", "#1f7a4d"] }, { text: "</>", font: "mono", color: ["#39d98a", "#0f8a50"] }],
+    fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
     badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
     info: { es: "Se celebra el día 256 del año porque 256 es el número de valores distintos que caben en un byte (8 bits).", en: "It falls on day 256 of the year because that's how many different values fit in one byte (8 bits)." },
     stamp: { es: "0x100", en: "0x100" },
@@ -159,7 +170,10 @@ export const EVENTS = [
   {
     id: "mundial2030", match: dated({ 2030: ["06-08", "07-21"] }), icon: "SoccerBall",
     accent: ["#ff4d4d", "#cc2e2e"],
-    art: ["football", "trophy", "football"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
     badge: { es: "Mundial 2030 · esta vez también en casa", en: "World Cup 2030 · partly at home this time" },
     info: { es: "El Mundial 2030 se juega en España, Portugal y Marruecos, con partidos en Sudamérica por el centenario del torneo.", en: "The 2030 World Cup is hosted by Spain, Portugal and Morocco, with games in South America for the tournament's centenary." },
     stamp: { es: "Fuera de juego", en: "Offside" },
@@ -167,35 +181,50 @@ export const EVENTS = [
   {
     id: "eurocopa", match: dated({ 2028: ["06-09", "07-09"] }), icon: "SoccerBall",
     accent: ["#ff4d4d", "#cc2e2e"],
-    art: ["football", "trophy", "football"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
     badge: { es: "Eurocopa 2028", en: "Euro 2028" },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
     id: "mundialfemenino", match: dated({ 2027: ["06-24", "07-25"] }), icon: "SoccerBall",
     accent: ["#ff4d4d", "#cc2e2e"],
-    art: ["football", "trophy", "football"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
     badge: { es: "Mundial femenino 2027", en: "Women's World Cup 2027" },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
     id: "olimpiadas", match: dated({ 2028: ["07-14", "07-30"] }), icon: "Medal",
     accent: ["#f5c542", "#a87b12"],
-    art: [["medal", "#f5c542"], "trophy", ["medal", "#c9ccd3"]],
+    fx: [
+      { kind: "confetti", colors: ["#2f74e8", "#f5c542", "#1a1a1f", "#2ecc71", "#e63946"], colorsLight: ["#2f74e8", "#f5c542", "#2ecc71", "#e63946"], count: 30 },
+      { kind: "shapes", shapes: [["medal", 1]], colors: ["#f5c542", "#f5c542", "#c9ccd3", "#cd7f32"], size: [26, 40], count: 12 },
+    ],
     badge: { es: "Juegos Olímpicos de Los Ángeles 2028", en: "LA 2028 Olympic Games" },
     stamp: { es: "Récord", en: "Record" },
   },
   {
     id: "olimpiadasinvierno", match: dated({ 2030: ["02-01", "02-17"] }), icon: "Medal",
     accent: ["#7cc4ff", "#2b72c4"],
-    art: [["medal", "#f5c542"], "flake", ["medal", "#cd7f32"]],
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 35 },
+      { kind: "shapes", shapes: [["medal", 1], ["flake", 1]], colors: ["#f5c542", "#c9ccd3", "#cd7f32"], size: [24, 38], count: 12 },
+    ],
     badge: { es: "Juegos Olímpicos de Invierno 2030", en: "2030 Winter Olympics" },
     stamp: { es: "Récord", en: "Record" },
   },
   {
     id: "festivalcine", match: dated({ 2027: ["02-26", "03-07"] }), icon: "FilmSlate",
     accent: ["#ff6b3d", "#ec5a2b"],
-    art: ["clapper", "star", "clapper"],
+    fx: [
+      { kind: "stars", colors: ["#fff3c4", "#ffffff"], colorsLight: ["#c9a23a", "#9c7414"], count: 40 },
+      { kind: "shapes", shapes: [["clapper", 2], ["star", 1]], size: [24, 38], count: 10 },
+    ],
     badge: { es: "Festival de Cine de Málaga", en: "Málaga Film Festival" },
     info: { es: "El festival de cine en español de Málaga, cada año a finales de invierno.", en: "Málaga's Spanish-language film festival, every year at the end of winter." },
     stamp: { es: "Caso de película", en: "Movie case" },
@@ -203,7 +232,10 @@ export const EVENTS = [
   {
     id: "gamescom", match: dated({ 2027: ["08-25", "08-29"] }), icon: "GameController",
     accent: ["#4fc3f7", "#1a7fc0"],
-    art: [["gamepad", "#4f5bd5"], "coin", "pixelheart"],
+    fx: [
+      { kind: "pixels", colors: ["#4fc3f7", "#ff5c8a", "#4cff9a", "#f5c542"], count: 22 },
+      { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 12 },
+    ],
     badge: { es: "Semana de la Gamescom", en: "Gamescom week" },
     info: { es: "La gran feria de videojuegos de Europa, que se celebra cada agosto en Colonia (Alemania).", en: "Europe's biggest video game fair, held every August in Cologne, Germany." },
     stamp: { es: "Pulsa start", en: "Press start" },
@@ -211,7 +243,10 @@ export const EVENTS = [
   {
     id: "semananegra", match: semanaNegra, icon: "MagnifyingGlass",
     accent: ["#e8b04a", "#9a6512"],
-    art: ["magnifier", "fedora", { text: "?", font: "serif", color: ["#9b9ba4", "#595964"] }],
+    fx: [
+      { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#9b9ba4", "#e8b04a"], colorsLight: ["#595964", "#9a6512"], count: 26 },
+      { kind: "shapes", shapes: [["magnifier", 2], ["fedora", 2]], size: [24, 38], count: 10 },
+    ],
     badge: { es: "Semana Negra de Gijón · temporada de novela negra", en: "Gijón Black Week · crime fiction season" },
     info: { es: "Festival de novela negra que se celebra cada julio en Gijón. La novela negra es una de mis aficiones.", en: "A crime fiction festival held every July in Gijón. Crime fiction is one of my favourite things." },
     stamp: { es: "Semana negra", en: "Black week" },
@@ -219,7 +254,11 @@ export const EVENTS = [
   {
     id: "adventofcode", match: inRange(1201, 1212), icon: "Star",
     accent: ["#f5d142", "#9c7a00"],
-    art: ["star", { text: "{ }", font: "mono", color: ["#2ecc71", "#138a48"] }, "tree"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "*", scale: 1.8, alpha: 0.8, colors: ["#f5d142", "#ffe98a"], colorsLight: ["#b8930a", "#d9b42a"], count: 30 },
+      { kind: "glyphs", mono: true, chars: "{}[]()<>=;", scale: 1.4, alpha: 0.6, colors: ["#2ecc71", "#7ee0a3"], colorsLight: ["#138a48", "#2ecc71"], count: 22 },
+      { kind: "shapes", shapes: [["star", 1], ["tree", 1]], size: [22, 34], count: 8 },
+    ],
     badge: { es: "Advent of Code · un puzzle al día hasta el 12", en: "Advent of Code · one puzzle a day until the 12th" },
     info: { es: "Un calendario de adviento para programadores: cada día se desbloquea un puzzle de código, y cada uno resuelto da estrellas.", en: "An advent calendar for programmers: a coding puzzle unlocks every day, and each one you solve earns stars." },
     stamp: { es: "Puzzle resuelto", en: "Puzzle solved" },
@@ -229,35 +268,50 @@ export const EVENTS = [
   {
     id: "navidad", match: inRange(1220, 106), icon: "TreeEvergreen",
     accent: ["#ff4d4d", "#cc2e2e"],
-    art: ["tree", "hat", "cane"],
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#e8f4ff"], colorsLight: ["#b9c6d6", "#c9d6e6"], count: 70 },
+      { kind: "shapes", shapes: [["cane", 2], ["hat", 2], ["tree", 2], ["gift", 1], ["star", 1], ["flake", 2]], count: 16 },
+    ],
     badge: { es: "Felices fiestas", en: "Happy holidays" },
     stamp: { es: "Caso navideño", en: "Holiday case" },
   },
   {
     id: "carnaval", match: carnival, icon: "MaskHappy",
     accent: ["#b06bff", "#8a3ff0"],
-    art: [["mask", "#b06bff"], ["mask", "#f5c542"], ["mask", "#ff5c8a"]],
+    fx: [
+      { kind: "confetti", colors: ["#ff5c8a", "#f5c542", "#4fc3f7", "#4cff9a", "#b06bff"], count: 50 },
+      { kind: "shapes", shapes: [["mask", 1]], colors: ["#b06bff", "#ff5c8a", "#f5c542", "#4fc3f7"], size: [30, 46], count: 10 },
+    ],
     badge: { es: "¡Es Carnaval!", en: "It's Carnival!" },
     stamp: { es: "Caso disfrazado", en: "Undercover case" },
   },
   {
     id: "feria", match: feria, icon: "Fan",
     accent: ["#ff4f6d", "#d93250"],
-    art: [["lantern", "#ff4f6d"], ["fan", "#2ecc71"], ["lantern", "#f5c542"]],
+    fx: [
+      { kind: "confetti", colors: ["#ff4f6d", "#ffffff", "#f5c542", "#2ecc71"], colorsLight: ["#ff4f6d", "#f5c542", "#2ecc71", "#4fc3f7"], count: 40 },
+      { kind: "shapes", shapes: [["lantern", 2], ["fan", 1]], colors: ["#ff4f6d", "#2ecc71", "#f5c542", "#4fc3f7"], size: [26, 42], count: 12 },
+    ],
     badge: { es: "¡Feria de Málaga!", en: "Málaga Fair!" },
     info: { es: "Una semana de fiesta en agosto: casetas, flamenco, farolillos y abanicos por todo Málaga.", en: "A week-long party in August: fair booths, flamenco, paper lanterns and fans all over Málaga." },
   },
   {
     id: "halloween", match: inRange(1024, 1031), icon: "Ghost",
     accent: ["#ff7a1a", "#d9600a"],
-    art: ["pumpkin", "ghost", "ghost"],
+    fx: [
+      { kind: "bats", colors: ["#9a7bc4", "#6e5596"], colorsLight: ["#2a2233", "#3d3347"], count: 7 },
+      { kind: "shapes", shapes: [["pumpkin", 2], ["ghost", 2]], size: [26, 42], count: 12 },
+    ],
     badge: { es: "Semana de Halloween", en: "Halloween week" },
     stamp: { es: "Caso paranormal", en: "Paranormal case" },
   },
   {
     id: "hacktoberfest", match: inRange(1001, 1031), icon: "GitPullRequest",
     accent: ["#b06bff", "#7c3fe0"],
-    art: [{ text: "</>", font: "mono", color: ["#b06bff", "#7c3fe0"] }, "pixelheart", { text: "{ }", font: "mono", color: ["#ff8ae2", "#d63a9a"] }],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "{}<>/;=()[]+-", scale: 1.7, alpha: 0.7, colors: ["#b06bff", "#ff8ae2", "#7cc4ff"], colorsLight: ["#7c3fe0", "#d63a9a", "#2b72c4"], count: 45 },
+      { kind: "shapes", shapes: [["pixelheart", 1], ["coin", 1]], size: [18, 26], count: 6 },
+    ],
     badge: { es: "Hacktoberfest · el mes del open source", en: "Hacktoberfest · open source month" },
     info: { es: "Durante octubre, desarrolladores de todo el mundo contribuyen a proyectos de código abierto.", en: "Throughout October, developers all over the world contribute to open source projects." },
     stamp: { es: "PR aceptada", en: "PR merged" },
@@ -268,25 +322,37 @@ export const SEASONS = [
   {
     id: "primavera", match: inRange(320, 620), icon: "Flower",
     accent: ["#ff7a9a", "#d6456b"],
-    art: [["flower", "#ff9bb8"], ["butterfly", "#ffb347"], ["flower", "#c9a2ff"]],
+    fx: [
+      { kind: "petals", colors: ["#ffc2d4", "#ffffff", "#ff9bb8"], colorsLight: ["#ff9bb8", "#f7c6d4", "#e86a8f"], count: 14 },
+      { kind: "shapes", shapes: [["flower", 3], ["butterfly", 1]], colors: ["#ff9bb8", "#ffffff", "#c9a2ff", "#ffb347"], colorsLight: ["#ff7a9a", "#c9a2ff", "#ffb347"], count: 12 },
+    ],
     badge: { es: "Primavera", en: "Spring" },
   },
   {
     id: "verano", match: inRange(621, 922), icon: "Sun",
     accent: ["#2ed3c6", "#0d8f86"],
-    art: ["sun", "sardine", "ball"],
+    fx: [
+      { kind: "bubbles", colors: ["#7ff0e6", "#ffd27a"], colorsLight: ["#2ab3a9", "#e0a83a"], count: 14 },
+      { kind: "shapes", shapes: [["sun", 1], ["sardine", 2], ["ball", 1]], size: [26, 42], count: 10 },
+    ],
     badge: { es: "Verano en la Costa del Sol", en: "Summer on the Costa del Sol" },
   },
   {
     id: "otono", match: inRange(923, 1219), icon: "Leaf",
     accent: ["#ff8c42", "#cc5f14"],
-    art: ["maple", "chestnut", "maple"],
+    fx: [
+      { kind: "leaves", colors: ["#ff8c42", "#d9661a", "#f5c542", "#a0522d"], count: 14 },
+      { kind: "shapes", shapes: [["maple", 3], ["chestnut", 1]], count: 12 },
+    ],
     badge: { es: "Otoño", en: "Autumn" },
   },
   {
     id: "invierno", match: inRange(107, 319), icon: "Snowflake",
     accent: ["#7cc4ff", "#2b72c4"],
-    art: ["flake", "crystal", "flake"],
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 25 },
+      { kind: "shapes", shapes: [["flake", 3], ["crystal", 2], ["icicle", 1]], size: [22, 40], count: 16 },
+    ],
     badge: { es: "En Málaga no nieva, pero aquí sí", en: "It never snows in Málaga. Here it does." },
     info: { es: "Málaga tiene uno de los inviernos más suaves de Europa, así que la nieve la ponemos aquí.", en: "Málaga has one of the mildest winters in Europe, so the snow happens here instead." },
   },
