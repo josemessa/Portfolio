@@ -49,9 +49,10 @@ function feria(date) {
   return between(date, addDays(start, -1), addDays(start, 7));
 }
 
-// Días señalados que se anuncian toda la semana: del lunes hasta el propio día.
-// `day(año)` da la fecha del evento. El día exacto gana a todo; los días previos
-// solo se muestran si no hay otro evento (ver themeFor) y cambian el texto (ver soon).
+// Días señalados que se anuncian desde el lunes de su semana hasta el propio día;
+// cuando ya han pasado vuelve la estación. `day(año)` da la fecha del evento.
+// El día exacto gana a todo; los días previos solo se muestran si no hay otro evento
+// (ver themeFor) y cambian el texto (ver soon).
 const weekOf = (m, d) => {
   const day = typeof m === "function" ? m : (y) => ymd(y, m, d);
   return { day, match: (date) => date.getTime() === day(date.getFullYear()).getTime() };
@@ -62,6 +63,22 @@ const previewing = (theme, date) => {
   const day = theme.day(date.getFullYear());
   return date < day && date >= monday(day);
 };
+
+// Días que siguen una regla: n-ésimo día de la semana del mes (wd: 0 = domingo ... 6 = sábado)
+// o el último de ese día de la semana en el mes.
+const nthWeekday = (m, wd, n) => (y) => {
+  const first = ymd(y, m, 1);
+  return addDays(first, ((wd - first.getDay() + 7) % 7) + (n - 1) * 7);
+};
+const lastWeekday = (m, wd) => (y) => {
+  const last = ymd(y, m + 1, 0);
+  return addDays(last, -((last.getDay() - wd + 7) % 7));
+};
+// Día de Internet Segura: martes de la segunda semana de febrero, contando como primera
+// la que tiene el primer jueves (cuadra con 2023-2027: 7, 6, 11 y 10 de febrero, 9 de 2027).
+const saferInternetDay = (y) => addDays(nthWeekday(2, 4, 1)(y), 5);
+// Años desde una fecha, para los aniversarios ("Linux cumple 36 años").
+const since = (year) => (date) => date.getFullYear() - year;
 
 // Día del Programador: día 256 del año (13 de septiembre, 12 en bisiestos).
 const programmerDay = (y) => ymd(y, 1, 256);
@@ -227,7 +244,338 @@ export const EVENTS = [
     stamp: { es: "0x100", en: "0x100" },
   },
 
+  // ---- días tecnológicos (también se anuncian desde el lunes)
+  {
+    id: "privacidad", ...weekOf(1, 28), icon: "ShieldCheck",
+    name: { es: "el Día de la Protección de Datos", en: "Data Privacy Day" },
+    accent: ["#5ad1b0", "#11806a"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "•*", scale: 1.6, alpha: 0.55, colors: ["#5ad1b0", "#9be8d3"], colorsLight: ["#11806a", "#4fb398"], count: 30 },
+      { kind: "shapes", shapes: [["lock", 3], ["shield", 1]], colors: ["#5ad1b0", "#3aa88a"], size: [26, 40], count: 10 },
+    ],
+    badge: { es: "Día de la Protección de Datos", en: "Data Privacy Day" },
+    info: {
+      es: "El 28 de enero es el Día Europeo de la Protección de Datos, porque ese día de 1981 se firmó el Convenio 108 del Consejo de Europa, el primer tratado internacional sobre privacidad. Buen momento para revisar contraseñas y los permisos de tus apps.",
+      en: "January 28th is Data Protection Day in Europe, because on that day in 1981 the Council of Europe's Convention 108 was signed, the first international treaty on privacy. A good moment to review your passwords and your apps' permissions.",
+    },
+    stamp: { es: "Confidencial", en: "Confidential" },
+  },
+  {
+    id: "internetsegura", ...weekOf(saferInternetDay), icon: "ShieldWarning",
+    name: { es: "el Día de Internet Segura", en: "Safer Internet Day" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "shapes", shapes: [["shield", 2], ["lock", 1], ["wifi", 1]], colors: ["#4fc3f7", "#2f74e8", "#5ad1b0"], size: [26, 40], count: 14 },
+    ],
+    badge: { es: "Día de Internet Segura", en: "Safer Internet Day" },
+    info: {
+      es: "Se celebra cada febrero en más de cien países para promover un uso seguro y responsable de internet, sobre todo entre niños y jóvenes. Lo impulsa la Unión Europea desde 2004.",
+      en: "It's held every February in over a hundred countries to promote safe and responsible use of the internet, especially among children and young people. The European Union has backed it since 2004.",
+    },
+  },
+  {
+    id: "cienciamujer", ...weekOf(2, 11), icon: "Flask",
+    name: { es: "el Día de la Mujer y la Niña en la Ciencia", en: "the International Day of Women and Girls in Science" },
+    accent: ["#b57bff", "#8a4fe0"],
+    fx: [
+      { kind: "shapes", shapes: [["flask", 2], ["atom", 2]], colors: ["#b57bff", "#4fc3f7", "#ff9bb8"], colorsLight: ["#8a4fe0", "#1a7fc0", "#e86a8f"], size: [26, 42], count: 14 },
+    ],
+    badge: { es: "Día de la Mujer y la Niña en la Ciencia", en: "Women and Girls in Science Day" },
+    info: {
+      es: "La ONU lo proclamó en 2015 para dar visibilidad a las científicas y animar a más niñas a estudiar ciencia y tecnología. Ada Lovelace, Grace Hopper o Margaret Hamilton, que dirigió el equipo que programó el software del Apolo 11, son algunos de los nombres que se recuerdan.",
+      en: "The UN proclaimed it in 2015 to make women scientists visible and encourage more girls to study science and technology. Ada Lovelace, Grace Hopper and Margaret Hamilton, who led the team that wrote the Apollo 11 software, are some of the names remembered.",
+    },
+  },
+  {
+    id: "web", ...weekOf(3, 12), icon: "Globe",
+    name: { es: "el cumpleaños de la Web", en: "the Web's birthday" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["www", "http://", "<a>", "</>", "://", "html"], scale: 1.2, alpha: 0.6, colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 26 },
+      { kind: "shapes", shapes: [["globe", 1]], colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#2f74e8"], size: [28, 44], count: 8 },
+    ],
+    badge: (date) => { const n = since(1989)(date); return { es: `La Web cumple ${n} años`, en: `The Web turns ${n}` }; },
+    info: {
+      es: "El 12 de marzo de 1989, Tim Berners-Lee presentó en el CERN su propuesta de un sistema de información con hipertexto: el origen de la World Wide Web. No es lo mismo que internet, que ya existía: la web es lo que funciona encima.",
+      en: "On 12 March 1989, Tim Berners-Lee presented at CERN his proposal for a hypertext information system: the origin of the World Wide Web. It's not the same as the internet, which already existed: the web is what runs on top of it.",
+    },
+  },
+  {
+    id: "backup", ...weekOf(3, 31), icon: "FloppyDisk",
+    name: { es: "el Día Mundial del Backup", en: "World Backup Day" },
+    accent: ["#7c8cff", "#4f5bd5"],
+    fx: [
+      { kind: "shapes", shapes: [["floppy", 1]], colors: ["#4f5bd5", "#e63946", "#2a2a30", "#2ecc71"], size: [26, 40], count: 14 },
+    ],
+    badge: { es: "Día Mundial del Backup · ¿tienes copia?", en: "World Backup Day · got a copy?" },
+    info: {
+      es: "El 31 de marzo se recuerda hacer copias de seguridad, justo antes del 1 de abril, el día de las bromas en el mundo anglosajón: que no te pille sin backup. La regla clásica es 3-2-1: tres copias, en dos soportes distintos y una fuera de casa.",
+      en: "March 31st is the day to remember backups, right before April Fools' Day: don't get caught without one. The classic rule is 3-2-1: three copies, on two different media, one of them off-site.",
+    },
+    stamp: { es: "Copia de seguridad", en: "Backed up" },
+  },
+  {
+    id: "ninastic", ...weekOf(nthWeekday(4, 4, 4)), icon: "Laptop",
+    name: { es: "el Día de las Niñas en las TIC", en: "Girls in ICT Day" },
+    accent: ["#ff8ae2", "#d63a9a"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "{}<>/;=", scale: 1.5, alpha: 0.55, colors: ["#ff8ae2", "#b57bff"], colorsLight: ["#d63a9a", "#8a4fe0"], count: 26 },
+      { kind: "shapes", shapes: [["laptop", 1]], colors: ["#ff8ae2", "#b57bff", "#4fc3f7"], size: [28, 42], count: 8 },
+    ],
+    badge: { es: "Día de las Niñas en las TIC", en: "Girls in ICT Day" },
+    info: {
+      es: "Lo promueve la Unión Internacional de Telecomunicaciones (UIT) desde 2011, el cuarto jueves de abril, para animar a más chicas a estudiar y trabajar en tecnología.",
+      en: "The International Telecommunication Union (ITU) has promoted it since 2011, on the fourth Thursday of April, to encourage more girls to study and work in technology.",
+    },
+  },
+  {
+    id: "webpublica", ...weekOf(4, 30), icon: "Browser",
+    name: { es: "el aniversario de la Web libre", en: "the anniversary of the open Web" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["www", "http://", "<html>", "free", "open"], scale: 1.2, alpha: 0.6, colors: ["#4fc3f7", "#4cff9a"], colorsLight: ["#1a7fc0", "#16b364"], count: 26 },
+      { kind: "shapes", shapes: [["globe", 2], ["unlock", 1]], colors: ["#4fc3f7", "#4cff9a"], colorsLight: ["#1a7fc0", "#16b364"], size: [26, 40], count: 8 },
+    ],
+    badge: (date) => { const n = since(1993)(date); return { es: `La Web es de todos desde hace ${n} años`, en: `The Web has been open to all for ${n} years` }; },
+    info: {
+      es: "El 30 de abril de 1993, el CERN puso el software de la World Wide Web en el dominio público, para que cualquiera pudiera usarlo sin pagar. Gracias a eso la web creció como creció.",
+      en: "On 30 April 1993, CERN put the World Wide Web software in the public domain, so anyone could use it for free. That's why the web grew the way it did.",
+    },
+  },
+  {
+    id: "starwars", ...weekOf(5, 4), icon: "Planet",
+    name: { es: "el Día de Star Wars", en: "Star Wars Day" },
+    accent: ["#f5c542", "#a87b12"],
+    fx: [
+      { kind: "stars", colors: ["#ffffff", "#fff3c4", "#9fdcfb"], colorsLight: ["#c9a23a", "#5a6270"], count: 60 },
+      { kind: "shapes", shapes: [["planet", 2], ["rocket", 1]], colors: ["#ff8c42", "#4fc3f7", "#b57bff"], size: [26, 42], count: 8 },
+    ],
+    badge: { es: "May the 4th be with you", en: "May the 4th be with you" },
+    info: {
+      es: "En inglés, «May the Fourth» (4 de mayo) suena como «May the Force», de la frase de la saga «que la Fuerza te acompañe». Por eso los fans de la galaxia muy, muy lejana lo celebran cada año.",
+      en: "\"May the Fourth\" sounds like \"May the Force\", from the saga's line \"May the Force be with you\". That's why fans of the galaxy far, far away celebrate it every year.",
+    },
+  },
+  {
+    id: "internet", ...weekOf(5, 17), icon: "WifiHigh",
+    name: { es: "el Día de Internet", en: "Internet Day" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "shapes", shapes: [["wifi", 2], ["globe", 1]], colors: ["#4fc3f7", "#4cff9a", "#b57bff"], colorsLight: ["#1a7fc0", "#16b364", "#8a4fe0"], size: [26, 42], count: 14 },
+    ],
+    badge: { es: "Feliz Día de Internet", en: "Happy Internet Day" },
+    info: {
+      es: "El 17 de mayo es el Día Mundial de las Telecomunicaciones y de la Sociedad de la Información, y en España se celebra como Día de Internet. La fecha recuerda la fundación de la Unión Internacional de Telecomunicaciones, en 1865.",
+      en: "May 17th is World Telecommunication and Information Society Day, celebrated in Spain as Internet Day. The date marks the founding of the International Telecommunication Union in 1865.",
+    },
+  },
+  {
+    id: "accesibilidad", ...weekOf(nthWeekday(5, 4, 3)), icon: "Wheelchair",
+    name: { es: "el Día de la Accesibilidad Digital", en: "Global Accessibility Awareness Day" },
+    accent: ["#5b9bff", "#2f74e8"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["a11y", "alt=\"\"", "aria", "Tab ⇥", "WCAG"], scale: 1.1, alpha: 0.55, colors: ["#5b9bff", "#9fc3ff"], colorsLight: ["#2f74e8", "#5a8fd8"], count: 22 },
+      { kind: "shapes", shapes: [["access", 1]], colors: ["#2f74e8", "#5b9bff"], size: [26, 40], count: 8 },
+    ],
+    badge: { es: "Día de la Accesibilidad Digital", en: "Global Accessibility Awareness Day" },
+    info: {
+      es: "El tercer jueves de mayo se habla de accesibilidad digital: webs y apps que se puedan usar con lector de pantalla, solo con teclado o con poca visión. Nació en 2012 a partir de un artículo del desarrollador Joe Devon.",
+      en: "On the third Thursday of May the focus is digital accessibility: websites and apps you can use with a screen reader, a keyboard only or low vision. It started in 2012 from a blog post by developer Joe Devon.",
+    },
+  },
+  {
+    id: "turing", ...weekOf(6, 23), icon: "Brain",
+    name: { es: "el cumpleaños de Alan Turing", en: "Alan Turing's birthday" },
+    accent: ["#39d98a", "#0f8a50"],
+    fx: [
+      { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 30 },
+      { kind: "shapes", shapes: [["gear", 1]], colors: ["#39d98a", "#c9a23a"], colorsLight: ["#0f8a50", "#a87b12"], size: [24, 40], count: 8 },
+    ],
+    badge: (date) => { const n = since(1912)(date); return { es: `Alan Turing nació hace ${n} años`, en: `Alan Turing was born ${n} years ago` }; },
+    info: {
+      es: "Alan Turing nació el 23 de junio de 1912. En 1936 describió la máquina de Turing, la base teórica de los ordenadores; ayudó a descifrar Enigma en la Segunda Guerra Mundial y planteó el famoso test para saber si una máquina piensa.",
+      en: "Alan Turing was born on 23 June 1912. In 1936 he described the Turing machine, the theoretical basis of computers; he helped break Enigma in World War II and proposed the famous test of whether a machine can think.",
+    },
+  },
+  {
+    id: "luna", ...weekOf(7, 20), icon: "Rocket",
+    name: { es: "el aniversario de la llegada a la Luna", en: "the Moon landing anniversary" },
+    accent: ["#c9ccd3", "#5a6270"],
+    fx: [
+      { kind: "stars", colors: ["#ffffff", "#fff3c4"], colorsLight: ["#9c7414", "#5a6270"], count: 60 },
+      { kind: "shapes", shapes: [["rocket", 2], ["planet", 1]], colors: ["#c9ccd3", "#ff8c42"], size: [28, 44], count: 8 },
+    ],
+    badge: (date) => { const n = since(1969)(date); return { es: `${n} años de la llegada a la Luna`, en: `${n} years since the Moon landing` }; },
+    info: {
+      es: "El 20 de julio de 1969, el Apolo 11 llegó a la Luna. El ordenador de a bordo tenía unos 4 KB de memoria RAM, y el software lo escribió un equipo dirigido por Margaret Hamilton.",
+      en: "On 20 July 1969, Apollo 11 landed on the Moon. The onboard computer had about 4 KB of RAM, and its software was written by a team led by Margaret Hamilton.",
+    },
+  },
+  {
+    id: "sysadmin", ...weekOf(lastWeekday(7, 5)), icon: "HardDrives",
+    name: { es: "el Día del Administrador de Sistemas", en: "SysAdmin Day" },
+    accent: ["#4cff9a", "#0f9d58"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["$ sudo", "uptime", "200 OK", "ping", "ssh", "> _"], scale: 1.1, alpha: 0.6, colors: ["#4cff9a", "#9bffc6"], colorsLight: ["#0f9d58", "#16b364"], count: 24 },
+      { kind: "shapes", shapes: [["server", 1]], size: [26, 40], count: 8 },
+    ],
+    badge: { es: "Día del SysAdmin · gracias por el uptime", en: "SysAdmin Day · thanks for the uptime" },
+    info: {
+      es: "El último viernes de julio se da las gracias a quienes mantienen los servidores en pie, las copias al día y la wifi funcionando. Se celebra desde el año 2000.",
+      en: "On the last Friday of July we thank the people who keep the servers up, the backups current and the wifi working. It has been celebrated since 2000.",
+    },
+  },
+  {
+    id: "primeraweb", ...weekOf(8, 6), icon: "Browser",
+    name: { es: "el aniversario de la primera web", en: "the first website's anniversary" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["<html>", "<h1>", "<a href>", "info.cern.ch", "</>"], scale: 1.1, alpha: 0.6, colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 24 },
+      { kind: "shapes", shapes: [["globe", 1], ["laptop", 1]], colors: ["#4fc3f7"], colorsLight: ["#1a7fc0"], size: [26, 40], count: 8 },
+    ],
+    badge: (date) => { const n = since(1991)(date); return { es: `La primera web cumple ${n} años`, en: `The first website turns ${n}` }; },
+    info: {
+      es: "El 6 de agosto de 1991, Tim Berners-Lee anunció la World Wide Web en un foro público de internet y la primera web, info.cern.ch, quedó abierta a todo el mundo. Aún se puede visitar.",
+      en: "On 6 August 1991, Tim Berners-Lee announced the World Wide Web on a public internet forum, and the first website, info.cern.ch, was opened to everyone. You can still visit it.",
+    },
+  },
+  {
+    id: "linux", ...weekOf(8, 25), icon: "LinuxLogo",
+    name: { es: "el cumpleaños de Linux", en: "Linux's birthday" },
+    accent: ["#f5c542", "#a87b12"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["$ ls", "sudo", "grep", "~/", "> _", "chmod"], scale: 1.1, alpha: 0.55, colors: ["#f5c542", "#e8e8ee"], colorsLight: ["#a87b12", "#3a3a44"], count: 22 },
+      { kind: "shapes", shapes: [["penguin", 1]], size: [28, 44], count: 8 },
+    ],
+    badge: (date) => { const n = since(1991)(date); return { es: `Linux cumple ${n} años`, en: `Linux turns ${n}` }; },
+    info: {
+      es: "El 25 de agosto de 1991, un estudiante finlandés de 21 años, Linus Torvalds, anunció en un foro que estaba haciendo un sistema operativo «solo por hobby». Hoy Linux mueve la mayoría de los servidores de internet y está debajo de Android.",
+      en: "On 25 August 1991, a 21-year-old Finnish student, Linus Torvalds, announced on a forum that he was making an operating system \"just a hobby\". Today Linux runs most of the internet's servers and sits underneath Android.",
+    },
+  },
+  {
+    id: "google", ...weekOf(9, 4), icon: "MagnifyingGlass",
+    name: { es: "el cumpleaños de Google", en: "Google's birthday" },
+    accent: ["#5b9bff", "#2f74e8"],
+    fx: [
+      { kind: "confetti", colors: ["#4285f4", "#ea4335", "#fbbc05", "#34a853"], count: 40 },
+      { kind: "shapes", shapes: [["magnifier", 1]], size: [26, 40], count: 6 },
+    ],
+    badge: (date) => { const n = since(1998)(date); return { es: `Google cumple ${n} años`, en: `Google turns ${n}` }; },
+    info: {
+      es: "Google se fundó oficialmente el 4 de septiembre de 1998, cuando Larry Page y Sergey Brin, estudiantes de Stanford, registraron la empresa. Sus primeras oficinas fueron un garaje alquilado.",
+      en: "Google was officially founded on 4 September 1998, when Stanford students Larry Page and Sergey Brin incorporated the company. Its first office was a rented garage.",
+    },
+  },
+  {
+    id: "bug", ...weekOf(9, 9), icon: "Bug",
+    name: { es: "el aniversario del primer bug", en: "the first computer bug's anniversary" },
+    accent: ["#ff6b6b", "#d63a3a"],
+    fx: [
+      { kind: "shapes", shapes: [["bug", 1]], colors: ["#e63946", "#ff8c42", "#4cff9a", "#b57bff"], colorsLight: ["#d63a3a", "#f07020", "#16b364", "#8a4fe0"], size: [22, 36], count: 16 },
+    ],
+    badge: { es: "Día del primer bug de la historia", en: "Anniversary of the first computer bug" },
+    info: {
+      es: "El 9 de septiembre de 1947, el equipo del ordenador Harvard Mark II encontró una polilla atrapada en un relé y la pegó en el cuaderno con la nota «primer caso real de bug encontrado». Grace Hopper popularizó la historia.",
+      en: "On 9 September 1947, the team running the Harvard Mark II computer found a moth stuck in a relay and taped it into the logbook with the note \"first actual case of bug being found\". Grace Hopper made the story famous.",
+    },
+    stamp: { es: "Bug encontrado", en: "Bug found" },
+  },
+  {
+    id: "softwarelibre", ...weekOf(nthWeekday(9, 6, 3)), icon: "LockOpen",
+    name: { es: "el Día del Software Libre", en: "Software Freedom Day" },
+    accent: ["#4cff9a", "#0f9d58"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["GPL", "MIT", "git", "fork", "{ }", "</>"], scale: 1.1, alpha: 0.55, colors: ["#4cff9a", "#9bffc6"], colorsLight: ["#0f9d58", "#16b364"], count: 22 },
+      { kind: "shapes", shapes: [["unlock", 2], ["penguin", 1], ["heart", 1]], colors: ["#4cff9a", "#ff5c8a"], colorsLight: ["#16b364", "#e83a6c"], size: [26, 40], count: 10 },
+    ],
+    badge: { es: "Día del Software Libre", en: "Software Freedom Day" },
+    info: {
+      es: "El tercer sábado de septiembre se celebra el software libre: programas que cualquiera puede usar, estudiar, modificar y compartir, como Linux, Firefox o VLC. Se celebra desde 2004.",
+      en: "On the third Saturday of September we celebrate free software: programs anyone can use, study, change and share, like Linux, Firefox or VLC. It has been celebrated since 2004.",
+    },
+  },
+  {
+    id: "adalovelace", ...weekOf(nthWeekday(10, 2, 2)), icon: "Gear",
+    name: { es: "el Día de Ada Lovelace", en: "Ada Lovelace Day" },
+    accent: ["#c9a2ff", "#8a4fe0"],
+    fx: [
+      { kind: "shapes", shapes: [["gear", 2], ["flask", 1]], colors: ["#c9a2ff", "#c9a23a"], colorsLight: ["#8a4fe0", "#a87b12"], size: [26, 42], count: 14 },
+    ],
+    badge: { es: "Día de Ada Lovelace", en: "Ada Lovelace Day" },
+    info: {
+      es: "Ada Lovelace escribió en 1843 el primer algoritmo pensado para una máquina, la máquina analítica de Charles Babbage, por lo que se la considera la primera programadora. Su día, el segundo martes de octubre, celebra a las mujeres en ciencia y tecnología.",
+      en: "In 1843 Ada Lovelace wrote the first algorithm intended for a machine, Charles Babbage's Analytical Engine, which is why she's considered the first programmer. Her day, the second Tuesday of October, celebrates women in science and technology.",
+    },
+  },
+  {
+    id: "arpanet", ...weekOf(10, 29), icon: "ShareNetwork",
+    name: { es: "el aniversario del primer mensaje de internet", en: "the anniversary of the first internet message" },
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["LO", "LOGIN", "L", "O", "G", "I", "N"], scale: 1.4, alpha: 0.6, colors: ["#4fc3f7", "#e8e8ee"], colorsLight: ["#1a7fc0", "#3a3a44"], count: 28 },
+    ],
+    badge: (date) => { const n = since(1969)(date); return { es: `Internet empezó con un «LO» hace ${n} años`, en: `The internet began with “LO” ${n} years ago` }; },
+    info: {
+      es: "El 29 de octubre de 1969 se envió el primer mensaje entre dos ordenadores de ARPANET, la red que dio origen a internet. Querían escribir «LOGIN», pero el sistema se colgó tras la «LO».",
+      en: "On 29 October 1969 the first message was sent between two computers on ARPANET, the network that became the internet. They meant to type \"LOGIN\", but the system crashed after \"LO\".",
+    },
+  },
+  {
+    id: "seguridad", ...weekOf(11, 30), icon: "Lock",
+    name: { es: "el Día de la Seguridad Informática", en: "Computer Security Day" },
+    accent: ["#ff6b3d", "#d9480f"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "•*#01", scale: 1.4, alpha: 0.5, colors: ["#ff6b3d", "#ffb08a"], colorsLight: ["#d9480f", "#f08a5d"], count: 26 },
+      { kind: "shapes", shapes: [["lock", 2], ["shield", 1]], colors: ["#ff6b3d", "#f5c542"], colorsLight: ["#d9480f", "#e0a800"], size: [26, 40], count: 10 },
+    ],
+    badge: { es: "Día de la Seguridad Informática", en: "Computer Security Day" },
+    info: {
+      es: "Se celebra desde 1988, el año del gusano Morris, uno de los primeros que se propagaron por internet. Buen día para activar la verificación en dos pasos y cambiar esa contraseña que usas en todas partes.",
+      en: "It has been held since 1988, the year of the Morris worm, one of the first to spread across the internet. A good day to turn on two-step verification and change that password you use everywhere.",
+    },
+    stamp: { es: "Clasificado", en: "Classified" },
+  },
+  {
+    id: "hopper", ...weekOf(12, 9), icon: "Terminal",
+    name: { es: "el cumpleaños de Grace Hopper", en: "Grace Hopper's birthday" },
+    accent: ["#5b9bff", "#2f74e8"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["COBOL", "MOVE", "ADD", "PERFORM", "DISPLAY"], scale: 1.1, alpha: 0.55, colors: ["#5b9bff", "#9fc3ff"], colorsLight: ["#2f74e8", "#5a8fd8"], count: 22 },
+      { kind: "shapes", shapes: [["bug", 1]], size: [22, 34], count: 6 },
+    ],
+    badge: (date) => { const n = since(1906)(date); return { es: `Grace Hopper nació hace ${n} años`, en: `Grace Hopper was born ${n} years ago` }; },
+    info: {
+      es: "Grace Hopper nació el 9 de diciembre de 1906. Fue almirante de la Marina de EE. UU. y pionera de la programación: creó uno de los primeros compiladores y su trabajo dio origen a COBOL, un lenguaje que aún mueve muchos bancos.",
+      en: "Grace Hopper was born on 9 December 1906. She was a US Navy rear admiral and a programming pioneer: she created one of the first compilers, and her work led to COBOL, a language many banks still run on.",
+    },
+  },
+
   // ---- grandes eventos con fechas concretas (más relevantes que la estación)
+  {
+    id: "ces", match: dated({ 2027: ["01-06", "01-09"] }), icon: "Cpu",
+    accent: ["#5b9bff", "#2f74e8"],
+    fx: [
+      { kind: "shapes", shapes: [["chip", 2], ["phone", 1], ["laptop", 1]], colors: ["#4fc3f7", "#5b9bff", "#4cff9a"], colorsLight: ["#1a7fc0", "#2f74e8", "#16b364"], size: [26, 42], count: 14 },
+    ],
+    badge: { es: "Semana del CES en Las Vegas", en: "CES week in Las Vegas" },
+    info: {
+      es: "La gran feria de electrónica de consumo, que se celebra desde 1967 y cada enero en Las Vegas. Allí se presentan las teles, portátiles, coches y aparatos que llegarán ese año.",
+      en: "The big consumer electronics show, held since 1967 and every January in Las Vegas. It's where the TVs, laptops, cars and gadgets coming that year are unveiled.",
+    },
+  },
+  {
+    id: "mwc", match: dated({ 2027: ["03-01", "03-04"] }), icon: "DeviceMobile",
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "shapes", shapes: [["phone", 2], ["wifi", 1], ["chip", 1]], colors: ["#4fc3f7", "#ff5c8a", "#4cff9a"], colorsLight: ["#1a7fc0", "#e83a6c", "#16b364"], size: [26, 42], count: 14 },
+    ],
+    badge: { es: "Mobile World Congress en Barcelona", en: "Mobile World Congress in Barcelona" },
+    info: {
+      es: "El Mobile World Congress reúne cada año en Barcelona a las grandes marcas de móviles y telecomunicaciones. Se celebra en la ciudad desde 2006.",
+      en: "Mobile World Congress brings together the big mobile and telecom companies in Barcelona every year. It has been held in the city since 2006.",
+    },
+  },
   {
     id: "mundial2030", match: dated({ 2030: ["06-08", "07-21"] }), icon: "SoccerBall",
     accent: ["#ff4d4d", "#cc2e2e"],
@@ -414,6 +762,19 @@ export const EVENTS = [
     stamp: { es: "Caso paranormal", en: "Paranormal case" },
   },
   {
+    id: "semanaespacio", match: inRange(1004, 1010), icon: "Planet",
+    accent: ["#b57bff", "#7c3fe0"],
+    fx: [
+      { kind: "stars", colors: ["#ffffff", "#fff3c4", "#c9a2ff"], colorsLight: ["#9c7414", "#5a6270", "#7c3fe0"], count: 60 },
+      { kind: "shapes", shapes: [["rocket", 1], ["planet", 2]], colors: ["#ff8c42", "#4fc3f7", "#b57bff"], size: [28, 44], count: 8 },
+    ],
+    badge: { es: "Semana Mundial del Espacio", en: "World Space Week" },
+    info: {
+      es: "Del 4 al 10 de octubre la ONU celebra la Semana Mundial del Espacio. Las fechas recuerdan el lanzamiento del Sputnik 1, el primer satélite artificial, el 4 de octubre de 1957, y la entrada en vigor del Tratado del Espacio Exterior, el 10 de octubre de 1967.",
+      en: "From October 4th to 10th the UN celebrates World Space Week. The dates mark the launch of Sputnik 1, the first artificial satellite, on 4 October 1957, and the Outer Space Treaty coming into force on 10 October 1967.",
+    },
+  },
+  {
     id: "hacktoberfest", match: inRange(1001, 1031), icon: "GitPullRequest",
     accent: ["#b06bff", "#7c3fe0"],
     fx: [
@@ -489,8 +850,9 @@ function soon(theme, date) {
     es: fmt("es-ES", { weekday: "long", day: "numeric", month: "long" }).replace(",", ""),
     en: fmt("en-GB", { weekday: "long", day: "numeric", month: "long" }),
   };
-  const tomorrow = addDays(date, 1).getTime() === day.getTime();
   const { es, en } = theme.name;
+  const En = en[0].toUpperCase() + en.slice(1);
+  const tomorrow = addDays(date, 1).getTime() === day.getTime();
   return {
     ...theme,
     badge: tomorrow
@@ -498,7 +860,7 @@ function soon(theme, date) {
       : { es: `Este ${wd.es} es ${es}`, en: `This ${wd.en} is ${en}` },
     info: {
       es: `Esta semana se celebra ${es}: será el ${full.es}.`,
-      en: `${en} is this week, on ${full.en}.`,
+      en: `${En} is this week, on ${full.en}.`,
     },
   };
 }
