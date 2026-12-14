@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Eye, EyeSlash } from "@phosphor-icons/react";
 import { ALL, EVENTS } from "./calendar";
 
-// Selector para probar los temas mientras se desarrolla. Solo se monta con `npm run dev`
-// (ver App.jsx); en la web publicada no existe. Cambia ?tema= o ?fecha= y recarga.
+// Selector para probar los temas: también está en la web publicada. Cambia ?tema= o ?fecha= y recarga.
 // Sale plegado tras un ojo; si se abre, sigue abierto al recargar durante la sesión.
 
 // "31/12/2026" -> "2026-12-31"; vacío -> "" (vuelve a la fecha real); inválido -> null.

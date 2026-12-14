@@ -514,6 +514,20 @@ export const EVENTS = [
       en: "Grace Hopper was born on 9 December 1906. She was a US Navy rear admiral and a programming pioneer: she created one of the first compilers, and her work led to COBOL, a language many banks still run on.",
     },
   },
+  {
+    id: "transistor", ...weekOf(12, 16), icon: "Cpu",
+    name: { es: "el aniversario del transistor", en: "the transistor's anniversary" },
+    accent: ["#f2b84b", "#c98a12"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, words: ["0", "1", "NPN", "PNP", "AND", "OR", "NOT"], scale: 1.05, alpha: 0.5, colors: ["#f2b84b", "#ffd88a"], colorsLight: ["#c98a12", "#a87410"], count: 22 },
+      { kind: "shapes", shapes: [["chip", 1]], size: [22, 34], count: 6 },
+    ],
+    badge: (date) => { const n = since(1947)(date); return { es: `El transistor cumple ${n} años`, en: `The transistor turns ${n}` }; },
+    info: {
+      es: "El 16 de diciembre de 1947, John Bardeen y Walter Brattain, del equipo de William Shockley en los Bell Labs, hicieron funcionar el primer transistor. Esa pieza diminuta sustituyó a las válvulas de vacío y es la base de todos los chips: un procesador actual lleva miles de millones.",
+      en: "On 16 December 1947, John Bardeen and Walter Brattain, of William Shockley's team at Bell Labs, got the first transistor working. That tiny part replaced vacuum tubes and is the building block of every chip: a modern processor holds billions of them.",
+    },
+  },
 
   // ---- grandes eventos con fechas concretas (más relevantes que la estación)
   {

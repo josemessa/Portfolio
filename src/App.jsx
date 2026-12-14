@@ -35,7 +35,7 @@ export default function App() {
         <Contact t={t.contactSection} footer={t.footer} fx={fx("contact")} />
       </main>
       <ChatLauncher t={t.chat} lang={prefs.lang} />
-      {import.meta.env.DEV && <DevThemePicker />}
+      <DevThemePicker />
     </>
   );
 }
