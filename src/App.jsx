@@ -17,19 +17,20 @@ export default function App() {
   const t = content[prefs.lang];
   const season = useSeason();
   const deco = season.off ? null : season.theme;
+  // Partículas solo en el hero y en contacto.
+  const fx = deco && <SeasonFx fx={deco.fx} theme={prefs.theme} />;
 
   return (
     <>
       <a className="skip" href="#experience">{t.nav.experience}</a>
-      {deco && <SeasonFx fx={deco.fx} theme={prefs.theme} />}
       <Nav t={t.nav} {...prefs} />
       <main>
-        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} />
+        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} fx={fx} />
         <About t={t.about} stamp={deco?.stamp?.[prefs.lang]} />
         <Experience t={t.experience} />
         <Projects t={t.projects} />
         <Stack t={t.stack} />
-        <Contact t={t.contactSection} footer={t.footer} />
+        <Contact t={t.contactSection} footer={t.footer} fx={fx} />
       </main>
     </>
   );

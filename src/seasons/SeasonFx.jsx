@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import { KINDS } from "./particles";
 
-// Capa de partículas detrás del contenido. No se pinta con "reducir movimiento"
-// y se pausa cuando la pestaña no está visible.
+// Capa de partículas detrás del contenido de UNA sección (se coloca dentro del hero
+// y de contacto). Ocupa el ancho de la ventana y el alto de su sección.
+// No se pinta con "reducir movimiento" y solo anima mientras la sección está a la vista.
 export default function SeasonFx({ fx, theme }) {
   const ref = useRef(null);
 
@@ -15,18 +16,22 @@ export default function SeasonFx({ fx, theme }) {
     const light = theme === "light";
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, raf = 0, last = performance.now();
+    let w = 0, h = 0, raf = 0, last = 0, visible = false;
     const state = layers.map((l) => ({
       l, kind: KINDS[l.kind], colors: (light && l.colorsLight) || l.colors, parts: [],
     }));
 
     const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height || (Math.round(r.width) === w && Math.round(r.height) === h)) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
+      w = Math.round(r.width); h = Math.round(r.height);
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Misma densidad en secciones de distinto alto; menos en móvil.
+      const k = (w < 768 ? 0.55 : 1) * Math.min(1, Math.max(0.45, h / window.innerHeight));
       for (const st of state) {
-        const n = Math.round(st.l.count * (w < 768 ? 0.55 : 1));
+        const n = Math.round(st.l.count * k);
         st.parts = Array.from({ length: n }, () => st.kind.spawn(w, h, true, st.colors, st.l));
       }
     };
@@ -47,19 +52,22 @@ export default function SeasonFx({ fx, theme }) {
       raf = requestAnimationFrame(frame);
     };
 
-    const onVisibility = () => {
+    const run = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      if (visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
     };
 
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
+    const ro = new ResizeObserver(resize);
     resize();
-    raf = requestAnimationFrame(frame);
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", onVisibility);
+    io.observe(canvas);
+    ro.observe(canvas);
+    document.addEventListener("visibilitychange", run);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVisibility);
+      io.disconnect();
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", run);
       ctx.clearRect(0, 0, w, h);
     };
   }, [fx, theme]);

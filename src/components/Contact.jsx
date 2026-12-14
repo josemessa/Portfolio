@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 import Logo from "./Logo";
 import { contact } from "../content";
 
-export default function Contact({ t, footer }) {
+export default function Contact({ t, footer, fx }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -20,6 +20,7 @@ export default function Contact({ t, footer }) {
   return (
     <>
       <section className="section contact" id="contact">
+        {fx}
         <Reveal as="h2" className="contact__title">{t.title}</Reveal>
         <Reveal delay={80}><p className="contact__body">{t.body}</p></Reveal>
         <Reveal delay={140} className="contact__actions">

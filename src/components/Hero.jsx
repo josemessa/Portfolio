@@ -3,9 +3,10 @@ import photo from "../assets/Imagenes/foto-hero.webp";
 import { contact } from "../content";
 import SeasonBadge from "../seasons/SeasonBadge";
 
-export default function Hero({ t, cta, season, lang }) {
+export default function Hero({ t, cta, season, lang, fx }) {
   return (
     <section className="hero" id="top">
+      {fx}
       <div className="hero__text">
         <SeasonBadge {...season} lang={lang} t={t.deco} />
         <h1 className="hero__title">
