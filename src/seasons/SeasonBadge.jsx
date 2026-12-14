@@ -11,7 +11,6 @@ const ICONS = {
   Pi: () => import("@phosphor-icons/react/dist/csr/Pi"),
   BookOpen: () => import("@phosphor-icons/react/dist/csr/BookOpen"),
   GameController: () => import("@phosphor-icons/react/dist/csr/GameController"),
-  Fire: () => import("@phosphor-icons/react/dist/csr/Fire"),
   Rainbow: () => import("@phosphor-icons/react/dist/csr/Rainbow"),
   Code: () => import("@phosphor-icons/react/dist/csr/Code"),
   TreeEvergreen: () => import("@phosphor-icons/react/dist/csr/TreeEvergreen"),
@@ -21,6 +20,12 @@ const ICONS = {
   Sun: () => import("@phosphor-icons/react/dist/csr/Sun"),
   Leaf: () => import("@phosphor-icons/react/dist/csr/Leaf"),
   Snowflake: () => import("@phosphor-icons/react/dist/csr/Snowflake"),
+  SoccerBall: () => import("@phosphor-icons/react/dist/csr/SoccerBall"),
+  Medal: () => import("@phosphor-icons/react/dist/csr/Medal"),
+  FilmSlate: () => import("@phosphor-icons/react/dist/csr/FilmSlate"),
+  MagnifyingGlass: () => import("@phosphor-icons/react/dist/csr/MagnifyingGlass"),
+  Star: () => import("@phosphor-icons/react/dist/csr/Star"),
+  GitPullRequest: () => import("@phosphor-icons/react/dist/csr/GitPullRequest"),
 };
 
 function useIcon(name) {

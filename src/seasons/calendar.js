@@ -59,6 +59,25 @@ function carnival(date) {
   return between(date, addDays(e, -57), addDays(e, -49));
 }
 
+// Eventos con fecha conocida solo para ciertos años: { 2027: ["06-24", "07-25"], ... }
+// Hay que añadir el año nuevo cuando se publiquen las fechas.
+const dated = (table) => (date) => {
+  const r = table[date.getFullYear()];
+  if (!r) return false;
+  const [m1, d1] = r[0].split("-").map(Number), [m2, d2] = r[1].split("-").map(Number);
+  const v = md(date);
+  return v >= m1 * 100 + d1 && v <= m2 * 100 + d2;
+};
+
+// Semana Negra de Gijón: diez días desde el primer viernes de julio
+// (cuadra con 2025: 4 jul y 2026: 3-12 jul; aproximado).
+function semanaNegra(date) {
+  const y = date.getFullYear();
+  const jul1 = ymd(y, 7, 1);
+  const start = addDays(jul1, (5 - jul1.getDay() + 7) % 7);
+  return between(date, start, addDays(start, 9));
+}
+
 export const EVENTS = [
   // ---- días sueltos primero: ganan a los periodos largos
   {
@@ -126,12 +145,6 @@ export const EVENTS = [
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
   },
   {
-    id: "sanjuan", match: inRange(623, 624), icon: "Fire",
-    accent: ["#ff8a3d", "#d9580f"],
-    fx: { kind: "embers", colors: ["#ffb347", "#ff6b3d", "#ffd27a"], count: 55 },
-    badge: { es: "Noche de San Juan", en: "St John's Eve" },
-  },
-  {
     id: "orgullo", match: onDay(6, 28), icon: "Rainbow",
     accent: ["#ff5fa2", "#d6337a"],
     fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
@@ -143,6 +156,99 @@ export const EVENTS = [
     fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
     badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
     stamp: { es: "0x100", en: "0x100" },
+  },
+
+  // ---- grandes eventos con fechas concretas (más relevantes que la estación)
+  {
+    id: "mundial2030", match: dated({ 2030: ["06-08", "07-21"] }), icon: "SoccerBall",
+    accent: ["#ff4d4d", "#cc2e2e"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
+    badge: { es: "Mundial 2030 · esta vez también en casa", en: "World Cup 2030 · partly at home this time" },
+    stamp: { es: "Fuera de juego", en: "Offside" },
+  },
+  {
+    id: "eurocopa", match: dated({ 2028: ["06-09", "07-09"] }), icon: "SoccerBall",
+    accent: ["#ff4d4d", "#cc2e2e"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
+    badge: { es: "Eurocopa 2028", en: "Euro 2028" },
+    stamp: { es: "Fuera de juego", en: "Offside" },
+  },
+  {
+    id: "mundialfemenino", match: dated({ 2027: ["06-24", "07-25"] }), icon: "SoccerBall",
+    accent: ["#ff4d4d", "#cc2e2e"],
+    fx: [
+      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
+      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
+    ],
+    badge: { es: "Mundial femenino 2027", en: "Women's World Cup 2027" },
+    stamp: { es: "Fuera de juego", en: "Offside" },
+  },
+  {
+    id: "olimpiadas", match: dated({ 2028: ["07-14", "07-30"] }), icon: "Medal",
+    accent: ["#f5c542", "#a87b12"],
+    fx: [
+      { kind: "confetti", colors: ["#2f74e8", "#f5c542", "#1a1a1f", "#2ecc71", "#e63946"], colorsLight: ["#2f74e8", "#f5c542", "#2ecc71", "#e63946"], count: 30 },
+      { kind: "shapes", shapes: [["medal", 1]], colors: ["#f5c542", "#f5c542", "#c9ccd3", "#cd7f32"], size: [26, 40], count: 12 },
+    ],
+    badge: { es: "Juegos Olímpicos de Los Ángeles 2028", en: "LA 2028 Olympic Games" },
+    stamp: { es: "Récord", en: "Record" },
+  },
+  {
+    id: "olimpiadasinvierno", match: dated({ 2030: ["02-01", "02-17"] }), icon: "Medal",
+    accent: ["#7cc4ff", "#2b72c4"],
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 35 },
+      { kind: "shapes", shapes: [["medal", 1], ["flake", 1]], colors: ["#f5c542", "#c9ccd3", "#cd7f32"], size: [24, 38], count: 12 },
+    ],
+    badge: { es: "Juegos Olímpicos de Invierno 2030", en: "2030 Winter Olympics" },
+    stamp: { es: "Récord", en: "Record" },
+  },
+  {
+    id: "festivalcine", match: dated({ 2027: ["02-26", "03-07"] }), icon: "FilmSlate",
+    accent: ["#ff6b3d", "#ec5a2b"],
+    fx: [
+      { kind: "stars", colors: ["#fff3c4", "#ffffff"], colorsLight: ["#c9a23a", "#9c7414"], count: 40 },
+      { kind: "shapes", shapes: [["clapper", 2], ["star", 1]], size: [24, 38], count: 10 },
+    ],
+    badge: { es: "Festival de Cine de Málaga", en: "Málaga Film Festival" },
+    stamp: { es: "Caso de película", en: "Movie case" },
+  },
+  {
+    id: "gamescom", match: dated({ 2027: ["08-25", "08-29"] }), icon: "GameController",
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: [
+      { kind: "pixels", colors: ["#4fc3f7", "#ff5c8a", "#4cff9a", "#f5c542"], count: 22 },
+      { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 12 },
+    ],
+    badge: { es: "Semana de la Gamescom", en: "Gamescom week" },
+    stamp: { es: "Pulsa start", en: "Press start" },
+  },
+  {
+    id: "semananegra", match: semanaNegra, icon: "MagnifyingGlass",
+    accent: ["#e8b04a", "#9a6512"],
+    fx: [
+      { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#9b9ba4", "#e8b04a"], colorsLight: ["#595964", "#9a6512"], count: 26 },
+      { kind: "shapes", shapes: [["magnifier", 2], ["fedora", 2]], size: [24, 38], count: 10 },
+    ],
+    badge: { es: "Semana Negra de Gijón · temporada de novela negra", en: "Gijón Black Week · crime fiction season" },
+    stamp: { es: "Semana negra", en: "Black week" },
+  },
+  {
+    id: "adventofcode", match: inRange(1201, 1212), icon: "Star",
+    accent: ["#f5d142", "#9c7a00"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "*", scale: 1.8, alpha: 0.8, colors: ["#f5d142", "#ffe98a"], colorsLight: ["#b8930a", "#d9b42a"], count: 30 },
+      { kind: "glyphs", mono: true, chars: "{}[]()<>=;", scale: 1.4, alpha: 0.6, colors: ["#2ecc71", "#7ee0a3"], colorsLight: ["#138a48", "#2ecc71"], count: 22 },
+      { kind: "shapes", shapes: [["star", 1], ["tree", 1]], size: [22, 34], count: 8 },
+    ],
+    badge: { es: "Advent of Code · un puzzle al día hasta el 12", en: "Advent of Code · one puzzle a day until the 12th" },
+    stamp: { es: "Puzzle resuelto", en: "Puzzle solved" },
   },
 
   // ---- periodos
@@ -184,6 +290,16 @@ export const EVENTS = [
     ],
     badge: { es: "Semana de Halloween", en: "Halloween week" },
     stamp: { es: "Caso paranormal", en: "Paranormal case" },
+  },
+  {
+    id: "hacktoberfest", match: inRange(1001, 1031), icon: "GitPullRequest",
+    accent: ["#b06bff", "#7c3fe0"],
+    fx: [
+      { kind: "glyphs", mono: true, bold: true, chars: "{}<>/;=()[]+-", scale: 1.7, alpha: 0.7, colors: ["#b06bff", "#ff8ae2", "#7cc4ff"], colorsLight: ["#7c3fe0", "#d63a9a", "#2b72c4"], count: 45 },
+      { kind: "shapes", shapes: [["pixelheart", 1], ["coin", 1]], size: [18, 26], count: 6 },
+    ],
+    badge: { es: "Hacktoberfest · el mes del open source", en: "Hacktoberfest · open source month" },
+    stamp: { es: "PR aceptada", en: "PR merged" },
   },
 ];
 

@@ -134,8 +134,8 @@ export const KINDS = {
     draw(ctx, p, fx) {
       if (!p.ch) p.ch = pick([...fx.chars]);
       const family = fx.serif ? "Georgia, serif" : fx.mono ? "ui-monospace, monospace" : "system-ui, sans-serif";
-      ctx.globalAlpha = 0.5; ctx.fillStyle = p.color;
-      ctx.font = `${Math.round(p.s)}px ${family}`;
+      ctx.globalAlpha = fx.alpha ?? 0.5; ctx.fillStyle = p.color;
+      ctx.font = `${fx.bold ? "700 " : ""}${Math.round(p.s * (fx.scale || 1))}px ${family}`;
       ctx.fillText(p.ch, p.x + p.dx, p.y);
     },
   },
