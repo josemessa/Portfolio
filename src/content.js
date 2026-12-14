@@ -1,0 +1,261 @@
+// Textos del portfolio en español e inglés.
+// Para cambiar cualquier frase, edita aquí: los componentes solo leen de este archivo.
+
+export const contact = {
+  email: "josemesamarin@gmail.com",
+  linkedin: "https://www.linkedin.com/in/jose-mesa",
+  github: "https://github.com/josemessa",
+  whatsapp: "https://wa.me/34664454043",
+};
+
+export const content = {
+  es: {
+    nav: {
+      about: "Sobre mí",
+      experience: "Experiencia",
+      projects: "Proyectos",
+      stack: "Stack",
+      cta: "Escríbeme",
+      theme: "Cambiar tema",
+      lang: "Switch to English",
+      menu: "Abrir menú",
+      accent: "Color de énfasis",
+      accents: { orange: "Naranja", blue: "Azul", green: "Verde", violet: "Violeta", pink: "Rosa" },
+    },
+    hero: {
+      hello: "Hola, soy Jose Mesa.",
+      role: "Full stack developer.",
+      sub: "Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, con PHP, MongoDB, JavaScript e IA.",
+      primary: "Ver experiencia",
+      photoAlt: "Jose Mesa con la mano hacia la cámara",
+    },
+    about: {
+      title: "Sobre mí",
+      p1: "Soy de Málaga y vivo en Mijas Costa. Antes de programar fui cocinero y comerciante, y de esos años me traje dos cosas: trabajar bajo presión sin perder el orden y entender lo que necesita la persona que tengo delante.",
+      p2: "Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web. Me gusta el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real.",
+      p3: "Fuera del trabajo, videojuegos y novela negra.",
+      file: {
+        label: "Expediente nº 042",
+        name: "Jose Mesa",
+        rows: [
+          ["Origen", "Málaga"],
+          ["Paradero", "Mijas Costa"],
+          ["Antecedentes", "Cocinero, comerciante"],
+          ["Ocupación", "Full stack developer"],
+          ["Debilidades", "Videojuegos, novela negra"],
+        ],
+        stamp: "Caso abierto",
+        note: "Sospechoso de pasar noches enteras con un mando o con una novela negra entre las manos.",
+      },
+    },
+    experience: {
+      title: "Experiencia",
+      role: "Full Stack Developer",
+      company: "Zoddak",
+      period: "2024 - Actualidad",
+      summary:
+        "Zoddak es una plataforma SaaS para agencias inmobiliarias de la Costa del Sol y la Costa Blanca. Estoy en el equipo desde el inicio del desarrollo de la plataforma y trabajo en todo el producto: backend, frontend, integraciones con terceros y datos.",
+      stats: [
+        { value: "Casi 3", label: "años en el producto, desde el día uno" },
+        { value: "1.200+", label: "commits desde la migración a CI4" },
+      ],
+      visit: "Visitar zoddak.com",
+      items: {
+        ai: {
+          title: "IA dentro del producto",
+          body: "Informes y valoraciones de inmuebles generados con la API de OpenAI, y un asistente conversacional integrado en la app, también en móvil.",
+        },
+        migration: {
+          title: "Migración a CodeIgniter 4",
+          body: "Paso de la base heredada en CI3 a CI4 con una capa de compatibilidad, sin parar el servicio.",
+        },
+        crm: {
+          title: "CRM y MLS",
+          body: "Gestión de contactos, leads y agenda, y un MLS para que las agencias compartan inmuebles entre ellas.",
+        },
+        portals: {
+          title: "Portales inmobiliarios",
+          body: "Integración con portales como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.",
+        },
+        payments: {
+          title: "Pagos y suscripciones",
+          body: "Planes por mercado con Stripe y una API de precios que alimenta la web pública.",
+        },
+        comms: {
+          title: "Email, newsletters y PDF",
+          body: "Campañas, emails transaccionales con Postmark y generación de propuestas y valoraciones en PDF.",
+        },
+        more: {
+          title: "Y también",
+          tags: ["PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
+        },
+      },
+    },
+    projects: {
+      title: "Otros proyectos",
+      intro: "Además de Zoddak, he desarrollado estos proyectos.",
+      items: [
+        {
+          key: "embarcapp",
+          title: "EmbarcApp",
+          body: "Plataforma donde las navieras publican sus puestos de contratación para alumnos recién titulados, para que den el salto del aula al barco.",
+          kind: "Empleo",
+        },
+        {
+          key: "adoption",
+          title: "Azoopta",
+          body: "Plataforma de adopción de animales de ámbito nacional, para dar visibilidad a los animales en adopción y ponerlos en contacto con quien quiere adoptar.",
+          kind: "Plataforma nacional",
+        },
+        {
+          key: "telegram",
+          title: "Bots para Telegram",
+          body: "Varios bots hechos a medida para automatizar tareas y dar servicio directamente desde Telegram.",
+          kind: "Automatización",
+        },
+      ],
+    },
+    stack: {
+      title: "Con qué trabajo",
+      groups: [
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "APIs REST", "Composer"] },
+        { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML y CSS", "Bootstrap", "Leaflet"] },
+        { name: "Datos e integraciones", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark"] },
+        { name: "Herramientas", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
+      ],
+    },
+    contactSection: {
+      title: "¿Hablamos?",
+      body: "Si tienes un proyecto o una oferta en la que encaje, escríbeme. Respondo rápido.",
+      cta: "Escríbeme",
+      copy: "Copiar email",
+      copied: "Copiado",
+    },
+    footer: "Hecho con React y Vite.",
+  },
+
+  en: {
+    nav: {
+      about: "About",
+      experience: "Experience",
+      projects: "Projects",
+      stack: "Stack",
+      cta: "Get in touch",
+      theme: "Toggle theme",
+      lang: "Cambiar a español",
+      menu: "Open menu",
+      accent: "Accent colour",
+      accents: { orange: "Orange", blue: "Blue", green: "Green", violet: "Violet", pink: "Pink" },
+    },
+    hero: {
+      hello: "Hi, I'm Jose Mesa.",
+      role: "Full stack developer.",
+      sub: "For almost three years I've been building Zoddak, a real estate SaaS, with PHP, MongoDB, JavaScript and AI.",
+      primary: "See experience",
+      photoAlt: "Jose Mesa holding his hand towards the camera",
+    },
+    about: {
+      title: "About me",
+      p1: "I'm from Málaga and live in Mijas Costa. Before coding I worked as a chef and in retail, and I kept two things from those years: staying organised under pressure and understanding what the person in front of me actually needs.",
+      p2: "The internet and computers were always my thing, so I moved into web development. I like the spot where logic meets product: code that is well built and also solves something real.",
+      p3: "Outside work: video games and crime novels.",
+      file: {
+        label: "Case file no. 042",
+        name: "Jose Mesa",
+        rows: [
+          ["Origin", "Málaga"],
+          ["Whereabouts", "Mijas Costa"],
+          ["Priors", "Chef, retail"],
+          ["Occupation", "Full stack developer"],
+          ["Weaknesses", "Video games, crime novels"],
+        ],
+        stamp: "Case open",
+        note: "Suspected of spending whole nights with a controller or a crime novel.",
+      },
+    },
+    experience: {
+      title: "Experience",
+      role: "Full Stack Developer",
+      company: "Zoddak",
+      period: "2024 - Present",
+      summary:
+        "Zoddak is a SaaS platform for real estate agencies on the Costa del Sol and Costa Blanca. I've been on the team since development of the platform began, and I work across the whole product: backend, frontend, third-party integrations and data.",
+      stats: [
+        { value: "Almost 3", label: "years on the product, since day one" },
+        { value: "1,200+", label: "commits since the CI4 migration" },
+      ],
+      visit: "Visit zoddak.com",
+      items: {
+        ai: {
+          title: "AI inside the product",
+          body: "Property reports and valuations generated with the OpenAI API, plus a conversational assistant built into the app, mobile included.",
+        },
+        migration: {
+          title: "Migration to CodeIgniter 4",
+          body: "Moved the legacy CI3 codebase to CI4 through a compatibility layer, without taking the service down.",
+        },
+        crm: {
+          title: "CRM and MLS",
+          body: "Contacts, leads and calendar management, plus an MLS so agencies can share listings with each other.",
+        },
+        portals: {
+          title: "Property portals",
+          body: "Integration with portals such as Idealista and Immowelt through feeds and APIs, plus a search engine that aggregates listings from several sources and flags duplicates.",
+        },
+        payments: {
+          title: "Payments and plans",
+          body: "Per-market plans on Stripe and a pricing API that feeds the public website.",
+        },
+        comms: {
+          title: "Email, newsletters and PDF",
+          body: "Campaigns, transactional email with Postmark and PDF generation for proposals and valuations.",
+        },
+        more: {
+          title: "Also",
+          tags: ["PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
+        },
+      },
+    },
+    projects: {
+      title: "Other projects",
+      intro: "Besides Zoddak, I have built these projects.",
+      items: [
+        {
+          key: "embarcapp",
+          title: "EmbarcApp",
+          body: "A platform where shipping companies post job openings for newly graduated students, to help them make the jump from the classroom to the ship.",
+          kind: "Jobs",
+        },
+        {
+          key: "adoption",
+          title: "Azoopta",
+          body: "A nationwide animal adoption platform that gave animals up for adoption more visibility and connected them with people looking to adopt.",
+          kind: "Nationwide platform",
+        },
+        {
+          key: "telegram",
+          title: "Telegram bots",
+          body: "Several custom bots that automate tasks and provide services straight from Telegram.",
+          kind: "Automation",
+        },
+      ],
+    },
+    stack: {
+      title: "What I work with",
+      groups: [
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "REST APIs", "Composer"] },
+        { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML & CSS", "Bootstrap", "Leaflet"] },
+        { name: "Data & integrations", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark"] },
+        { name: "Tools", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
+      ],
+    },
+    contactSection: {
+      title: "Let's talk",
+      body: "If you have a project or a role where I'd fit, get in touch. I reply fast.",
+      cta: "Get in touch",
+      copy: "Copy email",
+      copied: "Copied",
+    },
+    footer: "Built with React and Vite.",
+  },
+};
