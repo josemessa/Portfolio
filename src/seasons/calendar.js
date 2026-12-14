@@ -107,14 +107,6 @@ const dated = (table) => (date) => {
   return v >= m1 * 100 + d1 && v <= m2 * 100 + d2;
 };
 
-// Semana Negra de Gijón: diez días desde el primer viernes de julio
-// (cuadra con 2025: 4 jul y 2026: 3-12 jul; aproximado).
-function semanaNegra(date) {
-  const y = date.getFullYear();
-  const jul1 = ymd(y, 7, 1);
-  const start = addDays(jul1, (5 - jul1.getDay() + 7) % 7);
-  return between(date, start, addDays(start, 9));
-}
 
 export const EVENTS = [
   // ---- días sueltos primero: ganan a los periodos largos
@@ -150,20 +142,6 @@ export const EVENTS = [
     stamp: { es: "Año nuevo", en: "New year" },
   },
   {
-    id: "sanvalentin", ...weekOf(2, 14),
-    name: { es: "San Valentín", en: "Valentine's Day" }, icon: "Heart",
-    accent: ["#ff5c8a", "#d63a6a"],
-    fx: [
-      { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 16 },
-      { kind: "shapes", shapes: [["heart", 1]], colors: ["#ff5c8a", "#ff3d6e", "#ff9bb8"], size: [20, 32], count: 10 },
-    ],
-    badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
-    info: {
-      es: "El 14 de febrero es el día de los enamorados: flores, cartas y cenas para dos. Y también un buen día para decirle a tu código que lo quieres, aunque no compile a la primera.",
-      en: "February 14th is the day for lovers: flowers, letters and dinners for two. And a good day to tell your code you love it, even when it doesn't compile on the first try.",
-    },
-  },
-  {
     id: "andalucia", ...weekOf(2, 28),
     name: { es: "el Día de Andalucía", en: "Andalusia Day" }, icon: "Flag",
     accent: ["#2ecc71", "#138a48"],
@@ -172,17 +150,6 @@ export const EVENTS = [
     info: {
       es: "Fiesta de Andalucía: recuerda el referéndum del 28 de febrero de 1980, en el que los andaluces votaron por su autonomía. Se celebra con la bandera verde y blanca en balcones y colegios, y en muchas casas con un desayuno de pan con aceite.",
       en: "Andalusia's regional day marks the referendum of 28 February 1980, when Andalusians voted for self-government. It's celebrated with the green and white flag on balconies and in schools, and in many homes with a breakfast of bread and olive oil.",
-    },
-  },
-  {
-    id: "8m", ...weekOf(3, 8),
-    name: { es: "el 8M, Día Internacional de la Mujer", en: "International Women's Day (8M)" }, icon: "FlowerTulip",
-    accent: ["#b57bff", "#8a4fe0"],
-    fx: { kind: "petals", colors: ["#b57bff", "#d9b8ff", "#8a4fe0"], count: 30 },
-    badge: { es: "8M · Día Internacional de la Mujer", en: "8M · International Women's Day" },
-    info: {
-      es: "Día Internacional de la Mujer, por la igualdad entre mujeres y hombres. Se celebra desde principios del siglo XX y la ONU lo adoptó en 1975. En España, el 8M llena las calles de manifestaciones cada año.",
-      en: "International Women's Day, for equality between women and men. It has been held since the early 20th century and the UN adopted it in 1975. In Spain, 8M fills the streets with marches every year.",
     },
   },
   {
@@ -195,18 +162,6 @@ export const EVENTS = [
       es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π. Lo empezó a celebrar el museo Exploratorium de San Francisco en 1988, coincide con el cumpleaños de Einstein y desde 2020 es también el Día Internacional de las Matemáticas.",
       en: "March 14th is written 3/14, like the first digits of π. San Francisco's Exploratorium museum started celebrating it in 1988, it's also Einstein's birthday, and since 2020 it has been the International Day of Mathematics too.",
     },
-  },
-  {
-    id: "libro", ...weekOf(4, 23),
-    name: { es: "el Día del Libro", en: "World Book Day" }, icon: "BookOpen",
-    accent: ["#e8b04a", "#9a6512"],
-    fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
-    badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
-    info: {
-      es: "El 23 de abril es el Día Internacional del Libro, elegido por la UNESCO en 1995 porque es la fecha con la que se recuerda la muerte de Cervantes y de Shakespeare, en 1616. Y la novela negra es una de mis aficiones.",
-      en: "April 23rd is World Book Day, chosen by UNESCO in 1995 because it's the date that commemorates the deaths of Cervantes and Shakespeare in 1616. And crime fiction is one of my favourite things.",
-    },
-    stamp: { es: "Caso literario", en: "Literary case" },
   },
   {
     id: "friki", ...weekOf(5, 25),
@@ -223,17 +178,6 @@ export const EVENTS = [
       en: "A day to celebrate video games, comics, role-playing and sci-fi. It started in Spain in 2006 and falls on May 25th because the first Star Wars came out on that day in 1977. It's also Towel Day, in honour of Douglas Adams.",
     },
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
-  },
-  {
-    id: "orgullo", ...weekOf(6, 28),
-    name: { es: "el Orgullo LGTBIQ+", en: "Pride Day" }, icon: "Rainbow",
-    accent: ["#ff5fa2", "#d6337a"],
-    fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
-    badge: { es: "Orgullo LGTBIQ+", en: "Pride" },
-    info: {
-      es: "El Orgullo LGTBIQ+ recuerda los disturbios de Stonewall, en Nueva York, el 28 de junio de 1969, que marcaron el inicio del movimiento por los derechos LGTBIQ+. El de Madrid es uno de los más grandes de Europa.",
-      en: "Pride commemorates the Stonewall riots in New York on 28 June 1969, which marked the start of the LGBTQ+ rights movement. Madrid's is one of the biggest in Europe.",
-    },
   },
   {
     id: "programador", ...weekOf(programmerDay),
@@ -581,90 +525,6 @@ export const EVENTS = [
     },
   },
   {
-    id: "mundial2030", match: dated({ 2030: ["06-08", "07-21"] }), icon: "SoccerBall",
-    accent: ["#ff4d4d", "#cc2e2e"],
-    fx: [
-      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
-      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
-    ],
-    badge: { es: "Mundial 2030 · esta vez también en casa", en: "World Cup 2030 · partly at home this time" },
-    info: {
-      es: "El Mundial 2030 se juega en España, Portugal y Marruecos, y los tres primeros partidos en Uruguay, Argentina y Paraguay. Es por el centenario: el primer Mundial se jugó en Uruguay en 1930.",
-      en: "The 2030 World Cup is hosted by Spain, Portugal and Morocco, with the first three games in Uruguay, Argentina and Paraguay. It's for the centenary: the first World Cup was played in Uruguay in 1930.",
-    },
-    stamp: { es: "Fuera de juego", en: "Offside" },
-  },
-  {
-    id: "eurocopa", match: dated({ 2028: ["06-09", "07-09"] }), icon: "SoccerBall",
-    accent: ["#ff4d4d", "#cc2e2e"],
-    fx: [
-      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
-      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
-    ],
-    badge: { es: "Eurocopa 2028", en: "Euro 2028" },
-    info: {
-      es: "La Eurocopa 2028 se juega en el Reino Unido e Irlanda. España llega como la selección con más títulos: 1964, 2008, 2012 y 2024.",
-      en: "Euro 2028 is hosted by the United Kingdom and Ireland. Spain arrives as the team with the most titles: 1964, 2008, 2012 and 2024.",
-    },
-    stamp: { es: "Fuera de juego", en: "Offside" },
-  },
-  {
-    id: "mundialfemenino", match: dated({ 2027: ["06-24", "07-25"] }), icon: "SoccerBall",
-    accent: ["#ff4d4d", "#cc2e2e"],
-    fx: [
-      { kind: "confetti", colors: ["#e63946", "#f5c542"], count: 35 },
-      { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
-    ],
-    badge: { es: "Mundial femenino 2027", en: "Women's World Cup 2027" },
-    info: {
-      es: "El Mundial femenino 2027 se juega en Brasil, el primero en Sudamérica. España defiende el título que ganó en 2023 en Sídney.",
-      en: "The 2027 Women's World Cup is played in Brazil, the first one in South America. Spain defends the title it won in Sydney in 2023.",
-    },
-    stamp: { es: "Fuera de juego", en: "Offside" },
-  },
-  {
-    id: "olimpiadas", match: dated({ 2028: ["07-14", "07-30"] }), icon: "Medal",
-    accent: ["#f5c542", "#a87b12"],
-    fx: [
-      { kind: "confetti", colors: ["#2f74e8", "#f5c542", "#1a1a1f", "#2ecc71", "#e63946"], colorsLight: ["#2f74e8", "#f5c542", "#2ecc71", "#e63946"], count: 30 },
-      { kind: "shapes", shapes: [["medal", 1]], colors: ["#f5c542", "#f5c542", "#c9ccd3", "#cd7f32"], size: [26, 40], count: 12 },
-    ],
-    badge: { es: "Juegos Olímpicos de Los Ángeles 2028", en: "LA 2028 Olympic Games" },
-    info: {
-      es: "Los Juegos Olímpicos de 2028 se celebran en Los Ángeles, que ya los organizó en 1932 y 1984. Estrenan deportes como el cricket, el flag football y el lacrosse.",
-      en: "The 2028 Olympic Games are held in Los Angeles, which already hosted them in 1932 and 1984. New sports include cricket, flag football and lacrosse.",
-    },
-    stamp: { es: "Récord", en: "Record" },
-  },
-  {
-    id: "olimpiadasinvierno", match: dated({ 2030: ["02-01", "02-17"] }), icon: "Medal",
-    accent: ["#7cc4ff", "#2b72c4"],
-    fx: [
-      { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 35 },
-      { kind: "shapes", shapes: [["medal", 1], ["flake", 1]], colors: ["#f5c542", "#c9ccd3", "#cd7f32"], size: [24, 38], count: 12 },
-    ],
-    badge: { es: "Juegos Olímpicos de Invierno 2030", en: "2030 Winter Olympics" },
-    info: {
-      es: "Los Juegos Olímpicos de Invierno de 2030 se celebran en los Alpes franceses: esquí, snowboard, patinaje y hockey sobre hielo durante dos semanas y media.",
-      en: "The 2030 Winter Olympics take place in the French Alps: skiing, snowboarding, skating and ice hockey for two and a half weeks.",
-    },
-    stamp: { es: "Récord", en: "Record" },
-  },
-  {
-    id: "festivalcine", match: dated({ 2027: ["02-26", "03-07"] }), icon: "FilmSlate",
-    accent: ["#ff6b3d", "#ec5a2b"],
-    fx: [
-      { kind: "stars", colors: ["#fff3c4", "#ffffff"], colorsLight: ["#c9a23a", "#9c7414"], count: 40 },
-      { kind: "shapes", shapes: [["clapper", 2], ["star", 1]], size: [24, 38], count: 10 },
-    ],
-    badge: { es: "Festival de Cine de Málaga", en: "Málaga Film Festival" },
-    info: {
-      es: "El Festival de Málaga, dedicado al cine en español, se celebra desde 1998. Durante diez días hay estrenos, alfombra roja en el centro y su premio principal, la Biznaga de Oro.",
-      en: "The Málaga Film Festival, devoted to Spanish-language cinema, has been held since 1998. For ten days there are premieres, a red carpet in the city centre and its top award, the Golden Biznaga.",
-    },
-    stamp: { es: "Caso de película", en: "Movie case" },
-  },
-  {
     id: "gamescom", match: dated({ 2027: ["08-25", "08-29"] }), icon: "GameController",
     accent: ["#4fc3f7", "#1a7fc0"],
     fx: [
@@ -678,20 +538,6 @@ export const EVENTS = [
       en: "Europe's biggest video game fair, held every August in Cologne, Germany, since 2009. The big studios use it to announce games, and you can try titles that aren't out yet.",
     },
     stamp: { es: "Pulsa start", en: "Press start" },
-  },
-  {
-    id: "semananegra", match: semanaNegra, icon: "MagnifyingGlass",
-    accent: ["#e8b04a", "#9a6512"],
-    fx: [
-      { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#9b9ba4", "#e8b04a"], colorsLight: ["#595964", "#9a6512"], count: 26 },
-      { kind: "shapes", shapes: [["magnifier", 2], ["fedora", 2]], size: [24, 38], count: 10 },
-    ],
-    badge: { es: "Semana Negra de Gijón · temporada de novela negra", en: "Gijón Black Week · crime fiction season" },
-    info: {
-      es: "Festival de novela negra que se celebra cada julio en Gijón desde 1988. Mezcla presentaciones de libros, charlas y verbena junto a la playa, y entrega el Premio Hammett a la mejor novela negra en español. La novela negra es una de mis aficiones.",
-      en: "A crime fiction festival held every July in Gijón since 1988. It mixes book launches, talks and a seaside fair, and awards the Hammett Prize for the best crime novel in Spanish. Crime fiction is one of my favourite things.",
-    },
-    stamp: { es: "Semana negra", en: "Black week" },
   },
   {
     id: "adventofcode", match: inRange(1201, 1212), icon: "Star",

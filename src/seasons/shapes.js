@@ -263,16 +263,6 @@ export const SHAPES = {
     ctx.globalCompositeOperation = "source-over";
   },
 
-  // Uva (las doce de Nochevieja).
-  grapes(ctx, s) {
-    ctx.fillStyle = "#8fc93a";
-    const r = s * 0.1;
-    [[0, -0.2], [-0.12, -0.2], [0.12, -0.2], [-0.06, -0.04], [0.06, -0.04], [-0.17, -0.04], [0.17, -0.04], [0, 0.12], [-0.11, 0.12], [0.11, 0.12], [-0.05, 0.27], [0.05, 0.27]]
-      .forEach(([x, y]) => { circle(ctx, x * s * 1.2, y * s * 1.2, r); ctx.fill(); });
-    ctx.strokeStyle = "#6b4a2a"; ctx.lineWidth = s * 0.04;
-    ctx.beginPath(); ctx.moveTo(0, -s * 0.34); ctx.lineTo(s * 0.06, -s * 0.48); ctx.stroke();
-  },
-
   // Farolillo de feria.
   lantern(ctx, s, light, p) {
     ctx.fillStyle = p.color || "#ff4f6d";
@@ -322,44 +312,6 @@ export const SHAPES = {
       [...row].forEach((c, x) => c === "1" && ctx.fillRect((x - 3.5) * u, (y - 3) * u, u, u)));
   },
 
-  // Balón de fútbol clásico.
-  football(ctx, s, light) {
-    const r = s * 0.45;
-    circle(ctx, 0, 0, r); ctx.fillStyle = "#ffffff"; ctx.fill();
-    ctx.strokeStyle = light ? OUTLINE : "rgb(0 0 0 / .35)"; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = "#1a1a1f";
-    const pent = (cx, cy, rr, rot) => {
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) { const a = rot + (i / 5) * TAU; ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
-      ctx.closePath(); ctx.fill();
-    };
-    pent(0, 0, r * 0.34, -Math.PI / 2);
-    ctx.save(); circle(ctx, 0, 0, r); ctx.clip();
-    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i / 5) * TAU + Math.PI / 5; pent(Math.cos(a) * r * 0.95, Math.sin(a) * r * 0.95, r * 0.3, a + Math.PI / 2); }
-    ctx.restore();
-  },
-
-  // Copa de campeones.
-  trophy(ctx, s) {
-    ctx.fillStyle = "#f5c542"; ctx.strokeStyle = "#f5c542"; ctx.lineWidth = s * 0.06;
-    ctx.beginPath(); ctx.moveTo(-s * 0.28, -s * 0.38); ctx.lineTo(s * 0.28, -s * 0.38);
-    ctx.quadraticCurveTo(s * 0.28, s * 0.05, 0, s * 0.1); ctx.quadraticCurveTo(-s * 0.28, s * 0.05, -s * 0.28, -s * 0.38); ctx.fill();
-    ctx.beginPath(); ctx.arc(-s * 0.3, -s * 0.2, s * 0.12, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-    ctx.beginPath(); ctx.arc(s * 0.3, -s * 0.2, s * 0.12, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
-    ctx.fillRect(-s * 0.05, s * 0.08, s * 0.1, s * 0.2);
-    ctx.fillStyle = "#c99a12"; ctx.fillRect(-s * 0.22, s * 0.28, s * 0.44, s * 0.12);
-  },
-
-  // Medalla (oro, plata o bronce según p.color).
-  medal(ctx, s, light, p) {
-    ctx.fillStyle = "#2f74e8"; ctx.beginPath(); ctx.moveTo(-s * 0.22, -s * 0.5); ctx.lineTo(-s * 0.06, -s * 0.5); ctx.lineTo(s * 0.06, -s * 0.05); ctx.lineTo(-s * 0.08, -s * 0.05); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#e63946"; ctx.beginPath(); ctx.moveTo(s * 0.22, -s * 0.5); ctx.lineTo(s * 0.06, -s * 0.5); ctx.lineTo(-s * 0.06, -s * 0.05); ctx.lineTo(s * 0.08, -s * 0.05); ctx.closePath(); ctx.fill();
-    const c = p.color || "#f5c542";
-    circle(ctx, 0, s * 0.18, s * 0.26); ctx.fillStyle = c; ctx.fill();
-    ctx.strokeStyle = "rgb(0 0 0 / .2)"; ctx.lineWidth = s * 0.04; circle(ctx, 0, s * 0.18, s * 0.18); ctx.stroke();
-    ctx.save(); ctx.translate(0, s * 0.18); ctx.fillStyle = "rgb(255 255 255 / .55)"; star(ctx, s * 0.1); ctx.fill(); ctx.restore();
-  },
-
   // Lupa de detective.
   magnifier(ctx, s, light) {
     ctx.strokeStyle = "#7a4a2a"; ctx.lineCap = "round"; ctx.lineWidth = s * 0.12;
@@ -369,30 +321,6 @@ export const SHAPES = {
     ctx.strokeStyle = light ? "#5a5a66" : "#c9c9d1"; ctx.lineWidth = s * 0.07; ctx.stroke();
     ctx.strokeStyle = "rgb(255 255 255 / .6)"; ctx.lineWidth = s * 0.04;
     ctx.beginPath(); ctx.arc(-s * 0.1, -s * 0.1, s * 0.17, Math.PI * 1.1, Math.PI * 1.45); ctx.stroke();
-  },
-
-  // Sombrero de detective (fedora).
-  fedora(ctx, s, light) {
-    ctx.fillStyle = light ? "#3a3a44" : "#8a8a96";
-    ctx.beginPath(); ctx.ellipse(0, s * 0.18, s * 0.5, s * 0.12, 0, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-s * 0.3, s * 0.16);
-    ctx.quadraticCurveTo(-s * 0.32, -s * 0.3, -s * 0.05, -s * 0.24);
-    ctx.quadraticCurveTo(0, -s * 0.16, s * 0.05, -s * 0.24);
-    ctx.quadraticCurveTo(s * 0.32, -s * 0.3, s * 0.3, s * 0.16); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#1a1a1f"; ctx.fillRect(-s * 0.3, s * 0.02, s * 0.6, s * 0.09);
-  },
-
-  // Claqueta de cine.
-  clapper(ctx, s, light) {
-    const w = s * 0.8, h = s * 0.5;
-    ctx.fillStyle = light ? "#2a2a30" : "#3a3a44"; ctx.fillRect(-w / 2, -h * 0.25, w, h);
-    ctx.save(); ctx.translate(-w / 2, -h * 0.25); ctx.rotate(-0.25);
-    ctx.fillStyle = "#f2f2f2"; ctx.fillRect(0, -h * 0.3, w, h * 0.3);
-    ctx.fillStyle = "#1a1a1f";
-    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4 + w * 0.05, -h * 0.3); ctx.lineTo(i * w / 4 + w * 0.15, -h * 0.3); ctx.lineTo(i * w / 4 + w * 0.08, 0); ctx.lineTo(i * w / 4 - w * 0.02, 0); ctx.closePath(); ctx.fill(); }
-    ctx.restore();
-    ctx.strokeStyle = "rgb(255 255 255 / .5)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(-w * 0.4, h * 0.05); ctx.lineTo(w * 0.4, h * 0.05); ctx.moveTo(-w * 0.4, h * 0.2); ctx.lineTo(w * 0.1, h * 0.2); ctx.stroke();
   },
 
   // Mando de consola genérico.
