@@ -8,7 +8,7 @@
 //           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
 //   badge   texto de la etiqueta { es, en }
-//   name    (días con ...weekOf) nombre con artículo para anunciarlo desde el lunes
+//   name    (días con ...weekOf) nombre con artículo para el resto de su semana
 //           (fx y badge también pueden ser una función de la fecha, ver Nochevieja)
 //   info    (opcional) explicación que se abre al pulsar la etiqueta { es, en }
 //   stamp   (opcional) texto del sello del expediente en "Sobre mí"
@@ -49,19 +49,23 @@ function feria(date) {
   return between(date, addDays(start, -1), addDays(start, 7));
 }
 
-// Días señalados que se anuncian desde el lunes de su semana hasta el propio día;
-// cuando ya han pasado vuelve la estación. `day(año)` da la fecha del evento.
-// El día exacto gana a todo; los días previos solo se muestran si no hay otro evento
-// (ver themeFor) y cambian el texto (ver soon).
+// Días señalados que se muestran toda su semana, de lunes a domingo: antes del día
+// se anuncian y después se cuentan en pasado. `day(año)` da la fecha del evento.
+// El día exacto gana a todo; el resto de la semana solo se muestra si no hay otro
+// evento (ver themeFor) y cambia el texto (ver around).
 const weekOf = (m, d) => {
   const day = typeof m === "function" ? m : (y) => ymd(y, m, d);
   return { day, match: (date) => date.getTime() === day(date.getFullYear()).getTime() };
 };
 const monday = (date) => addDays(date, -((date.getDay() + 6) % 7));
-const previewing = (theme, date) => {
-  if (!theme.day) return false;
+// "before" si el día llega más adelante esta semana, "after" si ya pasó esta semana.
+const weekPart = (theme, date) => {
+  if (!theme.day) return null;
   const day = theme.day(date.getFullYear());
-  return date < day && date >= monday(day);
+  const mon = monday(day);
+  if (date < day && date >= mon) return "before";
+  if (date > day && date <= addDays(mon, 6)) return "after";
+  return null;
 };
 
 // Días que siguen una regla: n-ésimo día de la semana del mes (wd: 0 = domingo ... 6 = sábado)
@@ -835,14 +839,22 @@ export const SEASONS = [
 
 export const ALL = [...EVENTS, ...SEASONS];
 
+function closest(date, part) {
+  const gap = (e) => Math.abs(e.day(date.getFullYear()) - date);
+  return EVENTS.filter((e) => weekPart(e, date) === part).sort((a, b) => gap(a) - gap(b))[0];
+}
+
 export function themeFor(date) {
   return EVENTS.find((e) => e.match(date))
-    || EVENTS.find((e) => previewing(e, date)) // semana previa de un día señalado
+    // Resto de la semana de un día señalado: antes los que vienen que los que ya pasaron,
+    // y entre varios, el más cercano.
+    || closest(date, "before") || closest(date, "after")
     || SEASONS.find((s) => s.match(date)) || SEASONS[0];
 }
 
-// Textos de los días previos: "Este jueves es el Día del Orgullo Friki".
-function soon(theme, date) {
+// Textos del resto de la semana: "Este jueves es el Día del Orgullo Friki" antes,
+// "El martes fue el Día de π" después (y entonces la explicación de siempre).
+function around(theme, date, part) {
   const day = theme.day(date.getFullYear());
   const fmt = (lang, opts) => new Intl.DateTimeFormat(lang, opts).format(day);
   const wd = { es: fmt("es-ES", { weekday: "long" }), en: fmt("en-GB", { weekday: "long" }) };
@@ -852,6 +864,19 @@ function soon(theme, date) {
   };
   const { es, en } = theme.name;
   const En = en[0].toUpperCase() + en.slice(1);
+  if (part === "after") {
+    const yesterday = addDays(day, 1).getTime() === date.getTime();
+    return {
+      ...theme,
+      badge: yesterday
+        ? { es: `Ayer fue ${es}`, en: `Yesterday was ${en}` }
+        : { es: `El ${wd.es} fue ${es}`, en: `${wd.en} was ${en}` },
+      info: {
+        es: `Fue el ${full.es}. ${theme.info?.es ?? ""}`.trim(),
+        en: `It was on ${full.en}. ${theme.info?.en ?? ""}`.trim(),
+      },
+    };
+  }
   const tomorrow = addDays(date, 1).getTime() === day.getTime();
   return {
     ...theme,
@@ -876,7 +901,8 @@ export function currentTheme(now = new Date()) {
     if (f) date = ymd(+f[1], +f[2], +f[3]);
   } catch { /* sin window */ }
   let theme = forced || themeFor(date);
-  if (previewing(theme, date)) theme = soon(theme, date);
+  const part = weekPart(theme, date);
+  if (part) theme = around(theme, date, part);
   // Campos que dependen de la fecha (p. ej. el año en Nochevieja).
   const at = (v) => (typeof v === "function" ? v(date) : v);
   return { ...theme, fx: at(theme.fx), badge: at(theme.badge) };
