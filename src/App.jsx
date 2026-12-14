@@ -4,6 +4,7 @@ import usePrefs from "./hooks/usePrefs";
 import useSeason from "./seasons/useSeason";
 import SeasonFx from "./seasons/SeasonFx";
 import DevThemePicker from "./seasons/DevThemePicker";
+import ChatLauncher from "./chat/ChatLauncher";
 import { content } from "./content";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -33,6 +34,7 @@ export default function App() {
         <Stack t={t.stack} />
         <Contact t={t.contactSection} footer={t.footer} fx={fx("contact")} />
       </main>
+      <ChatLauncher t={t.chat} lang={prefs.lang} />
       {import.meta.env.DEV && <DevThemePicker />}
     </>
   );

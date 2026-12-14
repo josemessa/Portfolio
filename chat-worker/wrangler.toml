@@ -1,0 +1,23 @@
+# Configuración del Worker del chat (Cloudflare). Ver README.md.
+name = "portfolio-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# perfil.md se importa como texto dentro del Worker.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+# Webs que pueden usar el chat (la publicada y el servidor local de desarrollo).
+ALLOWED_ORIGINS = "https://josemessa.github.io,http://localhost:5173"
+# gemini o groq
+PROVIDER = "gemini"
+# Comprueba en Google AI Studio qué modelo "Flash" está en el nivel gratuito y ponlo aquí.
+GEMINI_MODEL = "gemini-2.5-flash"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
+# Las claves NO van aquí: son secretos.
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put GROQ_API_KEY   (solo si usas Groq)
