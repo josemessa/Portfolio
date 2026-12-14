@@ -106,7 +106,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["doll", 1]], size: [36, 54], speed: [18, 32], count: 8 },
     ],
     badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
-    info: { es: "En España, el 28 de diciembre es el día de las bromas, como el April Fools'. La tradición es pegar monigotes de papel en la espalda de la gente.", en: "In Spain, December 28th is the day for pranks, like April Fools'. The tradition is to stick paper dolls on people's backs." },
+    info: {
+      es: "En España, el 28 de diciembre es el día de las bromas, como el April Fools'. La tradición es pegar monigotes de papel en la espalda de la gente sin que se dé cuenta, y hasta los periódicos y las teles cuelan alguna noticia falsa, la «inocentada».",
+      en: "In Spain, December 28th is the day for pranks, like April Fools'. The tradition is to stick paper dolls on people's backs without them noticing, and even newspapers and TV channels slip in a fake news story, the «inocentada».",
+    },
     stamp: { es: "¡Inocente!", en: "Gotcha!" },
   },
   {
@@ -119,7 +122,10 @@ export const EVENTS = [
       { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], colorsLight: ["#d9a514", "#ff6b3d", "#2f74e8", "#e23a7a"], count: 3 },
     ],
     badge: (date) => ({ es: `¡Feliz ${newYear(date)}!`, en: `Happy ${newYear(date)}!` }),
-    info: { es: "En España se toman doce uvas, una por cada campanada de medianoche, para tener suerte el año nuevo.", en: "In Spain we eat twelve grapes, one per midnight chime, for luck in the new year." },
+    info: {
+      es: "En España se toman doce uvas, una por cada campanada de medianoche, para tener suerte el año nuevo. Casi todo el país las sigue por la tele desde el reloj de la Puerta del Sol de Madrid, y el reto es no atragantarse.",
+      en: "In Spain we eat twelve grapes, one per midnight chime, for luck in the new year. Almost the whole country follows the chimes on TV from the clock at Madrid's Puerta del Sol, and the challenge is not to choke.",
+    },
     stamp: { es: "Año nuevo", en: "New year" },
   },
   {
@@ -131,6 +137,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["heart", 1]], colors: ["#ff5c8a", "#ff3d6e", "#ff9bb8"], size: [20, 32], count: 10 },
     ],
     badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
+    info: {
+      es: "El 14 de febrero es el día de los enamorados: flores, cartas y cenas para dos. Y también un buen día para decirle a tu código que lo quieres, aunque no compile a la primera.",
+      en: "February 14th is the day for lovers: flowers, letters and dinners for two. And a good day to tell your code you love it, even when it doesn't compile on the first try.",
+    },
   },
   {
     id: "andalucia", ...weekOf(2, 28),
@@ -138,7 +148,10 @@ export const EVENTS = [
     accent: ["#2ecc71", "#138a48"],
     fx: { kind: "confetti", colors: ["#2ecc71", "#ffffff", "#138a48"], colorsLight: ["#2ecc71", "#138a48", "#a7e9c3"], count: 55 },
     badge: { es: "Feliz Día de Andalucía", en: "Happy Andalusia Day" },
-    info: { es: "Fiesta de Andalucía: recuerda el referéndum de autonomía del 28 de febrero de 1980.", en: "Andalusia's regional day, marking the autonomy referendum of 28 February 1980." },
+    info: {
+      es: "Fiesta de Andalucía: recuerda el referéndum del 28 de febrero de 1980, en el que los andaluces votaron por su autonomía. Se celebra con la bandera verde y blanca en balcones y colegios, y en muchas casas con un desayuno de pan con aceite.",
+      en: "Andalusia's regional day marks the referendum of 28 February 1980, when Andalusians voted for self-government. It's celebrated with the green and white flag on balconies and in schools, and in many homes with a breakfast of bread and olive oil.",
+    },
   },
   {
     id: "8m", ...weekOf(3, 8),
@@ -146,6 +159,10 @@ export const EVENTS = [
     accent: ["#b57bff", "#8a4fe0"],
     fx: { kind: "petals", colors: ["#b57bff", "#d9b8ff", "#8a4fe0"], count: 30 },
     badge: { es: "8M · Día Internacional de la Mujer", en: "8M · International Women's Day" },
+    info: {
+      es: "Día Internacional de la Mujer, por la igualdad entre mujeres y hombres. Se celebra desde principios del siglo XX y la ONU lo adoptó en 1975. En España, el 8M llena las calles de manifestaciones cada año.",
+      en: "International Women's Day, for equality between women and men. It has been held since the early 20th century and the UN adopted it in 1975. In Spain, 8M fills the streets with marches every year.",
+    },
   },
   {
     id: "pi", ...weekOf(3, 14),
@@ -153,7 +170,10 @@ export const EVENTS = [
     accent: ["#4fc3f7", "#1a7fc0"],
     fx: { kind: "glyphs", chars: "3.14159265358979323846264338327950288419716939937510π", colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 40 },
     badge: { es: "Día de π · 3,14159…", en: "Pi Day · 3.14159…" },
-    info: { es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π.", en: "March 14th is written 3/14, like the first digits of π." },
+    info: {
+      es: "El 14 de marzo se escribe 3/14 en inglés, como los primeros dígitos de π. Lo empezó a celebrar el museo Exploratorium de San Francisco en 1988, coincide con el cumpleaños de Einstein y desde 2020 es también el Día Internacional de las Matemáticas.",
+      en: "March 14th is written 3/14, like the first digits of π. San Francisco's Exploratorium museum started celebrating it in 1988, it's also Einstein's birthday, and since 2020 it has been the International Day of Mathematics too.",
+    },
   },
   {
     id: "libro", ...weekOf(4, 23),
@@ -161,7 +181,10 @@ export const EVENTS = [
     accent: ["#e8b04a", "#9a6512"],
     fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
     badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
-    info: { es: "El 23 de abril es el Día Internacional del Libro. Y la novela negra es una de mis aficiones.", en: "April 23rd is World Book Day. And crime fiction is one of my favourite things." },
+    info: {
+      es: "El 23 de abril es el Día Internacional del Libro, elegido por la UNESCO en 1995 porque es la fecha con la que se recuerda la muerte de Cervantes y de Shakespeare, en 1616. Y la novela negra es una de mis aficiones.",
+      en: "April 23rd is World Book Day, chosen by UNESCO in 1995 because it's the date that commemorates the deaths of Cervantes and Shakespeare in 1616. And crime fiction is one of my favourite things.",
+    },
     stamp: { es: "Caso literario", en: "Literary case" },
   },
   {
@@ -174,7 +197,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["coin", 1], ["pixelheart", 1]], size: [20, 28], count: 6 },
     ],
     badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
-    info: { es: "Un día para celebrar los videojuegos, el cómic y la ciencia ficción. Nació en España en 2006.", en: "A day to celebrate video games, comics and sci-fi. It started in Spain in 2006." },
+    info: {
+      es: "Un día para celebrar los videojuegos, el cómic, el rol y la ciencia ficción. Nació en España en 2006 y se celebra el 25 de mayo porque ese día de 1977 se estrenó la primera Star Wars. Coincide además con el Día de la Toalla, en honor a Douglas Adams.",
+      en: "A day to celebrate video games, comics, role-playing and sci-fi. It started in Spain in 2006 and falls on May 25th because the first Star Wars came out on that day in 1977. It's also Towel Day, in honour of Douglas Adams.",
+    },
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
   },
   {
@@ -183,6 +209,10 @@ export const EVENTS = [
     accent: ["#ff5fa2", "#d6337a"],
     fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
     badge: { es: "Orgullo LGTBIQ+", en: "Pride" },
+    info: {
+      es: "El Orgullo LGTBIQ+ recuerda los disturbios de Stonewall, en Nueva York, el 28 de junio de 1969, que marcaron el inicio del movimiento por los derechos LGTBIQ+. El de Madrid es uno de los más grandes de Europa.",
+      en: "Pride commemorates the Stonewall riots in New York on 28 June 1969, which marked the start of the LGBTQ+ rights movement. Madrid's is one of the biggest in Europe.",
+    },
   },
   {
     id: "programador", ...weekOf(programmerDay),
@@ -190,7 +220,10 @@ export const EVENTS = [
     accent: ["#39d98a", "#0f8a50"],
     fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
     badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
-    info: { es: "Se celebra el día 256 del año porque 256 es el número de valores distintos que caben en un byte (8 bits).", en: "It falls on day 256 of the year because that's how many different values fit in one byte (8 bits)." },
+    info: {
+      es: "Se celebra el día 256 del año porque 256 es el número de valores distintos que caben en un byte (8 bits). Por eso cae el 13 de septiembre, o el 12 en años bisiestos. En Rusia es un día oficial desde 2009.",
+      en: "It falls on day 256 of the year because that's how many different values fit in one byte (8 bits). So it's September 13th, or the 12th in leap years. In Russia it has been an official day since 2009.",
+    },
     stamp: { es: "0x100", en: "0x100" },
   },
 
@@ -203,7 +236,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
     ],
     badge: { es: "Mundial 2030 · esta vez también en casa", en: "World Cup 2030 · partly at home this time" },
-    info: { es: "El Mundial 2030 se juega en España, Portugal y Marruecos, con partidos en Sudamérica por el centenario del torneo.", en: "The 2030 World Cup is hosted by Spain, Portugal and Morocco, with games in South America for the tournament's centenary." },
+    info: {
+      es: "El Mundial 2030 se juega en España, Portugal y Marruecos, y los tres primeros partidos en Uruguay, Argentina y Paraguay. Es por el centenario: el primer Mundial se jugó en Uruguay en 1930.",
+      en: "The 2030 World Cup is hosted by Spain, Portugal and Morocco, with the first three games in Uruguay, Argentina and Paraguay. It's for the centenary: the first World Cup was played in Uruguay in 1930.",
+    },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
@@ -214,6 +250,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
     ],
     badge: { es: "Eurocopa 2028", en: "Euro 2028" },
+    info: {
+      es: "La Eurocopa 2028 se juega en el Reino Unido e Irlanda. España llega como la selección con más títulos: 1964, 2008, 2012 y 2024.",
+      en: "Euro 2028 is hosted by the United Kingdom and Ireland. Spain arrives as the team with the most titles: 1964, 2008, 2012 and 2024.",
+    },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
@@ -224,6 +264,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["football", 3], ["trophy", 1]], size: [24, 38], count: 12 },
     ],
     badge: { es: "Mundial femenino 2027", en: "Women's World Cup 2027" },
+    info: {
+      es: "El Mundial femenino 2027 se juega en Brasil, el primero en Sudamérica. España defiende el título que ganó en 2023 en Sídney.",
+      en: "The 2027 Women's World Cup is played in Brazil, the first one in South America. Spain defends the title it won in Sydney in 2023.",
+    },
     stamp: { es: "Fuera de juego", en: "Offside" },
   },
   {
@@ -234,6 +278,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["medal", 1]], colors: ["#f5c542", "#f5c542", "#c9ccd3", "#cd7f32"], size: [26, 40], count: 12 },
     ],
     badge: { es: "Juegos Olímpicos de Los Ángeles 2028", en: "LA 2028 Olympic Games" },
+    info: {
+      es: "Los Juegos Olímpicos de 2028 se celebran en Los Ángeles, que ya los organizó en 1932 y 1984. Estrenan deportes como el cricket, el flag football y el lacrosse.",
+      en: "The 2028 Olympic Games are held in Los Angeles, which already hosted them in 1932 and 1984. New sports include cricket, flag football and lacrosse.",
+    },
     stamp: { es: "Récord", en: "Record" },
   },
   {
@@ -244,6 +292,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["medal", 1], ["flake", 1]], colors: ["#f5c542", "#c9ccd3", "#cd7f32"], size: [24, 38], count: 12 },
     ],
     badge: { es: "Juegos Olímpicos de Invierno 2030", en: "2030 Winter Olympics" },
+    info: {
+      es: "Los Juegos Olímpicos de Invierno de 2030 se celebran en los Alpes franceses: esquí, snowboard, patinaje y hockey sobre hielo durante dos semanas y media.",
+      en: "The 2030 Winter Olympics take place in the French Alps: skiing, snowboarding, skating and ice hockey for two and a half weeks.",
+    },
     stamp: { es: "Récord", en: "Record" },
   },
   {
@@ -254,7 +306,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["clapper", 2], ["star", 1]], size: [24, 38], count: 10 },
     ],
     badge: { es: "Festival de Cine de Málaga", en: "Málaga Film Festival" },
-    info: { es: "El festival de cine en español de Málaga, cada año a finales de invierno.", en: "Málaga's Spanish-language film festival, every year at the end of winter." },
+    info: {
+      es: "El Festival de Málaga, dedicado al cine en español, se celebra desde 1998. Durante diez días hay estrenos, alfombra roja en el centro y su premio principal, la Biznaga de Oro.",
+      en: "The Málaga Film Festival, devoted to Spanish-language cinema, has been held since 1998. For ten days there are premieres, a red carpet in the city centre and its top award, the Golden Biznaga.",
+    },
     stamp: { es: "Caso de película", en: "Movie case" },
   },
   {
@@ -265,7 +320,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 12 },
     ],
     badge: { es: "Semana de la Gamescom", en: "Gamescom week" },
-    info: { es: "La gran feria de videojuegos de Europa, que se celebra cada agosto en Colonia (Alemania).", en: "Europe's biggest video game fair, held every August in Cologne, Germany." },
+    info: {
+      es: "La gran feria de videojuegos de Europa, que se celebra cada agosto en Colonia (Alemania) desde 2009. Las grandes compañías la aprovechan para anunciar juegos y se puede probar lo que aún no ha salido.",
+      en: "Europe's biggest video game fair, held every August in Cologne, Germany, since 2009. The big studios use it to announce games, and you can try titles that aren't out yet.",
+    },
     stamp: { es: "Pulsa start", en: "Press start" },
   },
   {
@@ -276,7 +334,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["magnifier", 2], ["fedora", 2]], size: [24, 38], count: 10 },
     ],
     badge: { es: "Semana Negra de Gijón · temporada de novela negra", en: "Gijón Black Week · crime fiction season" },
-    info: { es: "Festival de novela negra que se celebra cada julio en Gijón. La novela negra es una de mis aficiones.", en: "A crime fiction festival held every July in Gijón. Crime fiction is one of my favourite things." },
+    info: {
+      es: "Festival de novela negra que se celebra cada julio en Gijón desde 1988. Mezcla presentaciones de libros, charlas y verbena junto a la playa, y entrega el Premio Hammett a la mejor novela negra en español. La novela negra es una de mis aficiones.",
+      en: "A crime fiction festival held every July in Gijón since 1988. It mixes book launches, talks and a seaside fair, and awards the Hammett Prize for the best crime novel in Spanish. Crime fiction is one of my favourite things.",
+    },
     stamp: { es: "Semana negra", en: "Black week" },
   },
   {
@@ -288,7 +349,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["star", 1], ["tree", 1]], size: [22, 34], count: 8 },
     ],
     badge: { es: "Advent of Code · un puzzle al día hasta el 12", en: "Advent of Code · one puzzle a day until the 12th" },
-    info: { es: "Un calendario de adviento para programadores: cada día se desbloquea un puzzle de código, y cada uno resuelto da estrellas.", en: "An advent calendar for programmers: a coding puzzle unlocks every day, and each one you solve earns stars." },
+    info: {
+      es: "Un calendario de adviento para programadores creado por Eric Wastl en 2015: cada día se desbloquea un puzzle de código con dos partes, y cada parte resuelta da una estrella. Desde 2025 son doce días.",
+      en: "An advent calendar for programmers created by Eric Wastl in 2015: a two-part coding puzzle unlocks every day, and each part you solve earns a star. Since 2025 it runs for twelve days.",
+    },
     stamp: { es: "Puzzle resuelto", en: "Puzzle solved" },
   },
 
@@ -301,6 +365,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["cane", 2], ["hat", 2], ["tree", 2], ["gift", 1], ["star", 1], ["flake", 2]], count: 16 },
     ],
     badge: { es: "Felices fiestas", en: "Happy holidays" },
+    info: {
+      es: "Del 20 de diciembre al 6 de enero. En Málaga las fiestas se notan sobre todo en la calle Larios, con su espectáculo de luces y música que llena el centro cada tarde.",
+      en: "From December 20th to January 6th. In Málaga you feel the holidays most on Calle Larios, with its light and music show that packs the city centre every evening.",
+    },
     stamp: { es: "Caso navideño", en: "Holiday case" },
   },
   {
@@ -311,6 +379,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["mask", 1]], colors: ["#b06bff", "#ff5c8a", "#f5c542", "#4fc3f7"], size: [30, 46], count: 10 },
     ],
     badge: { es: "¡Es Carnaval!", en: "It's Carnival!" },
+    info: {
+      es: "El Carnaval de Málaga dura una semana y media entre febrero y marzo. Tiene concurso de murgas y comparsas en el Teatro Cervantes, disfraces por las calles y termina con el Entierro del Boquerón.",
+      en: "Málaga's Carnival lasts a week and a half between February and March. It has a contest of satirical singing groups at the Teatro Cervantes, costumes in the streets, and ends with the Burial of the Anchovy.",
+    },
     stamp: { es: "Caso disfrazado", en: "Undercover case" },
   },
   {
@@ -321,7 +393,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["lantern", 2], ["fan", 1]], colors: ["#ff4f6d", "#2ecc71", "#f5c542", "#4fc3f7"], size: [26, 42], count: 12 },
     ],
     badge: { es: "¡Feria de Málaga!", en: "Málaga Fair!" },
-    info: { es: "Una semana de fiesta en agosto: casetas, flamenco, farolillos y abanicos por todo Málaga.", en: "A week-long party in August: fair booths, flamenco, paper lanterns and fans all over Málaga." },
+    info: {
+      es: "Una semana de fiesta en agosto: casetas, flamenco, farolillos y abanicos por todo Málaga. Recuerda la entrada de los Reyes Católicos en la ciudad el 19 de agosto de 1487. De día se celebra en el centro y de noche en el recinto de Cortijo de Torres.",
+      en: "A week-long party in August: fair booths, flamenco, paper lanterns and fans all over Málaga. It marks the entry of the Catholic Monarchs into the city on 19 August 1487. By day it's in the city centre, and by night at the Cortijo de Torres fairground.",
+    },
   },
   {
     id: "halloween", match: inRange(1024, 1031), icon: "Ghost",
@@ -331,6 +406,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["pumpkin", 2], ["ghost", 2]], size: [26, 42], count: 12 },
     ],
     badge: { es: "Semana de Halloween", en: "Halloween week" },
+    info: {
+      es: "La noche del 31 de octubre viene de una antigua fiesta celta, Samhain, que marcaba el final de la cosecha. A España llegó sobre todo por el cine y las series estadounidenses, y hoy hay calabazas, disfraces y truco o trato.",
+      en: "The night of October 31st comes from an ancient Celtic festival, Samhain, which marked the end of the harvest. It reached Spain mostly through American films and TV, and today there are pumpkins, costumes and trick-or-treating.",
+    },
     stamp: { es: "Caso paranormal", en: "Paranormal case" },
   },
   {
@@ -341,7 +420,10 @@ export const EVENTS = [
       { kind: "shapes", shapes: [["pixelheart", 1], ["coin", 1]], size: [18, 26], count: 6 },
     ],
     badge: { es: "Hacktoberfest · el mes del open source", en: "Hacktoberfest · open source month" },
-    info: { es: "Durante octubre, desarrolladores de todo el mundo contribuyen a proyectos de código abierto.", en: "Throughout October, developers all over the world contribute to open source projects." },
+    info: {
+      es: "Durante octubre, desarrolladores de todo el mundo contribuyen a proyectos de código abierto enviando pull requests. Lo organiza DigitalOcean desde 2014.",
+      en: "Throughout October, developers all over the world contribute to open source projects by sending pull requests. DigitalOcean has organised it since 2014.",
+    },
     stamp: { es: "PR aceptada", en: "PR merged" },
   },
 ];
@@ -382,7 +464,10 @@ export const SEASONS = [
       { kind: "shapes", shapes: [["flake", 3], ["crystal", 2], ["icicle", 1]], size: [22, 40], count: 16 },
     ],
     badge: { es: "En Málaga no nieva, pero aquí sí", en: "It never snows in Málaga. Here it does." },
-    info: { es: "Málaga tiene uno de los inviernos más suaves de Europa, así que la nieve la ponemos aquí.", en: "Málaga has one of the mildest winters in Europe, so the snow happens here instead." },
+    info: {
+      es: "Málaga tiene uno de los inviernos más suaves de Europa: rara vez baja de 10 °C de día y hay sol casi siempre. Así que la nieve la ponemos aquí.",
+      en: "Málaga has one of the mildest winters in Europe: daytime temperatures rarely drop below 10 °C and it's sunny most of the time. So the snow happens here instead.",
+    },
   },
 ];
 

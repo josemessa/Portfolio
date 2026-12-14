@@ -196,7 +196,7 @@ button.season-badge__main:hover .season-badge__more,
 button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var(--accent); }
 .season-badge__info {
   position: absolute; top: calc(100% + .5rem); left: 0; z-index: 2;
-  width: max-content; max-width: min(36ch, calc(100vw - 2 * var(--pad)));
+  width: max-content; max-width: min(44ch, calc(100vw - 2 * var(--pad)));
   padding: .8rem 1rem; border-radius: 14px;
   background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow);
   color: var(--muted); font-size: .88rem; line-height: 1.5;
@@ -469,7 +469,8 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 /* Selector de temas para probar en desarrollo (no existe en la web publicada). */
 .dev-picker {
   position: fixed; left: 1rem; bottom: 1rem; z-index: 100;
-  display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .45rem .6rem;
+  max-width: calc(100vw - 2rem);
   border: 1px dashed var(--accent); border-radius: 10px;
   background: color-mix(in srgb, var(--bg, #0d0d0f) 92%, transparent); backdrop-filter: blur(8px);
   color: var(--text); font: 500 .8rem/1 ui-monospace, monospace;
