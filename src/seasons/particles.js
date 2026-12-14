@@ -132,7 +132,7 @@ export const KINDS = {
   glyphs: {
     ...falling({ size: [11, 18], speed: [25, 60], sway: 6 }),
     draw(ctx, p, fx) {
-      if (!p.ch) p.ch = pick([...fx.chars]);
+      if (!p.ch) p.ch = pick(fx.words || [...fx.chars]); // words: palabras enteras en vez de letras
       const family = fx.serif ? "Georgia, serif" : fx.mono ? "ui-monospace, monospace" : "system-ui, sans-serif";
       ctx.globalAlpha = fx.alpha ?? 0.5; ctx.fillStyle = p.color;
       ctx.font = `${fx.bold ? "700 " : ""}${Math.round(p.s * (fx.scale || 1))}px ${family}`;

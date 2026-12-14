@@ -431,4 +431,198 @@ export const SHAPES = {
       ctx.fillStyle = "rgb(0 0 0 / .25)"; ctx.fillRect(px, py + u * 0.84, u, u * 0.16); ctx.fillRect(px + u * 0.84, py, u * 0.16, u);
     }
   },
+
+  // ---- Dibujos de los días tecnológicos
+
+  // Candado cerrado (o abierto con p.open).
+  lock(ctx, s, light, p) {
+    const c = p.color || "#5ad1b0";
+    ctx.strokeStyle = light ? "#5a6270" : "#c9ccd3"; ctx.lineWidth = s * 0.09; ctx.lineCap = "round";
+    ctx.beginPath();
+    if (p.open) ctx.arc(s * 0.12, -s * 0.12, s * 0.2, Math.PI * 1.05, Math.PI * 2.05);
+    else ctx.arc(0, -s * 0.12, s * 0.2, Math.PI, TAU);
+    ctx.stroke();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(-s * 0.32, -s * 0.12, s * 0.64, s * 0.5, s * 0.08); ctx.fill();
+    ctx.fillStyle = "rgb(0 0 0 / .35)"; circle(ctx, 0, s * 0.08, s * 0.06); ctx.fill();
+    ctx.fillRect(-s * 0.025, s * 0.1, s * 0.05, s * 0.14);
+  },
+  unlock(ctx, s, light, p) { SHAPES.lock(ctx, s, light, { ...p, open: true }); },
+
+  // Escudo con una marca de verificación.
+  shield(ctx, s, light, p) {
+    ctx.fillStyle = p.color || "#4fc3f7";
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.45);
+    ctx.lineTo(s * 0.36, -s * 0.32); ctx.quadraticCurveTo(s * 0.36, s * 0.2, 0, s * 0.46);
+    ctx.quadraticCurveTo(-s * 0.36, s * 0.2, -s * 0.36, -s * 0.32); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = s * 0.08; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(-s * 0.14, 0); ctx.lineTo(-s * 0.03, s * 0.12); ctx.lineTo(s * 0.16, -s * 0.1); ctx.stroke();
+  },
+
+  // Matraz de laboratorio con líquido.
+  flask(ctx, s, light, p) {
+    const c = p.color || "#b57bff";
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.1, -s * 0.42); ctx.lineTo(-s * 0.1, -s * 0.1); ctx.lineTo(-s * 0.36, s * 0.38);
+    ctx.lineTo(s * 0.36, s * 0.38); ctx.lineTo(s * 0.1, -s * 0.1); ctx.lineTo(s * 0.1, -s * 0.42); ctx.closePath();
+    ctx.fillStyle = light ? "rgb(120 140 170 / .18)" : "rgb(255 255 255 / .14)"; ctx.fill();
+    ctx.strokeStyle = light ? "#5a6270" : "#e6e8ee"; ctx.lineWidth = s * 0.05; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = c; ctx.fillRect(-s * 0.4, s * 0.08, s * 0.8, s * 0.32);
+    ctx.fillStyle = "rgb(255 255 255 / .6)"; circle(ctx, -s * 0.08, s * 0.2, s * 0.04); ctx.fill(); circle(ctx, s * 0.1, s * 0.28, s * 0.03); ctx.fill();
+    ctx.restore();
+  },
+
+  // Átomo: núcleo y tres órbitas.
+  atom(ctx, s, light, p) {
+    const c = p.color || "#4fc3f7";
+    ctx.strokeStyle = c; ctx.lineWidth = s * 0.05;
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(0, 0, s * 0.46, s * 0.17, (i * Math.PI) / 3, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = c; circle(ctx, 0, 0, s * 0.09); ctx.fill();
+  },
+
+  // Globo terráqueo de líneas (la web).
+  globe(ctx, s, light, p) {
+    const c = p.color || "#4fc3f7", r = s * 0.44;
+    ctx.strokeStyle = c; ctx.lineWidth = s * 0.05;
+    circle(ctx, 0, 0, r); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 0.45, r, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+    ctx.moveTo(-r * 0.87, -r * 0.5); ctx.lineTo(r * 0.87, -r * 0.5); ctx.moveTo(-r * 0.87, r * 0.5); ctx.lineTo(r * 0.87, r * 0.5); ctx.stroke();
+  },
+
+  // Disquete.
+  floppy(ctx, s, light, p) {
+    const h = s * 0.42;
+    ctx.fillStyle = p.color || "#4f5bd5";
+    ctx.beginPath(); ctx.moveTo(-h, -h); ctx.lineTo(h * 0.7, -h); ctx.lineTo(h, -h * 0.7); ctx.lineTo(h, h); ctx.lineTo(-h, h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#c9ccd3"; ctx.fillRect(-h * 0.5, -h, h * 1.05, h * 0.62);
+    ctx.fillStyle = "#3a3a44"; ctx.fillRect(h * 0.18, -h * 0.9, h * 0.22, h * 0.44);
+    ctx.fillStyle = "#f2f2f2"; ctx.fillRect(-h * 0.7, h * 0.12, h * 1.4, h * 0.78);
+    ctx.fillStyle = "rgb(0 0 0 / .18)"; ctx.fillRect(-h * 0.55, h * 0.32, h * 1.1, h * 0.06); ctx.fillRect(-h * 0.55, h * 0.55, h * 0.8, h * 0.06);
+  },
+
+  // Portátil abierto con código en la pantalla.
+  laptop(ctx, s, light, p) {
+    ctx.fillStyle = light ? "#3a3a44" : "#5a5f6b";
+    ctx.beginPath(); ctx.roundRect(-s * 0.36, -s * 0.34, s * 0.72, s * 0.48, s * 0.04); ctx.fill();
+    ctx.fillStyle = "#14161c"; ctx.fillRect(-s * 0.31, -s * 0.29, s * 0.62, s * 0.38);
+    const c = p.color || "#39d98a";
+    ctx.fillStyle = c;
+    [[0.0, 0.3], [0.08, 0.36], [0.08, 0.22], [0.0, 0.28]].forEach(([x, w], i) => ctx.fillRect(-s * 0.25 + x * s, -s * 0.23 + i * s * 0.08, w * s, s * 0.035));
+    ctx.fillStyle = light ? "#5a6270" : "#8a8f9b";
+    ctx.beginPath(); ctx.moveTo(-s * 0.46, s * 0.16); ctx.lineTo(s * 0.46, s * 0.16); ctx.lineTo(s * 0.4, s * 0.24); ctx.lineTo(-s * 0.4, s * 0.24); ctx.closePath(); ctx.fill();
+  },
+
+  // Planeta con anillo.
+  planet(ctx, s, light, p) {
+    const c = p.color || "#ff8c42";
+    ctx.strokeStyle = light ? "#c9a23a" : "#f5d58a"; ctx.lineWidth = s * 0.05;
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.48, s * 0.13, -0.35, Math.PI, TAU); ctx.stroke();
+    ctx.fillStyle = c; circle(ctx, 0, 0, s * 0.26); ctx.fill();
+    ctx.fillStyle = "rgb(0 0 0 / .15)"; ctx.beginPath(); ctx.ellipse(0, s * 0.08, s * 0.24, s * 0.05, -0.2, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.48, s * 0.13, -0.35, 0, Math.PI); ctx.stroke();
+  },
+
+  // Cohete.
+  rocket(ctx, s, light) {
+    ctx.fillStyle = "#ff8c42";
+    ctx.beginPath(); ctx.moveTo(-s * 0.08, s * 0.3); ctx.lineTo(0, s * 0.5); ctx.lineTo(s * 0.08, s * 0.3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e63946";
+    ctx.beginPath(); ctx.moveTo(-s * 0.14, s * 0.05); ctx.lineTo(-s * 0.28, s * 0.32); ctx.lineTo(-s * 0.12, s * 0.28); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s * 0.14, s * 0.05); ctx.lineTo(s * 0.28, s * 0.32); ctx.lineTo(s * 0.12, s * 0.28); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.48);
+    ctx.quadraticCurveTo(s * 0.2, -s * 0.25, s * 0.14, s * 0.3); ctx.lineTo(-s * 0.14, s * 0.3);
+    ctx.quadraticCurveTo(-s * 0.2, -s * 0.25, 0, -s * 0.48); ctx.closePath();
+    paper(ctx, light, "#f2f2f2");
+    ctx.fillStyle = "#4fc3f7"; circle(ctx, 0, -s * 0.12, s * 0.07); ctx.fill();
+  },
+
+  // Ondas de wifi.
+  wifi(ctx, s, light, p) {
+    ctx.strokeStyle = p.color || "#4fc3f7"; ctx.lineWidth = s * 0.08; ctx.lineCap = "round";
+    for (const r of [0.42, 0.28, 0.14]) { ctx.beginPath(); ctx.arc(0, s * 0.25, s * r, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke(); }
+    ctx.fillStyle = p.color || "#4fc3f7"; circle(ctx, 0, s * 0.25, s * 0.05); ctx.fill();
+  },
+
+  // Símbolo de accesibilidad: persona con los brazos abiertos dentro de un círculo.
+  access(ctx, s, light, p) {
+    const c = p.color || "#2f74e8";
+    ctx.fillStyle = c; circle(ctx, 0, 0, s * 0.46); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = s * 0.07; ctx.lineCap = "round";
+    circle(ctx, 0, -s * 0.24, s * 0.07); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-s * 0.26, -s * 0.1); ctx.lineTo(s * 0.26, -s * 0.1);
+    ctx.moveTo(0, -s * 0.1); ctx.lineTo(0, s * 0.08); ctx.lineTo(-s * 0.12, s * 0.3);
+    ctx.moveTo(0, s * 0.08); ctx.lineTo(s * 0.12, s * 0.3); ctx.stroke();
+  },
+
+  // Servidor en rack con lucecitas.
+  server(ctx, s, light) {
+    for (let i = 0; i < 3; i++) {
+      const y = -s * 0.4 + i * s * 0.28;
+      ctx.fillStyle = light ? "#3a3a44" : "#5a5f6b"; ctx.beginPath(); ctx.roundRect(-s * 0.4, y, s * 0.8, s * 0.24, s * 0.04); ctx.fill();
+      ctx.fillStyle = i === 1 ? "#f5c542" : "#4cff9a"; circle(ctx, -s * 0.28, y + s * 0.12, s * 0.035); ctx.fill();
+      ctx.fillStyle = "rgb(255 255 255 / .25)"; ctx.fillRect(-s * 0.05, y + s * 0.1, s * 0.36, s * 0.04);
+    }
+  },
+
+  // Pingüino (el de Linux, en versión propia y sencilla).
+  penguin(ctx, s, light) {
+    ctx.fillStyle = "#1a1a1f"; ctx.beginPath(); ctx.ellipse(0, s * 0.05, s * 0.3, s * 0.42, 0, 0, TAU); ctx.fill();
+    if (light) { ctx.strokeStyle = OUTLINE; ctx.lineWidth = 1; ctx.stroke(); } else { ctx.strokeStyle = "rgb(255 255 255 / .35)"; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(0, s * 0.14, s * 0.2, s * 0.3, 0, 0, TAU); ctx.fill();
+    circle(ctx, -s * 0.08, -s * 0.2, s * 0.06); ctx.fill(); circle(ctx, s * 0.08, -s * 0.2, s * 0.06); ctx.fill();
+    ctx.fillStyle = "#1a1a1f"; circle(ctx, -s * 0.07, -s * 0.2, s * 0.025); ctx.fill(); circle(ctx, s * 0.07, -s * 0.2, s * 0.025); ctx.fill();
+    ctx.fillStyle = "#f5b400";
+    ctx.beginPath(); ctx.moveTo(-s * 0.07, -s * 0.11); ctx.lineTo(s * 0.07, -s * 0.11); ctx.lineTo(0, -s * 0.03); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-s * 0.12, s * 0.46, s * 0.1, s * 0.04, 0, 0, TAU); ctx.ellipse(s * 0.12, s * 0.46, s * 0.1, s * 0.04, 0, 0, TAU); ctx.fill();
+  },
+
+  // Bicho: cuerpo, cabeza, patas y antenas.
+  bug(ctx, s, light, p) {
+    const c = p.color || "#e63946";
+    ctx.strokeStyle = light ? "#2a2a30" : "#c9ccd3"; ctx.lineWidth = s * 0.04; ctx.lineCap = "round";
+    ctx.beginPath();
+    for (const y of [-0.05, 0.1, 0.25]) { ctx.moveTo(-s * 0.18, s * y); ctx.lineTo(-s * 0.36, s * (y - 0.06)); ctx.moveTo(s * 0.18, s * y); ctx.lineTo(s * 0.36, s * (y - 0.06)); }
+    ctx.moveTo(-s * 0.05, -s * 0.3); ctx.lineTo(-s * 0.15, -s * 0.45); ctx.moveTo(s * 0.05, -s * 0.3); ctx.lineTo(s * 0.15, -s * 0.45);
+    ctx.stroke();
+    ctx.fillStyle = light ? "#2a2a30" : "#3a3a44"; circle(ctx, 0, -s * 0.24, s * 0.1); ctx.fill();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(0, s * 0.1, s * 0.2, s * 0.27, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgb(0 0 0 / .35)"; ctx.lineWidth = s * 0.03; ctx.beginPath(); ctx.moveTo(0, -s * 0.16); ctx.lineTo(0, s * 0.36); ctx.stroke();
+    ctx.fillStyle = "rgb(0 0 0 / .35)"; circle(ctx, -s * 0.09, s * 0.02, s * 0.04); ctx.fill(); circle(ctx, s * 0.1, s * 0.18, s * 0.04); ctx.fill();
+  },
+
+  // Engranaje (la máquina analítica de Babbage).
+  gear(ctx, s, light, p) {
+    const c = p.color || "#c9a23a", r = s * 0.36, teeth = 8;
+    ctx.fillStyle = c; ctx.beginPath();
+    for (let i = 0; i < teeth * 2; i++) {
+      const a0 = (i / (teeth * 2)) * TAU, a1 = ((i + 1) / (teeth * 2)) * TAU, rr = i % 2 ? r : r * 1.28;
+      ctx.lineTo(Math.cos(a0) * rr, Math.sin(a0) * rr); ctx.lineTo(Math.cos(a1) * rr, Math.sin(a1) * rr);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.globalCompositeOperation = "destination-out"; circle(ctx, 0, 0, r * 0.4); ctx.fill(); ctx.globalCompositeOperation = "source-over";
+  },
+
+  // Chip con patillas.
+  chip(ctx, s, light, p) {
+    const h = s * 0.28;
+    ctx.fillStyle = light ? "#8a8f9b" : "#c9ccd3";
+    for (let i = -1; i <= 1; i++) {
+      const o = i * h * 0.6;
+      ctx.fillRect(o - s * 0.03, -h - s * 0.14, s * 0.06, s * 0.14); ctx.fillRect(o - s * 0.03, h, s * 0.06, s * 0.14);
+      ctx.fillRect(-h - s * 0.14, o - s * 0.03, s * 0.14, s * 0.06); ctx.fillRect(h, o - s * 0.03, s * 0.14, s * 0.06);
+    }
+    ctx.fillStyle = "#2a2a30"; ctx.beginPath(); ctx.roundRect(-h, -h, h * 2, h * 2, s * 0.04); ctx.fill();
+    ctx.fillStyle = p.color || "#4fc3f7"; ctx.fillRect(-h * 0.45, -h * 0.45, h * 0.9, h * 0.9);
+  },
+
+  // Móvil.
+  phone(ctx, s, light, p) {
+    ctx.fillStyle = light ? "#2a2a30" : "#5a5f6b";
+    ctx.beginPath(); ctx.roundRect(-s * 0.22, -s * 0.44, s * 0.44, s * 0.88, s * 0.07); ctx.fill();
+    ctx.fillStyle = p.color || "#4fc3f7"; ctx.beginPath(); ctx.roundRect(-s * 0.18, -s * 0.36, s * 0.36, s * 0.7, s * 0.03); ctx.fill();
+    ctx.fillStyle = "rgb(255 255 255 / .55)";
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) ctx.fillRect(-s * 0.12 + c * s * 0.14, -s * 0.28 + r * s * 0.14, s * 0.09, s * 0.09);
+  },
 };
+
