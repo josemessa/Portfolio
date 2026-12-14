@@ -1,6 +1,6 @@
 /*
   Sistema visual
-  - Monocromo + un solo acento, naranja por defecto y elegible por el visitante.
+  - Monocromo + un solo acento, naranja por defecto.
   - Radios: tarjetas 20px, botones y etiquetas en píldora. Nada más.
   - Tema oscuro y claro con variables en [data-theme].
 */
@@ -20,7 +20,7 @@
   --line-strong: rgb(255 255 255 / 0.16);
   --text: #ededee;
   --muted: #9b9ba4;
-  --accent: #ff6b3d;
+  --accent: var(--s-accent-d, #ff6b3d);
   --on-accent: #141416;
   --shadow: 0 24px 60px rgb(0 0 0 / 0.45);
   --photo-filter: grayscale(1) contrast(1.05) brightness(0.92);
@@ -35,22 +35,12 @@
   --line-strong: rgb(20 20 24 / 0.18);
   --text: #141416;
   --muted: #595964;
-  --accent: #ec5a2b;
+  --accent: var(--s-accent-l, #ec5a2b);
   --on-accent: #141416;
   --shadow: 0 24px 60px rgb(40 40 60 / 0.12);
   --photo-filter: grayscale(1) contrast(1.02);
   color-scheme: light;
 }
-
-/* Acentos elegibles. Los del tema claro son algo más oscuros para mantener contraste sobre fondo claro. */
-[data-accent="blue"]   { --accent: #5b9dff; }
-[data-accent="green"]  { --accent: #3ecf8e; }
-[data-accent="violet"] { --accent: #a78bfa; }
-[data-accent="pink"]   { --accent: #ff5c9a; }
-[data-theme="light"][data-accent="blue"]   { --accent: #2f74e8; }
-[data-theme="light"][data-accent="green"]  { --accent: #179e62; }
-[data-theme="light"][data-accent="violet"] { --accent: #7c5cf0; }
-[data-theme="light"][data-accent="pink"]   { --accent: #e23a7a; }
 
 :root {
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -147,23 +137,6 @@ button { font: inherit; color: inherit; }
 .nav__links a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__links a:not(.btn):hover { color: var(--text); }
 .nav__tools { display: flex; gap: .5rem; }
-
-/* Selector de color de énfasis */
-.accent { position: relative; }
-.accent__dot { width: 16px; height: 16px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.accent__menu {
-  position: absolute; top: calc(100% + .6rem); right: 0; z-index: var(--z-nav);
-  display: flex; gap: .5rem; padding: .6rem;
-  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow);
-}
-.accent__menu[hidden] { display: none; }
-.swatch {
-  width: 28px; height: 28px; border-radius: 999px; cursor: pointer;
-  border: 2px solid transparent; background: var(--sw) content-box; padding: 3px;
-  transition: border-color .2s, transform .2s var(--ease);
-}
-.swatch:hover { transform: scale(1.1); }
-.swatch[aria-checked="true"] { border-color: var(--text); }
 .nav__burger { display: none; }
 
 @media (max-width: 767px) {
@@ -191,6 +164,28 @@ main > section { max-width: var(--max); margin: 0 auto; padding-inline: var(--pa
   font-weight: 650; letter-spacing: -.035em; line-height: 1.05;
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
+
+/* ---------- Decoración de temporada ---------- */
+
+.season-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+main { position: relative; z-index: 1; }
+
+.season-badge {
+  display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.4rem;
+  padding: .35rem .45rem .35rem .8rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft); color: var(--text); font-size: .88rem;
+}
+.season-badge__icon { color: var(--accent); flex: none; }
+.season-badge__ph { display: inline-block; width: 16px; height: 16px; }
+.season-badge__close, .season-badge--off {
+  display: inline-grid; place-items: center; border-radius: 999px; cursor: pointer;
+  border: 0; background: transparent; color: var(--muted); transition: color .2s, background-color .2s;
+}
+.season-badge__close { width: 22px; height: 22px; }
+.season-badge__close:hover { color: var(--text); background: var(--line-strong); }
+.season-badge--off { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); margin-bottom: 1.4rem; }
+.season-badge--off:hover { color: var(--accent); border-color: var(--line-strong); }
 
 /* ---------- Hero ---------- */
 

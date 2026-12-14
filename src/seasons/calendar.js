@@ -1,0 +1,209 @@
+// Calendario temático del portfolio.
+// Según la fecha del visitante se elige UN tema: el primero de EVENTS que encaje gana,
+// y si no encaja ninguno se usa la estación del año (SEASONS).
+//
+// Cada tema define:
+//   accent  [oscuro, claro]  color de énfasis en cada modo
+//   fx      animación de fondo: kind (ver particles.js), colores y cantidad
+//   icon    nombre del icono de Phosphor para la etiqueta del hero
+//   badge   texto de la etiqueta { es, en }
+//   stamp   (opcional) texto del sello del expediente en "Sobre mí"
+//
+// Para probar un tema: ?tema=halloween   o una fecha: ?fecha=2026-10-30
+
+// Domingo de Pascua (algoritmo de Meeus/Jones/Butcher, calendario gregoriano).
+export function easter(year) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+const ymd = (y, m, d) => new Date(y, m - 1, d);
+// Suma días de calendario (no milisegundos: así el cambio de hora no descuadra nada).
+const addDays = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+const between = (date, from, to) => date >= from && date <= to;
+// mm-dd como número comparable: 12-20 -> 1220
+const md = (date) => (date.getMonth() + 1) * 100 + date.getDate();
+const onDay = (m, d) => (date) => md(date) === m * 100 + d;
+const inRange = (from, to) => (date) => {
+  const v = md(date);
+  return from <= to ? v >= from && v <= to : v >= from || v <= to; // admite cruzar el año
+};
+
+// Feria de Málaga: de sábado a sábado; empieza el último sábado antes del 19 de agosto
+// (cuadra con 2023, 2024, 2025 y 2026). El viernes anterior hay fuegos y pregón.
+function feria(date) {
+  const y = date.getFullYear();
+  const d19 = ymd(y, 8, 19);
+  const back = ((d19.getDay() - 6 + 7) % 7) || 7;
+  const start = addDays(d19, -back);
+  return between(date, addDays(start, -1), addDays(start, 7));
+}
+
+// Día del Programador: día 256 del año (13 de septiembre, 12 en bisiestos).
+function programmer(date) {
+  const y = date.getFullYear();
+  return date.getTime() === ymd(y, 1, 256).getTime();
+}
+
+// Carnaval de Málaga: del sábado 57 días antes de Pascua al domingo 49 días antes
+// (cuadra con 2025: 22 feb - 2 mar, y 2026: 7 - 15 feb).
+function carnival(date) {
+  const e = easter(date.getFullYear());
+  return between(date, addDays(e, -57), addDays(e, -49));
+}
+
+export const EVENTS = [
+  // ---- días sueltos primero: ganan a los periodos largos
+  {
+    id: "inocentes", match: onDay(12, 28), icon: "MaskHappy",
+    accent: ["#ff6b3d", "#ec5a2b"],
+    fx: { kind: "snow", colors: ["#ffffff", "#ffd7c9"], colorsLight: ["#b9c6d6", "#ffb59c"], count: 60 },
+    badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
+    stamp: { es: "¡Inocente!", en: "Gotcha!" },
+  },
+  {
+    id: "nochevieja", match: inRange(1231, 101), icon: "Champagne",
+    accent: ["#f5c542", "#a87b12"],
+    fx: { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], count: 3 },
+    badge: { es: "Feliz año nuevo", en: "Happy new year" },
+    stamp: { es: "Año nuevo", en: "New year" },
+  },
+  {
+    id: "sanvalentin", match: onDay(2, 14), icon: "Heart",
+    accent: ["#ff5c8a", "#d63a6a"],
+    fx: { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 22 },
+    badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
+  },
+  {
+    id: "andalucia", match: onDay(2, 28), icon: "Flag",
+    accent: ["#2ecc71", "#138a48"],
+    fx: { kind: "confetti", colors: ["#2ecc71", "#ffffff", "#138a48"], colorsLight: ["#2ecc71", "#138a48", "#a7e9c3"], count: 55 },
+    badge: { es: "Feliz Día de Andalucía", en: "Happy Andalusia Day" },
+  },
+  {
+    id: "8m", match: onDay(3, 8), icon: "FlowerTulip",
+    accent: ["#b57bff", "#8a4fe0"],
+    fx: { kind: "petals", colors: ["#b57bff", "#d9b8ff", "#8a4fe0"], count: 30 },
+    badge: { es: "8M · Día Internacional de la Mujer", en: "8M · International Women's Day" },
+  },
+  {
+    id: "pi", match: onDay(3, 14), icon: "Pi",
+    accent: ["#4fc3f7", "#1a7fc0"],
+    fx: { kind: "glyphs", chars: "3.14159265358979323846264338327950288419716939937510π", colors: ["#4fc3f7", "#9fdcfb"], colorsLight: ["#1a7fc0", "#5aa9da"], count: 40 },
+    badge: { es: "Día de π · 3,14159…", en: "Pi Day · 3.14159…" },
+  },
+  {
+    id: "libro", match: onDay(4, 23), icon: "BookOpen",
+    accent: ["#e8b04a", "#9a6512"],
+    fx: { kind: "glyphs", serif: true, chars: "abcdefghijklmnñopqrstuvwxyz¿?¡!«»", colors: ["#e8d5b0", "#e8b04a"], colorsLight: ["#9a6512", "#c49a5a"], count: 36 },
+    badge: { es: "Día del Libro · ¿una de novela negra?", en: "World Book Day · fancy a crime novel?" },
+    stamp: { es: "Caso literario", en: "Literary case" },
+  },
+  {
+    id: "friki", match: onDay(5, 25), icon: "GameController",
+    accent: ["#4cff9a", "#0f9d58"],
+    fx: { kind: "pixels", colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542"], count: 34 },
+    badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
+    stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
+  },
+  {
+    id: "sanjuan", match: inRange(623, 624), icon: "Fire",
+    accent: ["#ff8a3d", "#d9580f"],
+    fx: { kind: "embers", colors: ["#ffb347", "#ff6b3d", "#ffd27a"], count: 55 },
+    badge: { es: "Noche de San Juan", en: "St John's Eve" },
+  },
+  {
+    id: "orgullo", match: onDay(6, 28), icon: "Rainbow",
+    accent: ["#ff5fa2", "#d6337a"],
+    fx: { kind: "confetti", colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"], count: 60 },
+    badge: { es: "Orgullo LGTBIQ+", en: "Pride" },
+  },
+  {
+    id: "programador", match: programmer, icon: "Code",
+    accent: ["#39d98a", "#0f8a50"],
+    fx: { kind: "glyphs", mono: true, chars: "01", colors: ["#39d98a", "#1f7a4d"], colorsLight: ["#0f8a50", "#7cc9a2"], count: 45 },
+    badge: { es: "Día del Programador · día 256 del año", en: "Programmers' Day · day 256 of the year" },
+    stamp: { es: "0x100", en: "0x100" },
+  },
+
+  // ---- periodos
+  {
+    id: "navidad", match: inRange(1220, 106), icon: "TreeEvergreen",
+    accent: ["#ff4d4d", "#cc2e2e"],
+    fx: { kind: "snow", colors: ["#ffffff", "#ffe1e1"], colorsLight: ["#b9c6d6", "#e8a3a3"], count: 90 },
+    badge: { es: "Felices fiestas", en: "Happy holidays" },
+    stamp: { es: "Caso navideño", en: "Holiday case" },
+  },
+  {
+    id: "carnaval", match: carnival, icon: "MaskHappy",
+    accent: ["#b06bff", "#8a3ff0"],
+    fx: { kind: "confetti", colors: ["#ff5c8a", "#f5c542", "#4fc3f7", "#4cff9a", "#b06bff"], count: 60 },
+    badge: { es: "¡Es Carnaval!", en: "It's Carnival!" },
+    stamp: { es: "Caso disfrazado", en: "Undercover case" },
+  },
+  {
+    id: "feria", match: feria, icon: "Fan",
+    accent: ["#ff4f6d", "#d93250"],
+    fx: { kind: "confetti", colors: ["#ff4f6d", "#ffffff", "#f5c542", "#2ecc71"], colorsLight: ["#ff4f6d", "#f5c542", "#2ecc71", "#4fc3f7"], count: 55 },
+    badge: { es: "¡Feria de Málaga!", en: "Málaga Fair!" },
+  },
+  {
+    id: "halloween", match: inRange(1024, 1031), icon: "Ghost",
+    accent: ["#ff7a1a", "#d9600a"],
+    fx: { kind: "bats", colors: ["#9a7bc4", "#6e5596"], colorsLight: ["#2a2233", "#3d3347"], count: 9 },
+    badge: { es: "Semana de Halloween", en: "Halloween week" },
+    stamp: { es: "Caso paranormal", en: "Paranormal case" },
+  },
+];
+
+export const SEASONS = [
+  {
+    id: "primavera", match: inRange(320, 620), icon: "Flower",
+    accent: ["#ff7a9a", "#d6456b"],
+    fx: { kind: "petals", colors: ["#ffc2d4", "#ffffff", "#ff9bb8"], colorsLight: ["#ff9bb8", "#f7c6d4", "#e86a8f"], count: 18 },
+    badge: { es: "Primavera", en: "Spring" },
+  },
+  {
+    id: "verano", match: inRange(621, 922), icon: "Sun",
+    accent: ["#2ed3c6", "#0d8f86"],
+    fx: { kind: "bubbles", colors: ["#7ff0e6", "#ffd27a"], colorsLight: ["#2ab3a9", "#e0a83a"], count: 22 },
+    badge: { es: "Verano en la Costa del Sol", en: "Summer on the Costa del Sol" },
+  },
+  {
+    id: "otono", match: inRange(923, 1219), icon: "Leaf",
+    accent: ["#ff8c42", "#cc5f14"],
+    fx: { kind: "leaves", colors: ["#ff8c42", "#d9661a", "#f5c542", "#a0522d"], count: 20 },
+    badge: { es: "Otoño", en: "Autumn" },
+  },
+  {
+    id: "invierno", match: inRange(107, 319), icon: "Snowflake",
+    accent: ["#7cc4ff", "#2b72c4"],
+    fx: { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 30 },
+    badge: { es: "En Málaga no nieva, pero aquí sí", en: "It never snows in Málaga. Here it does." },
+  },
+];
+
+export const ALL = [...EVENTS, ...SEASONS];
+
+export function themeFor(date) {
+  return EVENTS.find((e) => e.match(date)) || SEASONS.find((s) => s.match(date)) || SEASONS[0];
+}
+
+// Tema activo, con prueba manual por URL: ?tema=<id> o ?fecha=AAAA-MM-DD
+export function currentTheme(now = new Date()) {
+  let date = now;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const forced = ALL.find((t) => t.id === q.get("tema"));
+    if (forced) return forced;
+    const f = q.get("fecha")?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (f) date = ymd(+f[1], +f[2], +f[3]);
+  } catch { /* sin window */ }
+  return themeFor(new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+}

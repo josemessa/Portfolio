@@ -1,11 +1,13 @@
 import { ArrowDown, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto-hero.webp";
 import { contact } from "../content";
+import SeasonBadge from "../seasons/SeasonBadge";
 
-export default function Hero({ t, cta }) {
+export default function Hero({ t, cta, season, lang }) {
   return (
     <section className="hero" id="top">
       <div className="hero__text">
+        <SeasonBadge {...season} lang={lang} t={t.deco} />
         <h1 className="hero__title">
           <span className="hero__line">{t.hello}</span>
           <span className="hero__line hero__line--muted">{t.role}</span>

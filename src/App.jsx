@@ -1,6 +1,8 @@
 import "@fontsource-variable/geist";
 import "./styles.css";
 import usePrefs from "./hooks/usePrefs";
+import useSeason from "./seasons/useSeason";
+import SeasonFx from "./seasons/SeasonFx";
 import { content } from "./content";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -13,14 +15,17 @@ import Contact from "./components/Contact";
 export default function App() {
   const prefs = usePrefs();
   const t = content[prefs.lang];
+  const season = useSeason();
+  const deco = season.off ? null : season.theme;
 
   return (
     <>
       <a className="skip" href="#experience">{t.nav.experience}</a>
+      {deco && <SeasonFx fx={deco.fx} theme={prefs.theme} />}
       <Nav t={t.nav} {...prefs} />
       <main>
-        <Hero t={t.hero} cta={t.nav.cta} />
-        <About t={t.about} />
+        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} />
+        <About t={t.about} stamp={deco?.stamp?.[prefs.lang]} />
         <Experience t={t.experience} />
         <Projects t={t.projects} />
         <Stack t={t.stack} />

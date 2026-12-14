@@ -19,14 +19,13 @@ export const content = {
       theme: "Cambiar tema",
       lang: "Switch to English",
       menu: "Abrir menú",
-      accent: "Color de énfasis",
-      accents: { orange: "Naranja", blue: "Azul", green: "Verde", violet: "Violeta", pink: "Rosa" },
     },
     hero: {
       hello: "Hola, soy Jose Mesa.",
       role: "Full stack developer.",
       sub: "Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, con PHP, MongoDB, JavaScript e IA.",
       primary: "Ver experiencia",
+      deco: { off: "Quitar la decoración de temporada", on: "Volver a poner la decoración de temporada" },
       photoAlt: "Jose Mesa con la mano hacia la cámara",
     },
     about: {
@@ -144,14 +143,13 @@ export const content = {
       theme: "Toggle theme",
       lang: "Cambiar a español",
       menu: "Open menu",
-      accent: "Accent colour",
-      accents: { orange: "Orange", blue: "Blue", green: "Green", violet: "Violet", pink: "Pink" },
     },
     hero: {
       hello: "Hi, I'm Jose Mesa.",
       role: "Full stack developer.",
       sub: "For almost three years I've been building Zoddak, a real estate SaaS, with PHP, MongoDB, JavaScript and AI.",
       primary: "See experience",
+      deco: { off: "Turn off the seasonal decoration", on: "Turn the seasonal decoration back on" },
       photoAlt: "Jose Mesa holding his hand towards the camera",
     },
     about: {

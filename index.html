@@ -12,12 +12,11 @@
     <meta name="theme-color" content="#0d0d0f" />
     <link rel="icon" type="image/svg+xml" href="/Portfolio/logoJM.svg" />
     <script>
-      // Aplica el tema y el color guardados antes de pintar, para evitar el parpadeo.
+      // Aplica el tema guardado antes de pintar, para evitar el parpadeo.
       try {
         var t = localStorage.getItem("theme") ||
           (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.dataset.theme = t;
-        document.documentElement.dataset.accent = localStorage.getItem("accent") || "orange";
       } catch (e) {}
     </script>
   </head>

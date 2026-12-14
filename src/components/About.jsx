@@ -11,7 +11,7 @@ function Pad() {
   );
 }
 
-export default function About({ t }) {
+export default function About({ t, stamp }) {
   const f = t.file;
   return (
     <section className="section about" id="about">
@@ -31,7 +31,7 @@ export default function About({ t }) {
             ))}
           </dl>
           <p className="file__note">{f.note}</p>
-          <span className="file__stamp" aria-hidden="true">{f.stamp}</span>
+          <span className="file__stamp" aria-hidden="true">{stamp || f.stamp}</span>
         </article>
       </Reveal>
 

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Sun, Moon, List, X } from "@phosphor-icons/react";
 import Logo from "./Logo";
-import AccentPicker from "./AccentPicker";
 import { contact } from "../content";
 
-export default function Nav({ t, lang, theme, accent, setAccent, toggleLang, toggleTheme }) {
+export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -26,7 +25,6 @@ export default function Nav({ t, lang, theme, accent, setAccent, toggleLang, tog
         </nav>
 
         <div className="nav__tools">
-          <AccentPicker t={t} accent={accent} setAccent={setAccent} />
           <button className="icon-btn icon-btn--text" onClick={toggleLang} aria-label={t.lang} title={t.lang}>
             {lang === "es" ? "EN" : "ES"}
           </button>
