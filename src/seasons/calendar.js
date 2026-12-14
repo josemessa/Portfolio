@@ -316,8 +316,9 @@ export const EVENTS = [
     id: "gamescom", match: dated({ 2027: ["08-25", "08-29"] }), icon: "GameController",
     accent: ["#4fc3f7", "#1a7fc0"],
     fx: [
-      { kind: "pixels", colors: ["#4fc3f7", "#ff5c8a", "#4cff9a", "#f5c542"], count: 22 },
-      { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 12 },
+      // Piezas de bloques cayendo rectas (como en el Orgullo Friki) y mandos.
+      { kind: "shapes", shapes: [["block", 1]], colors: ["#4fc3f7", "#ff5c8a", "#4cff9a", "#f5c542", "#b06bff", "#ff8c42"], colorsLight: ["#1e9bd7", "#e83a6c", "#16b364", "#e0a800", "#8a4fe0", "#f07020"], size: [36, 56], speed: [35, 70], sway: 0, wobble: 0, count: 12 },
+      { kind: "shapes", shapes: [["gamepad", 2], ["coin", 1], ["pixelheart", 1]], colors: ["#3a3a44", "#4f5bd5", "#2a2a30"], colorsLight: ["#3a3a44", "#4f5bd5"], size: [24, 38], count: 10 },
     ],
     badge: { es: "Semana de la Gamescom", en: "Gamescom week" },
     info: {

@@ -141,15 +141,6 @@ export const KINDS = {
   },
 
   // Píxeles que caen a saltos, como en un juego de 8 bits.
-  pixels: {
-    ...falling({ size: [3, 6], speed: [40, 90], sway: 0 }),
-    draw(ctx, p) {
-      const g = p.s * 2;
-      ctx.globalAlpha = 0.75; ctx.fillStyle = p.color;
-      ctx.fillRect(Math.round(p.x / g) * g, Math.round(p.y / g) * g, p.s * 2, p.s * 2);
-    },
-  },
-
   // Estrellas fijas que titilan y, de vez en cuando, una estrella fugaz.
   stars: {
     spawn(w, h, first, colors) {
