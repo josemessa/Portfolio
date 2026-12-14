@@ -35,7 +35,7 @@ Notas para retomar el trabajo. Última actualización: 14/12/2026.
    3. Ejecutar `wrangler deploy`.
    4. Poner la dirección del Worker en `VITE_CHAT_API`, dentro de `.env.production.local`.
 3. **Decidir** si se guardan las preguntas que hacen los recruiters (solo el texto, sin datos personales).
-4. **Publicar la web** con `npm run deploy`. Ahora mismo la versión publicada no tiene el chat.
+4. **Volver a publicar la web** con `npm run deploy` cuando la IA esté activa. La versión publicada ya tiene el chat, pero solo con las respuestas escritas a mano.
 
 ## Calendario de temas
 
