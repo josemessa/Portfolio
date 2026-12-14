@@ -7,34 +7,42 @@ export default function SeasonFx({ fx, theme }) {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!fx || !KINDS[fx.kind]) return;
+    // fx puede ser una capa o una lista de capas (p. ej. nieve + dibujos).
+    const layers = (Array.isArray(fx) ? fx : [fx]).filter((l) => l && KINDS[l.kind]);
+    if (!layers.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const kind = KINDS[fx.kind];
-    const colors = (theme === "light" && fx.colorsLight) || fx.colors;
+    const light = theme === "light";
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, raf = 0, last = performance.now(), parts = [];
+    let w = 0, h = 0, raf = 0, last = performance.now();
+    const state = layers.map((l) => ({
+      l, kind: KINDS[l.kind], colors: (light && l.colorsLight) || l.colors, parts: [],
+    }));
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(fx.count * (w < 768 ? 0.55 : 1));
-      parts = Array.from({ length: n }, () => kind.spawn(w, h, true, colors));
+      for (const st of state) {
+        const n = Math.round(st.l.count * (w < 768 ? 0.55 : 1));
+        st.parts = Array.from({ length: n }, () => st.kind.spawn(w, h, true, st.colors, st.l));
+      }
     };
 
     const frame = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        if (!kind.step(p, dt, w, h)) parts[i] = kind.spawn(w, h, false, colors);
-        ctx.save();
-        kind.draw(ctx, p, fx);
-        ctx.restore();
+      for (const { l, kind, colors, parts } of state) {
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+          if (!kind.step(p, dt, w, h)) parts[i] = kind.spawn(w, h, false, colors, l);
+          ctx.save();
+          kind.draw(ctx, p, l, light);
+          ctx.restore();
+        }
       }
       raf = requestAnimationFrame(frame);
     };

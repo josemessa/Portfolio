@@ -4,7 +4,8 @@
 //
 // Cada tema define:
 //   accent  [oscuro, claro]  color de énfasis en cada modo
-//   fx      animación de fondo: kind (ver particles.js), colores y cantidad
+//   fx      animación de fondo: una capa o una lista de capas { kind, colors, count, ... }
+//           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
 //   badge   texto de la etiqueta { es, en }
 //   stamp   (opcional) texto del sello del expediente en "Sobre mí"
@@ -63,21 +64,30 @@ export const EVENTS = [
   {
     id: "inocentes", match: onDay(12, 28), icon: "MaskHappy",
     accent: ["#ff6b3d", "#ec5a2b"],
-    fx: { kind: "snow", colors: ["#ffffff", "#ffd7c9"], colorsLight: ["#b9c6d6", "#ffb59c"], count: 60 },
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#e8f4ff"], colorsLight: ["#b9c6d6", "#c9d6e6"], count: 45 },
+      { kind: "shapes", shapes: [["doll", 4], ["cane", 1], ["hat", 1]], size: [26, 42], count: 12 },
+    ],
     badge: { es: "28 de diciembre: hoy no te creas nada", en: "Dec 28th, Spain's April Fools: trust nothing" },
     stamp: { es: "¡Inocente!", en: "Gotcha!" },
   },
   {
     id: "nochevieja", match: inRange(1231, 101), icon: "Champagne",
     accent: ["#f5c542", "#a87b12"],
-    fx: { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], count: 3 },
+    fx: [
+      { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], colorsLight: ["#d9a514", "#ff6b3d", "#2f74e8", "#e23a7a"], count: 3 },
+      { kind: "shapes", shapes: [["grapes", 3], ["star", 1]], count: 10 },
+    ],
     badge: { es: "Feliz año nuevo", en: "Happy new year" },
     stamp: { es: "Año nuevo", en: "New year" },
   },
   {
     id: "sanvalentin", match: onDay(2, 14), icon: "Heart",
     accent: ["#ff5c8a", "#d63a6a"],
-    fx: { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 22 },
+    fx: [
+      { kind: "hearts", colors: ["#ff5c8a", "#ff9bb8", "#ff3d6e"], count: 16 },
+      { kind: "shapes", shapes: [["heart", 1]], colors: ["#ff5c8a", "#ff3d6e", "#ff9bb8"], size: [20, 32], count: 10 },
+    ],
     badge: { es: "Feliz San Valentín", en: "Happy Valentine's Day" },
   },
   {
@@ -108,7 +118,10 @@ export const EVENTS = [
   {
     id: "friki", match: onDay(5, 25), icon: "GameController",
     accent: ["#4cff9a", "#0f9d58"],
-    fx: { kind: "pixels", colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542"], count: 34 },
+    fx: [
+      { kind: "pixels", colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542"], count: 26 },
+      { kind: "shapes", shapes: [["coin", 2], ["pixelheart", 2]], size: [20, 30], count: 12 },
+    ],
     badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
     stamp: { es: "Nivel desbloqueado", en: "Level unlocked" },
   },
@@ -136,27 +149,39 @@ export const EVENTS = [
   {
     id: "navidad", match: inRange(1220, 106), icon: "TreeEvergreen",
     accent: ["#ff4d4d", "#cc2e2e"],
-    fx: { kind: "snow", colors: ["#ffffff", "#ffe1e1"], colorsLight: ["#b9c6d6", "#e8a3a3"], count: 90 },
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#e8f4ff"], colorsLight: ["#b9c6d6", "#c9d6e6"], count: 70 },
+      { kind: "shapes", shapes: [["cane", 2], ["hat", 2], ["tree", 2], ["gift", 1], ["star", 1], ["flake", 2]], count: 16 },
+    ],
     badge: { es: "Felices fiestas", en: "Happy holidays" },
     stamp: { es: "Caso navideño", en: "Holiday case" },
   },
   {
     id: "carnaval", match: carnival, icon: "MaskHappy",
     accent: ["#b06bff", "#8a3ff0"],
-    fx: { kind: "confetti", colors: ["#ff5c8a", "#f5c542", "#4fc3f7", "#4cff9a", "#b06bff"], count: 60 },
+    fx: [
+      { kind: "confetti", colors: ["#ff5c8a", "#f5c542", "#4fc3f7", "#4cff9a", "#b06bff"], count: 50 },
+      { kind: "shapes", shapes: [["mask", 1]], colors: ["#b06bff", "#ff5c8a", "#f5c542", "#4fc3f7"], size: [30, 46], count: 10 },
+    ],
     badge: { es: "¡Es Carnaval!", en: "It's Carnival!" },
     stamp: { es: "Caso disfrazado", en: "Undercover case" },
   },
   {
     id: "feria", match: feria, icon: "Fan",
     accent: ["#ff4f6d", "#d93250"],
-    fx: { kind: "confetti", colors: ["#ff4f6d", "#ffffff", "#f5c542", "#2ecc71"], colorsLight: ["#ff4f6d", "#f5c542", "#2ecc71", "#4fc3f7"], count: 55 },
+    fx: [
+      { kind: "confetti", colors: ["#ff4f6d", "#ffffff", "#f5c542", "#2ecc71"], colorsLight: ["#ff4f6d", "#f5c542", "#2ecc71", "#4fc3f7"], count: 40 },
+      { kind: "shapes", shapes: [["lantern", 2], ["fan", 1]], colors: ["#ff4f6d", "#2ecc71", "#f5c542", "#4fc3f7"], size: [26, 42], count: 12 },
+    ],
     badge: { es: "¡Feria de Málaga!", en: "Málaga Fair!" },
   },
   {
     id: "halloween", match: inRange(1024, 1031), icon: "Ghost",
     accent: ["#ff7a1a", "#d9600a"],
-    fx: { kind: "bats", colors: ["#9a7bc4", "#6e5596"], colorsLight: ["#2a2233", "#3d3347"], count: 9 },
+    fx: [
+      { kind: "bats", colors: ["#9a7bc4", "#6e5596"], colorsLight: ["#2a2233", "#3d3347"], count: 7 },
+      { kind: "shapes", shapes: [["pumpkin", 2], ["ghost", 2]], size: [26, 42], count: 12 },
+    ],
     badge: { es: "Semana de Halloween", en: "Halloween week" },
     stamp: { es: "Caso paranormal", en: "Paranormal case" },
   },
@@ -166,25 +191,37 @@ export const SEASONS = [
   {
     id: "primavera", match: inRange(320, 620), icon: "Flower",
     accent: ["#ff7a9a", "#d6456b"],
-    fx: { kind: "petals", colors: ["#ffc2d4", "#ffffff", "#ff9bb8"], colorsLight: ["#ff9bb8", "#f7c6d4", "#e86a8f"], count: 18 },
+    fx: [
+      { kind: "petals", colors: ["#ffc2d4", "#ffffff", "#ff9bb8"], colorsLight: ["#ff9bb8", "#f7c6d4", "#e86a8f"], count: 14 },
+      { kind: "shapes", shapes: [["flower", 3], ["butterfly", 1]], colors: ["#ff9bb8", "#ffffff", "#c9a2ff", "#ffb347"], colorsLight: ["#ff7a9a", "#c9a2ff", "#ffb347"], count: 12 },
+    ],
     badge: { es: "Primavera", en: "Spring" },
   },
   {
     id: "verano", match: inRange(621, 922), icon: "Sun",
     accent: ["#2ed3c6", "#0d8f86"],
-    fx: { kind: "bubbles", colors: ["#7ff0e6", "#ffd27a"], colorsLight: ["#2ab3a9", "#e0a83a"], count: 22 },
+    fx: [
+      { kind: "bubbles", colors: ["#7ff0e6", "#ffd27a"], colorsLight: ["#2ab3a9", "#e0a83a"], count: 14 },
+      { kind: "shapes", shapes: [["sun", 1], ["sardine", 2], ["ball", 1]], size: [26, 42], count: 10 },
+    ],
     badge: { es: "Verano en la Costa del Sol", en: "Summer on the Costa del Sol" },
   },
   {
     id: "otono", match: inRange(923, 1219), icon: "Leaf",
     accent: ["#ff8c42", "#cc5f14"],
-    fx: { kind: "leaves", colors: ["#ff8c42", "#d9661a", "#f5c542", "#a0522d"], count: 20 },
+    fx: [
+      { kind: "leaves", colors: ["#ff8c42", "#d9661a", "#f5c542", "#a0522d"], count: 14 },
+      { kind: "shapes", shapes: [["maple", 3], ["chestnut", 1]], count: 12 },
+    ],
     badge: { es: "Otoño", en: "Autumn" },
   },
   {
     id: "invierno", match: inRange(107, 319), icon: "Snowflake",
     accent: ["#7cc4ff", "#2b72c4"],
-    fx: { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 30 },
+    fx: [
+      { kind: "snow", colors: ["#ffffff", "#cfe6ff"], colorsLight: ["#a9bcd4", "#8fb3dd"], count: 25 },
+      { kind: "shapes", shapes: [["flake", 3], ["crystal", 2], ["icicle", 1]], size: [22, 40], count: 16 },
+    ],
     badge: { es: "En Málaga no nieva, pero aquí sí", en: "It never snows in Málaga. Here it does." },
   },
 ];

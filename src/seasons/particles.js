@@ -1,8 +1,10 @@
 // Partículas temáticas dibujadas en un <canvas>. Cada tipo define:
 //   spawn(w, h, first)  crea una partícula (first = reparto inicial por toda la pantalla)
 //   step(p, dt, w, h)   la mueve; devuelve false cuando hay que reciclarla
-//   draw(ctx, p)        la pinta
+//   draw(ctx, p, fx, light)  la pinta (light = tema claro)
 // Velocidades en píxeles por segundo.
+
+import { SHAPES } from "./shapes";
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -235,6 +237,30 @@ export const KINDS = {
       }
       ctx.globalAlpha = Math.max(0, 1 - (p.t - p.born) / 1.8);
       for (const s of p.sparks) ctx.fillRect(s.x - 1, s.y - 1, 2.2, 2.2);
+    },
+  },
+
+  // Dibujos (ver shapes.js). fx.shapes = [[nombre, peso], ...]; caen despacio balanceándose.
+  shapes: {
+    spawn(w, h, first, colors, fx) {
+      const bag = fx.shapes.flatMap(([name, weight = 1]) => Array(weight).fill(name));
+      const [a, b] = fx.size || [24, 40];
+      return {
+        x: rnd(0, w), y: first ? rnd(-h * 0.2, h) : rnd(-80, -40),
+        s: rnd(a, b), vy: rnd(...(fx.speed || [22, 48])), phase: rnd(0, Math.PI * 2),
+        sway: rnd(15, 40), wobble: rnd(0.2, 0.5), shape: pick(bag), color: colors && pick(colors), t: 0,
+      };
+    },
+    step(p, dt, w, h) {
+      p.t += dt; p.y += p.vy * dt;
+      p.dx = Math.sin(p.t * 0.9 + p.phase) * p.sway;
+      return p.y < h + 60;
+    },
+    draw(ctx, p, fx, light) {
+      ctx.translate(p.x + p.dx, p.y);
+      ctx.rotate(Math.sin(p.t * 1.1 + p.phase) * p.wobble);
+      ctx.globalAlpha = fx.alpha ?? 0.9;
+      SHAPES[p.shape]?.(ctx, p.s, light, p);
     },
   },
 };
