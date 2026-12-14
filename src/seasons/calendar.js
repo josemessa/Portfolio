@@ -7,7 +7,7 @@
 //   fx      animación de fondo: una capa o una lista de capas { kind, colors, count, ... }
 //           (tipos en particles.js; con kind "shapes" se eligen dibujos de shapes.js)
 //   icon    nombre del icono de Phosphor para la etiqueta del hero
-//   badge   texto de la etiqueta { es, en }
+//   badge   texto de la etiqueta { es, en }, o una función (fecha) => { es, en }
 //   info    (opcional) explicación que se abre al pulsar la etiqueta { es, en }
 //   stamp   (opcional) texto del sello del expediente en "Sobre mí"
 //
@@ -99,7 +99,11 @@ export const EVENTS = [
       { kind: "fireworks", colors: ["#f5c542", "#ffffff", "#ff6b3d", "#7cc4ff"], colorsLight: ["#d9a514", "#ff6b3d", "#2f74e8", "#e23a7a"], count: 3 },
       { kind: "shapes", shapes: [["grapes", 3], ["star", 1]], count: 10 },
     ],
-    badge: { es: "Feliz año nuevo", en: "Happy new year" },
+    // El año al que se cambia: el 31 de diciembre ya es el siguiente.
+    badge: (date) => {
+      const y = date.getFullYear() + (date.getMonth() === 11 ? 1 : 0);
+      return { es: `¡Feliz ${y}!`, en: `Happy ${y}!` };
+    },
     info: { es: "En España se toman doce uvas, una por cada campanada de medianoche, para tener suerte el año nuevo.", en: "In Spain we eat twelve grapes, one per midnight chime, for luck in the new year." },
     stamp: { es: "Año nuevo", en: "New year" },
   },
@@ -366,13 +370,15 @@ export function themeFor(date) {
 
 // Tema activo, con prueba manual por URL: ?tema=<id> o ?fecha=AAAA-MM-DD
 export function currentTheme(now = new Date()) {
-  let date = now;
+  let date = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let forced;
   try {
     const q = new URLSearchParams(window.location.search);
-    const forced = ALL.find((t) => t.id === q.get("tema"));
-    if (forced) return forced;
+    forced = ALL.find((t) => t.id === q.get("tema"));
     const f = q.get("fecha")?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (f) date = ymd(+f[1], +f[2], +f[3]);
   } catch { /* sin window */ }
-  return themeFor(new Date(date.getFullYear(), date.getMonth(), date.getDate()));
+  const theme = forced || themeFor(date);
+  // Textos que dependen de la fecha (p. ej. el año en Nochevieja).
+  return typeof theme.badge === "function" ? { ...theme, badge: theme.badge(date) } : theme;
 }
