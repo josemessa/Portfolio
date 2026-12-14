@@ -1,7 +1,10 @@
+import { useState } from "react";
+import { Eye, EyeSlash } from "@phosphor-icons/react";
 import { ALL, EVENTS } from "./calendar";
 
 // Selector para probar los temas mientras se desarrolla. Solo se monta con `npm run dev`
 // (ver App.jsx); en la web publicada no existe. Cambia ?tema= o ?fecha= y recarga.
+// Sale plegado tras un ojo; si se abre, sigue abierto al recargar durante la sesión.
 
 // "31/12/2026" -> "2026-12-31"; vacío -> "" (vuelve a la fecha real); inválido -> null.
 const toIso = (v) => {
@@ -17,7 +20,14 @@ const toEs = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 
 const label = (t) => (typeof t.badge === "function" ? t.badge(new Date()) : t.badge).es;
 
+const OPEN_KEY = "dev-picker-open";
+
 export default function DevThemePicker() {
+  const [open, setOpen] = useState(() => sessionStorage.getItem(OPEN_KEY) === "1");
+  const toggle = () => setOpen((o) => {
+    sessionStorage.setItem(OPEN_KEY, o ? "0" : "1");
+    return !o;
+  });
   const q = new URLSearchParams(window.location.search);
   const go = (key, value) => {
     const url = new URL(window.location.href);
@@ -30,7 +40,12 @@ export default function DevThemePicker() {
   };
 
   return (
-    <div className="dev-picker" role="group" aria-label="Probar temas (solo en desarrollo)">
+    <div className={`dev-picker${open ? "" : " dev-picker--closed"}`} role="group" aria-label="Probar temas (solo en desarrollo)">
+      <button type="button" className="dev-picker__eye" onClick={toggle} aria-expanded={open}
+        aria-label={open ? "Ocultar selector de temas" : "Mostrar selector de temas"} title={open ? "Ocultar" : "Probar temas"}>
+        {open ? <EyeSlash size={16} /> : <Eye size={16} />}
+      </button>
+      {open && <>
       <span>Tema</span>
       <select value={q.get("tema") || ""} onChange={(e) => go("tema", e.target.value)}>
         <option value="">Fecha real</option>
@@ -56,6 +71,7 @@ export default function DevThemePicker() {
         />
         <button type="submit">Ir</button>
       </form>
+      </>}
     </div>
   );
 }

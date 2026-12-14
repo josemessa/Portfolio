@@ -483,3 +483,5 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .dev-picker select { max-width: 15rem; }
 .dev-picker button { cursor: pointer; }
 .dev-picker option, .dev-picker optgroup { color: #111; }
+.dev-picker__eye { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0 !important; border-radius: 999px !important; }
+.dev-picker--closed { padding: .3rem; border-radius: 999px; }
