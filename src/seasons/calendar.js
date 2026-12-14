@@ -151,8 +151,9 @@ export const EVENTS = [
     id: "friki", match: onDay(5, 25), icon: "GameController",
     accent: ["#4cff9a", "#0f9d58"],
     fx: [
-      { kind: "pixels", colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542"], count: 26 },
-      { kind: "shapes", shapes: [["coin", 2], ["pixelheart", 2]], size: [20, 30], count: 12 },
+      // Piezas de bloques cayendo rectas, más alguna moneda y corazón de 8 bits.
+      { kind: "shapes", shapes: [["block", 1]], colors: ["#4cff9a", "#ff5c8a", "#4fc3f7", "#f5c542", "#b06bff", "#ff8c42"], colorsLight: ["#16b364", "#e83a6c", "#1e9bd7", "#e0a800", "#8a4fe0", "#f07020"], size: [36, 56], speed: [35, 70], sway: 0, wobble: 0, count: 16 },
+      { kind: "shapes", shapes: [["coin", 1], ["pixelheart", 1]], size: [20, 28], count: 6 },
     ],
     badge: { es: "Día del Orgullo Friki", en: "Geek Pride Day" },
     info: { es: "Un día para celebrar los videojuegos, el cómic y la ciencia ficción. Nació en España en 2006.", en: "A day to celebrate video games, comics and sci-fi. It started in Spain in 2006." },

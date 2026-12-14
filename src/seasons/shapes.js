@@ -405,4 +405,30 @@ export const SHAPES = {
     ctx.fillStyle = "#ff4f6d"; circle(ctx, s * 0.24, -s * 0.04, s * 0.045); ctx.fill();
     ctx.fillStyle = "#4fc3f7"; circle(ctx, s * 0.33, s * 0.04, s * 0.045); ctx.fill();
   },
+
+  // Pieza de bloques que cae (las siete de cuatro cuadros). La pieza y el giro
+  // (en cuartos de vuelta) salen de p.phase, así cada partícula mantiene la suya.
+  block(ctx, s, light, p) {
+    const pieces = [
+      [[0, 0], [1, 0], [2, 0], [3, 0]], // I
+      [[0, 0], [1, 0], [0, 1], [1, 1]], // O
+      [[0, 0], [1, 0], [2, 0], [1, 1]], // T
+      [[1, 0], [2, 0], [0, 1], [1, 1]], // S
+      [[0, 0], [1, 0], [1, 1], [2, 1]], // Z
+      [[0, 0], [0, 1], [1, 1], [2, 1]], // J
+      [[2, 0], [0, 1], [1, 1], [2, 1]], // L
+    ];
+    const k = Math.floor((p.phase / TAU) * 28);
+    const cells = pieces[k % 7];
+    const u = s / 3;
+    const cx = (Math.max(...cells.map((c) => c[0])) + 1) / 2, cy = (Math.max(...cells.map((c) => c[1])) + 1) / 2;
+    ctx.rotate((Math.floor(k / 7) % 4) * (Math.PI / 2));
+    for (const [x, y] of cells) {
+      const px = (x - cx) * u, py = (y - cy) * u;
+      ctx.fillStyle = p.color || "#4fc3f7"; ctx.fillRect(px, py, u, u);
+      // Bisel: luz arriba a la izquierda, sombra abajo a la derecha.
+      ctx.fillStyle = "rgb(255 255 255 / .35)"; ctx.fillRect(px, py, u, u * 0.16); ctx.fillRect(px, py, u * 0.16, u);
+      ctx.fillStyle = "rgb(0 0 0 / .25)"; ctx.fillRect(px, py + u * 0.84, u, u * 0.16); ctx.fillRect(px + u * 0.84, py, u * 0.16, u);
+    }
+  },
 };

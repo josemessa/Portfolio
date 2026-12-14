@@ -269,7 +269,8 @@ export const KINDS = {
     },
   },
 
-  // Dibujos (ver shapes.js). fx.shapes = [[nombre, peso], ...]; caen despacio balanceándose.
+  // Dibujos (ver shapes.js). fx.shapes = [[nombre, peso], ...]; caen despacio balanceándose
+  // (fx.sway = 0 y fx.wobble = 0 para que caigan rectos).
   shapes: {
     spawn(w, h, first, colors, fx) {
       const bag = fx.shapes.flatMap(([name, weight = 1]) => Array(weight).fill(name));
@@ -277,7 +278,7 @@ export const KINDS = {
       return {
         x: rnd(0, w), y: first ? rnd(-h * 0.2, h) : rnd(-80, -40),
         s: rnd(a, b), vy: rnd(...(fx.speed || [22, 48])), phase: rnd(0, Math.PI * 2),
-        sway: rnd(15, 40), wobble: rnd(0.2, 0.5), shape: pick(bag), color: colors && pick(colors), t: 0,
+        sway: fx.sway ?? rnd(15, 40), wobble: fx.wobble ?? rnd(0.2, 0.5), shape: pick(bag), color: colors && pick(colors), t: 0,
       };
     },
     step(p, dt, w, h) {
