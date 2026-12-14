@@ -203,6 +203,35 @@ export const KINDS = {
   },
 
   // Fuegos artificiales: count = cohetes a la vez; cada uno estalla en chispas.
+  // Texto enorme centrado al fondo (p. ej. el año en Nochevieja). Siempre uno solo
+  // (once): no se recicla ni depende de la densidad. Brilla despacio.
+  bigtext: {
+    once: true,
+    spawn() { return { t: 0 }; },
+    step(p, dt) { p.t += dt; return true; },
+    draw(ctx, p, fx, light) {
+      const { width, height } = ctx.canvas.getBoundingClientRect();
+      // En el hero de escritorio la foto taparía el centro: se apoya en el borde inferior.
+      const bottom = fx.place === "hero" && width >= 768;
+      let size = bottom ? Math.min(height * 0.42, width * 0.3) : Math.min(height * 0.62, width * 0.34);
+      ctx.font = `800 ${size}px "Geist Variable", system-ui, sans-serif`;
+      const wide = ctx.measureText(fx.text).width;
+      if (wide > width * 0.92) { size *= (width * 0.92) / wide; ctx.font = `800 ${size}px "Geist Variable", system-ui, sans-serif`; }
+      ctx.textAlign = "center";
+      if (bottom) { ctx.translate(width / 2, height - size * 0.04); ctx.textBaseline = "alphabetic"; }
+      else { ctx.translate(width / 2, height / 2); ctx.textBaseline = "middle"; }
+      const [c1, c2] = (light && fx.colorsLight) || fx.colors;
+      const g = ctx.createLinearGradient(-size, -size / 2, size, size / 2);
+      const shine = (Math.sin(p.t * 0.6) + 1) / 2; // franja de brillo que va y viene
+      g.addColorStop(0, c1);
+      g.addColorStop(Math.min(0.9, Math.max(0.1, shine)), c2);
+      g.addColorStop(1, c1);
+      ctx.globalAlpha = Math.min(1, p.t / 1.2) * (light ? 0.22 : 0.16);
+      ctx.fillStyle = g;
+      ctx.fillText(fx.text, 0, 0);
+    },
+  },
+
   fireworks: {
     spawn(w, h, first, colors) {
       return {

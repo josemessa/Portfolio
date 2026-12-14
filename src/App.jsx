@@ -3,6 +3,7 @@ import "./styles.css";
 import usePrefs from "./hooks/usePrefs";
 import useSeason from "./seasons/useSeason";
 import SeasonFx from "./seasons/SeasonFx";
+import DevThemePicker from "./seasons/DevThemePicker";
 import { content } from "./content";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -17,21 +18,22 @@ export default function App() {
   const t = content[prefs.lang];
   const season = useSeason();
   const deco = season.off ? null : season.theme;
-  // Partículas solo en el hero y en contacto.
-  const fx = deco && <SeasonFx fx={deco.fx} theme={prefs.theme} />;
+  // Partículas solo en el hero y en contacto (place: dónde va cada lienzo).
+  const fx = (place) => deco && <SeasonFx fx={deco.fx} theme={prefs.theme} place={place} />;
 
   return (
     <>
       <a className="skip" href="#experience">{t.nav.experience}</a>
       <Nav t={t.nav} {...prefs} />
       <main>
-        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} fx={fx} />
+        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} fx={fx("hero")} />
         <About t={t.about} stamp={deco?.stamp?.[prefs.lang]} />
         <Experience t={t.experience} />
         <Projects t={t.projects} />
         <Stack t={t.stack} />
-        <Contact t={t.contactSection} footer={t.footer} fx={fx} />
+        <Contact t={t.contactSection} footer={t.footer} fx={fx("contact")} />
       </main>
+      {import.meta.env.DEV && <DevThemePicker />}
     </>
   );
 }

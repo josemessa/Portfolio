@@ -465,3 +465,18 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   .marquee__row { flex-wrap: wrap; row-gap: 1.25rem; justify-content: center; }
   .cell, .btn { transition: none; }
 }
+
+/* Selector de temas para probar en desarrollo (no existe en la web publicada). */
+.dev-picker {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 100;
+  display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem;
+  border: 1px dashed var(--accent); border-radius: 10px;
+  background: color-mix(in srgb, var(--bg, #0d0d0f) 92%, transparent); backdrop-filter: blur(8px);
+  color: var(--text); font: 500 .8rem/1 ui-monospace, monospace;
+}
+.dev-picker select, .dev-picker input {
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 6px; padding: .3rem .4rem;
+}
+.dev-picker select { max-width: 15rem; }
+.dev-picker option, .dev-picker optgroup { color: #111; }

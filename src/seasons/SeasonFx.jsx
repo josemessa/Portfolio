@@ -4,12 +4,13 @@ import { KINDS } from "./particles";
 // Capa de partículas detrás del contenido de UNA sección (se coloca dentro del hero
 // y de contacto). Ocupa el ancho de la ventana y el alto de su sección.
 // No se pinta con "reducir movimiento" y solo anima mientras la sección está a la vista.
-export default function SeasonFx({ fx, theme }) {
+export default function SeasonFx({ fx, theme, place }) {
   const ref = useRef(null);
 
   useEffect(() => {
     // fx puede ser una capa o una lista de capas (p. ej. nieve + dibujos).
-    const layers = (Array.isArray(fx) ? fx : [fx]).filter((l) => l && KINDS[l.kind]);
+    const layers = (Array.isArray(fx) ? fx : [fx]).filter((l) => l && KINDS[l.kind])
+      .map((l) => ({ ...l, place }));
     if (!layers.length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -31,7 +32,7 @@ export default function SeasonFx({ fx, theme }) {
       // Misma densidad en secciones de distinto alto; menos en móvil.
       const k = (w < 768 ? 0.55 : 1) * Math.min(1, Math.max(0.45, h / window.innerHeight));
       for (const st of state) {
-        const n = Math.round(st.l.count * k);
+        const n = st.kind.once ? 1 : Math.round(st.l.count * k);
         st.parts = Array.from({ length: n }, () => st.kind.spawn(w, h, true, st.colors, st.l));
       }
     };
@@ -70,7 +71,7 @@ export default function SeasonFx({ fx, theme }) {
       document.removeEventListener("visibilitychange", run);
       ctx.clearRect(0, 0, w, h);
     };
-  }, [fx, theme]);
+  }, [fx, theme, place]);
 
   return <canvas ref={ref} className="season-fx" aria-hidden="true" />;
 }
