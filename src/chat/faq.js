@@ -297,7 +297,7 @@ export const FAQ = [
   },
   {
     id: "personal",
-    keys: ["hijos", "hija", "hijo", "pareja", "casado", "soltero", "novia", "novio", "mujer", "marido", "esposa", "cuantos anos tienes", "que edad", "tu edad", "religion", "religioso", "creyente", "politica", "partido", "a quien votas", "votas", "salud", "enfermedad", "embarazo", "orientacion", "kids", "children", "married", "wife", "husband", "girlfriend", "boyfriend", "how old", "your age", "religious", "politics", "vote", "health", "pregnant"],
+    keys: ["hijos", "hija", "hijo", "pareja", "casado", "soltero", "novia", "novio", "mujer", "marido", "esposa", "familia", "tu familia", "padre", "madre", "cuantos anos tienes", "que edad", "tu edad", "religion", "religioso", "creyente", "politica", "partido", "a quien votas", "votas", "salud", "enfermedad", "embarazo", "orientacion", "kids", "children", "married", "wife", "husband", "girlfriend", "boyfriend", "how old", "your age", "religious", "politics", "vote", "health", "pregnant"],
     es: "Prefiero no responder a eso: es un tema personal que no tiene que ver con mi perfil profesional. Si quieres, te cuento lo que necesites sobre mi experiencia, mi stack o cómo trabajo.",
     en: "I'd rather not answer that: it's a personal matter unrelated to my professional profile. I'm happy to tell you anything about my experience, my stack or how I work.",
   },
@@ -328,11 +328,14 @@ export function localAnswer(question, lang) {
   let best = null, bestScore = 0;
   FAQ.forEach((item, i) => {
     // Claves presentes, sin contar dos veces la misma palabra ("proyecto" dentro de "proyectos").
-    const hits = KEYS[i].filter((k) => q.includes(k));
+    // Las claves personales y fuera de tema cuentan solo como palabra completa ("salud" no en "saludos").
+    const strict = item.id === "personal" || item.id === "fueradetema";
+    const hits = KEYS[i].filter((k) => q.includes(strict ? ` ${k} ` : k));
     const unique = hits.filter((k) => !hits.some((o) => o !== k && o.includes(k)));
     let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
     if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
-    if (item.id === "personal" && /experien/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
+    if (item.id === "personal") score *= 3; // lo personal siempre gana: no se responde
+    if (item.id === "personal" && /experien|concilia/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
     if (item.id === "otratecnologia" && !TECH.test(q)) score = 0; // solo si se nombra una tecnología
     if (item.id === "fueradetema" && /jose|mesa|zoddak/.test(q)) score = 0; // "¿quién es Jose?" sí es sobre mí
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
