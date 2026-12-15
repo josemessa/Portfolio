@@ -97,7 +97,7 @@ export const content = {
         {
           key: "embarcapp",
           title: "EmbarcApp",
-          body: "Plataforma donde las navieras publican sus puestos de contratación para alumnos recién titulados, para que den el salto del aula al barco.",
+          body: "Plataforma que conecta navieras con alumnos recién titulados: las navieras publican sus puestos y los alumnos, sus perfiles para que los recluten. Así dan el salto del aula al barco.",
           kind: "Empleo",
         },
         {
@@ -242,7 +242,7 @@ export const content = {
         {
           key: "embarcapp",
           title: "EmbarcApp",
-          body: "A platform where shipping companies post job openings for newly graduated students, to help them make the jump from the classroom to the ship.",
+          body: "A platform that connects shipping companies with newly graduated students: companies post their job openings and students publish their profiles to be recruited, helping them make the jump from the classroom to the ship.",
           kind: "Jobs",
         },
         {

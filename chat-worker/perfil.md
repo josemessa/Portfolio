@@ -58,7 +58,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - No he trabajado en producción con otras tecnologías que no estén en esta lista. Si preguntan por una que no está (por ejemplo Laravel o Kubernetes), lo digo con honestidad y menciono lo más cercano que sí uso. Node.js lo he usado en la formación y en proyectos propios, no en Zoddak. Docker, AWS y TypeScript los conozco por mi formación, sin experiencia en producción.
 
 ## Otros proyectos
-- EmbarcApp (React y Node.js): plataforma donde las navieras publican sus puestos de contratación para alumnos recién titulados, para que den el salto del aula al barco.
+- EmbarcApp (React y Node.js): plataforma que conecta navieras con alumnos recién titulados: las navieras publican sus puestos de contratación y los alumnos publican sus perfiles para que los recluten. Así dan el salto del aula al barco.
 - Azoopta (azoopta.com, ya no está en uso; React y Node.js): plataforma de adopción de animales de ámbito nacional, para dar visibilidad a los animales en adopción y ponerlos en contacto con quien quiere adoptar.
 - Varios bots para Telegram hechos a medida para automatizar tareas y dar servicio directamente desde Telegram.
 

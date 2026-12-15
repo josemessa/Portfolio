@@ -154,8 +154,8 @@ export const FAQ = [
   {
     id: "proyectos",
     keys: ["proyectos", "proyecto", "embarcapp", "azoopta", "telegram", "bots", "bot", "side project", "portfolio de proyectos", "projects", "project", "your projects"],
-    es: "Además de Zoddak hice EmbarcApp, una plataforma donde las navieras publican puestos para alumnos recién titulados; Azoopta, una plataforma nacional de adopción de animales (ya no está en uso); y varios bots de Telegram a medida para automatizar tareas. EmbarcApp y Azoopta los desarrollé con React y Node.js.",
-    en: "Besides Zoddak I built EmbarcApp, a platform where shipping companies post jobs for newly graduated students; Azoopta, a nationwide animal adoption platform (no longer running); and several custom Telegram bots to automate tasks. I built EmbarcApp and Azoopta with React and Node.js.",
+    es: "Además de Zoddak hice EmbarcApp, una plataforma donde las navieras publican sus puestos y los alumnos recién titulados publican sus perfiles para que los recluten; Azoopta, una plataforma nacional de adopción de animales (ya no está en uso); y varios bots de Telegram a medida para automatizar tareas. EmbarcApp y Azoopta los desarrollé con React y Node.js.",
+    en: "Besides Zoddak I built EmbarcApp, a platform where shipping companies post jobs and newly graduated students publish their profiles to be recruited; Azoopta, a nationwide animal adoption platform (no longer running); and several custom Telegram bots to automate tasks. I built EmbarcApp and Azoopta with React and Node.js.",
   },
   {
     id: "trayectoria",
