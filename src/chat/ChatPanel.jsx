@@ -1,10 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { PaperPlaneRight, X } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, PaperPlaneRight, X } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto-hero.webp";
 import { contact } from "../content.js";
 import { ask, hasAI } from "./api.js";
 
 const MAX = 500; // caracteres por pregunta
+
+// La conversación se guarda solo durante la visita (sessionStorage): sobrevive a recargar
+// la página y se borra al cerrar la pestaña.
+const STORE = "chat-messages";
+const load = () => {
+  try {
+    const m = JSON.parse(sessionStorage.getItem(STORE));
+    return Array.isArray(m) ? m.filter((x) => x && typeof x.text === "string" && (x.role === "user" || x.role === "assistant")) : [];
+  } catch { return []; }
+};
 
 // Convierte emails y enlaces del texto en <a>, sin meter HTML. Acepta enlaces sin
 // "https://" de los sitios que salen en las respuestas (linkedin.com/..., github.com/..., wa.me/...).
@@ -26,7 +36,7 @@ function Linkified({ text }) {
 
 export default function ChatPanel({ t, lang, open, onClose }) {
   // El saludo no se guarda como mensaje: así cambia de idioma con la web.
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(load);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const log = useRef(null);
@@ -40,6 +50,14 @@ export default function ChatPanel({ t, lang, open, onClose }) {
     document.addEventListener("keydown", onKey);
     return () => { cancelAnimationFrame(id); document.removeEventListener("keydown", onKey); };
   }, [open, onClose]);
+
+  // Guardar la conversación de esta visita.
+  useEffect(() => {
+    try {
+      if (messages.length) sessionStorage.setItem(STORE, JSON.stringify(messages));
+      else sessionStorage.removeItem(STORE);
+    } catch { /* almacenamiento no disponible: el chat funciona igual */ }
+  }, [messages]);
 
   // Bajar hasta el último mensaje.
   useEffect(() => {
@@ -89,7 +107,13 @@ export default function ChatPanel({ t, lang, open, onClose }) {
           <h2 id="chat-title" className="chat__title">{t.title}</h2>
           <p className="chat__subtitle">{t.subtitle}</p>
         </div>
-        <button type="button" className="chat__close" onClick={onClose} aria-label={t.close}>
+        {messages.length > 0 && (
+          <button type="button" className="chat__close" onClick={() => { setMessages([]); field.current?.focus(); }}
+            aria-label={t.reset} title={t.reset} disabled={busy}>
+            <ArrowCounterClockwise size={18} />
+          </button>
+        )}
+        <button type="button" className="chat__close" onClick={onClose} aria-label={t.close} title={t.close}>
           <X size={18} />
         </button>
       </header>
