@@ -112,7 +112,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - No dar más detalles de esos trabajos anteriores (años, sitios, cargos). Si insisten, decir que prefiero centrarme en mi etapa como desarrollador y remitir al email.
 - Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web.
 - Me gusta el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real.
-- Aficiones: videojuegos y novela negra.
+- Aficiones: crossfit, videojuegos y novela negra.
 
 ## Referencias
 - Tengo personas que pueden dar referencias mías. Las facilito durante el proceso de selección por email; nunca dar nombres ni contactos en el chat.

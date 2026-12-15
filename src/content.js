@@ -32,7 +32,7 @@ export const content = {
       title: "Sobre mí",
       p1: "Antes de escribir código fui cocinero y comerciante. No lo veo como un desvío: es justo lo que me ha convertido en el desarrollador que soy.",
       p2: "La cocina me apasiona por su creatividad y por el cuidado de cada detalle. Del comercio me encantaba el trato directo con el cliente, algo que encaja de lleno con mi forma de ser. Hoy llevo esos mismos valores al desarrollo: soluciones creativas, atención al detalle y la mirada siempre puesta en la persona que va a usar lo que construyo.",
-      p3: "Soy de Málaga, vivo en Mijas Costa y, fuera del trabajo, me pierdo entre videojuegos y novela negra.",
+      p3: "Soy de Málaga, vivo en Mijas Costa y, fuera del trabajo, me encontrarás entrenando crossfit, con un mando en las manos o enganchado a una novela negra.",
       file: {
         label: "Expediente nº 042",
         name: "Jose Mesa",
@@ -41,10 +41,10 @@ export const content = {
           ["Paradero", "Mijas Costa"],
           ["Antecedentes", "Cocinero, comerciante"],
           ["Ocupación", "Full stack developer"],
-          ["Debilidades", "Videojuegos, novela negra"],
+          ["Debilidades", "Crossfit, videojuegos, novela negra"],
         ],
         stamp: "Caso abierto",
-        note: "Sospechoso de pasar noches enteras con un mando o con una novela negra entre las manos.",
+        note: "Visto por última vez saliendo del box de crossfit. Sospechoso de pasar noches enteras con un mando o con una novela negra entre las manos.",
       },
     },
     experience: {
@@ -177,7 +177,7 @@ export const content = {
       title: "About me",
       p1: "Before writing code I was a chef and worked in retail. I don't see it as a detour: it's exactly what made me the developer I am.",
       p2: "I love cooking for its creativity and its care for every detail. In retail I loved dealing directly with customers, something that fits my personality perfectly. Today I bring those same values to development: creative solutions, attention to detail and a constant focus on the people who will use what I build.",
-      p3: "I'm from Málaga, I live in Mijas Costa and, outside work, I get lost in video games and crime novels.",
+      p3: "I'm from Málaga, I live in Mijas Costa and, outside work, you'll find me doing CrossFit, holding a controller or hooked on a crime novel.",
       file: {
         label: "Case file no. 042",
         name: "Jose Mesa",
@@ -186,10 +186,10 @@ export const content = {
           ["Whereabouts", "Mijas Costa"],
           ["Priors", "Chef, retail"],
           ["Occupation", "Full stack developer"],
-          ["Weaknesses", "Video games, crime novels"],
+          ["Weaknesses", "CrossFit, video games, crime novels"],
         ],
         stamp: "Case open",
-        note: "Suspected of spending whole nights with a controller or a crime novel.",
+        note: "Last seen leaving the CrossFit box. Suspected of spending whole nights with a controller or a crime novel.",
       },
     },
     experience: {
