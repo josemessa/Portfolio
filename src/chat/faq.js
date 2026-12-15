@@ -116,6 +116,30 @@ export const FAQ = [
     en: "I find it hard to say no. Wanting to help, I sometimes take on more than I should, and that has made things harder for me at times. I'm aware of it and I try to prioritise better and agree on realistic timelines from the start.",
   },
   {
+    id: "futuro",
+    keys: ["cinco anos", "5 anos", "dentro de unos anos", "donde te ves", "como te ves", "a futuro", "futuro profesional", "objetivos", "metas", "aspiraciones", "five years", "5 years", "where do you see yourself", "goals", "career goals", "future"],
+    es: "Me veo como especialista en frontend que además sabe integrar la IA en los proyectos. Es la combinación que más me motiva: cuidar la interfaz y la experiencia de usuario, y aprovechar la IA para que el producto sea más útil para quien lo usa.",
+    en: "I see myself as a frontend specialist who also knows how to bring AI into projects. It's the combination that motivates me most: caring for the interface and the user experience, and using AI to make the product more useful for the people who use it.",
+  },
+  {
+    id: "error",
+    keys: ["error", "errores", "equivocado", "fallo", "fallaste", "metedura de pata", "algo salio mal", "rompiste", "produccion", "lo que aprendiste", "mistake", "mistakes", "failure", "went wrong", "broke", "production", "lesson"],
+    es: "Recuerdo uno de mis primeros días usando un asistente de IA para programar: le pedí en un solo paso que eliminara todas las escrituras de logs del proyecto. Todo parecía correcto, subí los cambios y, tras el despliegue, media aplicación dejó de funcionar. Un hook de protección del repositorio me impedía revertirlo, así que tuve que llamar al responsable de IT para que restaurara el servidor de urgencia. Apenas teníamos tráfico todavía, pero esos minutos se me hicieron eternos por la responsabilidad que sentía con los clientes. Desde entonces divido los cambios grandes en pasos pequeños, reviso a fondo todo lo que propone la IA y lo pruebo antes de desplegar.",
+    en: "I remember one of my first days using an AI coding assistant: I asked it, in a single step, to remove every log write from the project. Everything looked fine, I pushed the changes and, after the deployment, half the application stopped working. A protection hook on the repository prevented me from reverting it, so I had to call our IT lead to restore the server urgently. We barely had any traffic yet, but those minutes felt endless because of the responsibility I felt towards our clients. Since then I split big changes into small steps, review everything the AI proposes thoroughly and test it before deploying.",
+  },
+  {
+    id: "liderazgo",
+    keys: ["como te gusta que te dirijan", "que te dirijan", "tipo de jefe", "tipo de lider", "jefe ideal", "estilo de liderazgo", "estilo de gestion", "management style", "what kind of manager", "ideal manager", "how do you like to be managed", "type of boss"],
+    es: "Me adapto bien a distintos estilos. Con autonomía y objetivos claros rindo muy bien, porque estoy acostumbrado a organizarme y a resolver por mi cuenta. Y si el responsable prefiere un seguimiento más cercano, también lo aprovecho, sobre todo cuando es alguien de quien puedo aprender.",
+    en: "I adapt well to different styles. With autonomy and clear goals I perform very well, as I'm used to organising myself and solving things on my own. And if the manager prefers closer follow-up, I make the most of that too, especially when it's someone I can learn from.",
+  },
+  {
+    id: "feedback",
+    keys: ["criticas", "critica", "feedback", "correcciones", "te corrigen", "revisiones", "code review", "aceptas", "llevas las criticas", "criticism", "accept feedback", "handle feedback", "corrected"],
+    es: "Acepto bien las críticas porque me ayudan a mejorar. De hecho, he aprendido muchísimo del responsable de IT de Zoddak sobre infraestructura y buenas prácticas, precisamente escuchando sus comentarios sobre mi trabajo.",
+    en: "I take criticism well because it helps me improve. In fact, I've learned a great deal about infrastructure and best practices from Zoddak's IT lead, precisely by listening to the feedback I get on my work.",
+  },
+  {
     id: "aprendiendo",
     keys: ["aprendiendo", "que estudias ahora", "que aprendes", "formandote", "seguir aprendiendo", "proximos pasos", "learning", "currently learning", "what are you learning", "next steps"],
     es: "Ahora mismo estoy profundizando en cómo integrar la IA en proyectos y en automatizar procesos. Es algo que ya aplico en Zoddak, con el asistente y las valoraciones generadas con IA, y quiero seguir creciendo en esa línea.",
@@ -186,6 +210,24 @@ export const FAQ = [
     keys: ["carnet", "carne", "conducir", "coche", "vehiculo", "desplazarte", "driving licence", "driving license", "drive", "a car", "own car", "your car"],
     es: "Sí, tengo carné de conducir y coche propio, así que puedo desplazarme sin problema a la oficina o viajar de forma puntual. Lo que no puedo, por motivos familiares, es mudarme a otra ciudad o a otro país.",
     en: "Yes, I have a driving licence and my own car, so commuting to an office or travelling occasionally is no problem. What I can't do, for family reasons, is relocate to another city or country.",
+  },
+  {
+    id: "empresa",
+    keys: ["que buscas en una empresa", "en una empresa", "que valoras", "empresa ideal", "equipo ideal", "que esperas", "que te importa", "what do you look for in a company", "in a company", "ideal company", "what do you value", "what matters to you"],
+    es: "Lo que más valoro es poder seguir aprendiendo, rodeado de un buen ambiente de trabajo. Me atraen los proyectos con impacto y de cierta envergadura, y también valoro mucho que la empresa facilite la conciliación familiar.",
+    en: "What I value most is being able to keep learning, in a good working atmosphere. I'm drawn to impactful, large-scale projects, and I also value a company that supports work-life balance for families.",
+  },
+  {
+    id: "guardias",
+    keys: ["guardias", "guardia", "fuera de horario", "fines de semana", "fin de semana", "disponibilidad fuera", "urgencias fuera", "on call", "on-call", "available on call", "after hours", "out of hours", "weekends", "weekend"],
+    es: "Sí, suelo estar disponible para este tipo de situaciones, como un despliegue delicado o una incidencia urgente. La única excepción es si me pilla de viaje o lejos de mi ordenador de trabajo.",
+    en: "Yes, I'm usually available for this kind of situation, such as a tricky deployment or an urgent incident. The only exception is if I'm travelling or away from my work computer.",
+  },
+  {
+    id: "contrato",
+    keys: ["contrato", "indefinido", "freelance", "autonomo", "por proyecto", "proyectos puntuales", "jornada completa", "media jornada", "contract", "permanent", "full time", "full-time", "full-time role", "full time role", "full-time job", "part time", "contractor"],
+    es: "Busco un contrato indefinido. Además, estoy abierto a colaborar de forma puntual como freelance en proyectos concretos.",
+    en: "I'm looking for a permanent contract. I'm also open to occasional freelance collaborations on specific projects.",
   },
   {
     id: "disponibilidad",
@@ -285,7 +327,7 @@ export const FAQ = [
   },
   {
     id: "valores",
-    keys: ["quitar el trabajo", "quitara el trabajo", "reemplazar", "sustituir", "sustituira", "futuro de la programacion", "valores", "que valoras", "filosofia", "replace developers", "replace you", "take your job", "future of programming", "values", "what do you value"],
+    keys: ["quitar el trabajo", "quitara el trabajo", "reemplazar", "sustituir", "sustituira", "futuro de la programacion", "valores", "filosofia", "replace developers", "replace you", "take your job", "future of programming", "values"],
     es: "Creo que en un mundo donde la IA empieza a tomar el control, el factor humano y el compromiso se convierten en el verdadero valor. La IA me ayuda a trabajar más rápido, pero entender lo que necesita cada persona, decidir bien y responsabilizarse del resultado sigue siendo cosa nuestra.",
     en: "I believe that in a world where AI is starting to take control, the human factor and commitment become what truly matters. AI helps me work faster, but understanding what each person needs, making good decisions and owning the result is still up to us.",
   },

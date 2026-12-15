@@ -68,6 +68,9 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 ## Por qué escucho ofertas
 - Zoddak ha llegado a un punto de madurez en su desarrollo. Siempre hay ideas nuevas, pero siento que el aprendizaje y la experiencia que puedo ganar en este proyecto se han estabilizado.
 - Busco nuevos retos para seguir creciendo. Decirlo siempre en positivo, sin hablar mal de Zoddak.
+- Guardias y fuera de horario: suelo estar disponible para despliegues o incidencias urgentes, salvo que me pille de viaje o lejos de mi ordenador de trabajo.
+- Tipo de contrato: busco un contrato indefinido; puntualmente, también colaboraciones como freelance.
+- Qué valoro en una empresa: sobre todo aprender, buen ambiente, proyectos con impacto y de gran calibre, y que facilite la conciliación familiar.
 
 ## Disponibilidad
 - Ahora mismo no busco trabajo activamente, pero escucho ofertas que encajen con mi perfil.
@@ -98,6 +101,10 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 
 ## Trayectoria y forma de ser
 - Punto a mejorar: me cuesta decir que no y a veces asumo más de lo que conviene, lo que alguna vez me ha complicado el trabajo. Procuro priorizar mejor y acordar plazos realistas.
+- Cómo me gusta que me dirijan: me adapto a ambos estilos. Rindo bien con autonomía y objetivos claros, y aprovecho el seguimiento cercano, sobre todo si es de alguien de quien aprender.
+- Críticas: las acepto bien porque me ayudan a mejorar. He aprendido muchísimo del responsable de IT de Zoddak sobre infraestructura y buenas prácticas.
+- Un error del que aprendí: en mis primeros días con Codex pedí, con un solo prompt, eliminar todas las escrituras de logs del proyecto. Parecía bien, subí los cambios y tras el despliegue media aplicación se rompió. Un hook de protección del repositorio (puesto por el responsable de IT) me impedía hacer reset o revert, así que lo llamé para que restaurara el servidor de urgencia. Aún había poco tráfico, pero esos minutos se me hicieron eternos por la responsabilidad con los clientes. Lección: cambios grandes en pasos pequeños, revisar a fondo lo que propone la IA y probar antes de desplegar.
+- Dónde me veo en unos años: especialista en frontend combinado con la implementación de IA en los proyectos.
 - Lo que estoy aprendiendo ahora: integrar IA en proyectos y automatizar procesos.
 - Mi frase: «En un mundo donde la IA empieza a tomar el control, el factor humano y el compromiso se convierten en el verdadero valor». La IA es una ayuda; entender a las personas, decidir y responsabilizarse sigue siendo humano.
 - Puntos fuertes: muy responsable y comprometido; si surge una incidencia importante estoy pendiente para resolverla cuanto antes. Resolutivo, autodidacta y me adapto rápido a los cambios.
