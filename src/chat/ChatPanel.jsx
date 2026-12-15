@@ -17,8 +17,8 @@ const load = () => {
 };
 
 // Convierte emails y enlaces del texto en <a>, sin meter HTML. Acepta enlaces sin
-// "https://" de los sitios que salen en las respuestas (linkedin.com/..., github.com/..., wa.me/...).
-const LINK = /(https?:\/\/[^\s)]+|(?:www\.)?(?:linkedin\.com|github\.com|wa\.me|zoddak\.com)[^\s),]*|[\w.+-]+@[\w-]+\.[\w.]+)/g;
+// "https://" de los sitios que salen en las respuestas (linkedin.com/..., wa.me/..., t.me/...).
+const LINK = /(https?:\/\/[^\s)]+|(?:www\.)?(?:linkedin\.com|wa\.me|t\.me|zoddak\.com)[^\s),]*|[\w.+-]+@[\w-]+\.[\w.]+)/g;
 function Linkified({ text }) {
   return text.split(LINK).map((part, i) => {
     if (i % 2 === 0) return part;

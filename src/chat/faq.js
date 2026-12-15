@@ -10,7 +10,7 @@ import { contact } from "../content.js";
 const EMAIL = contact.email;
 // Enlaces sin "https://" para que se lean mejor (el chat los convierte en enlaces igualmente).
 const short = (url) => url.replace(/^https?:\/\/(www\.)?/, "");
-const LINKEDIN = short(contact.linkedin), WHATSAPP = short(contact.whatsapp);
+const LINKEDIN = short(contact.linkedin), WHATSAPP = short(contact.whatsapp), TELEGRAM = short(contact.telegram);
 
 export const FAQ = [
   {
@@ -279,9 +279,9 @@ export const FAQ = [
   },
   {
     id: "contacto",
-    keys: ["contacto", "contactar", "email", "correo", "linkedin", "whatsapp", "telefono", "cv", "curriculum", "contact", "reach you", "phone", "resume"],
-    es: `Lo más rápido es el email: ${EMAIL}. También estoy en LinkedIn (${LINKEDIN}) y WhatsApp (${WHATSAPP}). Respondo rápido.`,
-    en: `Email is the quickest: ${EMAIL}. I'm also on LinkedIn (${LINKEDIN}) and WhatsApp (${WHATSAPP}). I reply fast.`,
+    keys: ["contacto", "contactar", "email", "correo", "linkedin", "whatsapp", "telegram", "telefono", "cv", "curriculum", "contact", "reach you", "phone", "resume"],
+    es: `Lo más rápido es el email: ${EMAIL}. También estoy en LinkedIn (${LINKEDIN}), WhatsApp (${WHATSAPP}) y Telegram (${TELEGRAM}). Respondo rápido.`,
+    en: `Email is the quickest: ${EMAIL}. I'm also on LinkedIn (${LINKEDIN}), WhatsApp (${WHATSAPP}) and Telegram (${TELEGRAM}). I reply fast.`,
   },
   {
     id: "aficiones",
