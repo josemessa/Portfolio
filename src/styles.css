@@ -250,10 +250,17 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 
 .hero {
   min-height: calc(100dvh - 68px);
-  display: grid; grid-template-columns: 1.3fr .7fr; align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "badge media" "text media";
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 0;
+  align-items: start;
   padding-block: clamp(2rem, 6vw, 4rem);
 }
+.hero__badge { grid-area: badge; }
+.hero__text { grid-area: text; }
 .hero__title {
   font-size: clamp(2.5rem, 5vw, 4.25rem);
   font-weight: 680; letter-spacing: -.045em; line-height: 1.02;
@@ -265,6 +272,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .hero__social { display: inline-flex; gap: .5rem; margin-left: .25rem; }
 
 .hero__media {
+  grid-area: media; align-self: center;
   position: relative; border-radius: var(--radius); overflow: hidden;
   aspect-ratio: 746 / 900; max-height: 78dvh; justify-self: end; width: 100%;
   background: var(--surface-2); box-shadow: var(--shadow);
@@ -276,10 +284,16 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 }
 
 @media (max-width: 899px) {
-  /* En móvil la foto pasa a ser una tarjeta apaisada y baja: el titular queda más arriba. */
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 1.25rem; gap: 1.75rem; }
-  .hero__media { order: -1; aspect-ratio: 16 / 10; max-height: 28dvh; justify-self: stretch; }
-  .hero__media img { object-position: 50% 3%; }
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "badge" "media" "text";
+    min-height: auto;
+    padding-top: 2.5rem;
+    row-gap: clamp(1rem, 3vw, 1.5rem);
+  }
+  .hero__media { max-height: 52dvh; aspect-ratio: 4 / 4.2; justify-self: stretch; align-self: auto; }
+  .hero__media img { object-position: 50% 0; }
 }
 
 /* ---------- Sobre mí ---------- */

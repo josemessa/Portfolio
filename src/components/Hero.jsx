@@ -19,8 +19,10 @@ export default function Hero({ t, quick, cvFile, cta, season, lang, fx }) {
     <section className="hero" id="top">
       <span ref={mark} className="hero__mark" aria-hidden="true" />
       {fx}
-      <div className="hero__text">
+      <div className="hero__badge">
         <SeasonBadge {...season} lang={lang} t={t.deco} />
+      </div>
+      <div className="hero__text">
         <h1 className="hero__title">
           <span className="hero__line">{t.hello}</span>
           <span className="hero__line hero__line--muted">{t.role}</span>
