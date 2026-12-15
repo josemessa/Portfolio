@@ -123,7 +123,7 @@ export const FAQ = [
   },
   {
     id: "equipo",
-    keys: ["equipo", "companeros", "cuantos sois", "tamano del equipo", "en equipo", "trabajo en equipo", "team", "team size", "teamwork", "colleagues", "metodologia", "organizais", "tickets", "scrum", "agile", "sprints", "lider", "liderazgo", "supervisas", "lead", "leadership", "methodology"],
+    keys: ["equipo", "cuantos sois", "tamano del equipo", "team", "team size", "metodologia", "organizais", "tickets", "scrum", "agile", "sprints", "lider", "liderazgo", "supervisas", "lead", "leadership", "methodology"],
     es: "En Zoddak somos un equipo pequeño: dos desarrolladores, un responsable de IT que se ocupa de toda la infraestructura y cuatro personas que mantienen actualizados los datos de los que se nutre la plataforma. De los dos desarrolladores, soy yo quien organiza y supervisa el trabajo. Nos coordinamos con una herramienta interna de tickets y, como en toda startup, las prioridades cambian a menudo, así que estoy acostumbrado a adaptarme rápido. La dirección tiene muy en cuenta nuestro criterio técnico. Además de desarrollar, atiendo el soporte de la plataforma y trato a diario con todo el equipo.",
     en: "At Zoddak we're a small team: two developers, an IT lead who handles all the infrastructure, and four people who keep the data the platform relies on up to date. Of the two developers, I'm the one who organises and oversees the work. We coordinate through an internal ticketing tool and, as in any startup, priorities change often, so I'm used to adapting quickly. Management values our technical judgement a lot. Besides development, I also handle platform support and work daily with the whole team.",
   },
@@ -240,6 +240,12 @@ export const FAQ = [
     keys: ["amable", "simpatico", "sociable", "cercano", "caracter", "personalidad", "como eres como persona", "empatico", "empatia", "paciente", "buen companero", "kind", "friendly", "nice", "personality", "patient", "empathy", "good colleague"],
     es: "Me considero una persona cercana y sociable: disfruto trabajando en equipo y del trato con los compañeros. De mis años en hostelería y comercio me quedó la costumbre de escuchar y entender lo que necesita quien tengo delante, algo que hoy también aplico al atender el soporte de Zoddak.",
     en: "I'd describe myself as approachable and sociable: I enjoy working in a team and getting along with colleagues. My years in hospitality and retail left me with the habit of listening and understanding what the other person needs, which I now also apply when handling support at Zoddak.",
+  },
+  {
+    id: "relaciones",
+    keys: ["relaciones", "relacion con", "companeros", "trabajo en equipo", "trabajar en equipo", "en equipo", "relaciones sociales", "te llevas", "llevarte", "ambiente", "clima laboral", "buen rollo", "trato con", "social", "sociales", "relationship", "relationships", "get along", "atmosphere", "work environment", "colleagues", "teamwork", "team player"],
+    es: "La relación con el equipo es muy cercana. Al ser pocos, estoy en contacto directo con todos a diario, tanto con el otro desarrollador y el responsable de IT como con las personas que gestionan los datos. Soy una persona sociable y me gusta relacionarme con los compañeros, así que ese trato diario es algo que valoro mucho.",
+    en: "My relationship with the team is very close. Since we're a small group, I'm in direct contact with everyone every day, from the other developer and the IT lead to the people who manage the data. I'm a sociable person and I enjoy spending time with colleagues, so that daily contact is something I really value.",
   },
   {
     id: "presion",
