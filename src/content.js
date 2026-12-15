@@ -139,7 +139,7 @@ export const content = {
     },
     contactSection: {
       title: "¿Hablamos?",
-      body: "Si tienes una oferta o un proyecto en el que encaje, escríbeme. También estoy abierto a trabajos freelance. Respondo rápido.",
+      body: "¿Tienes un proyecto freelance, un trabajo puntual o una oferta en la que encaje? Escríbeme y lo hablamos. Respondo rápido.",
       cta: "Escríbeme",
       copy: "Copiar email",
       copied: "Copiado",
@@ -293,7 +293,7 @@ export const content = {
     },
     contactSection: {
       title: "Let's talk",
-      body: "If you have a role or a project where I'd fit, get in touch. I'm also open to freelance work. I reply fast.",
+      body: "Got a freelance project, a one-off job or a role where I'd fit? Get in touch and let's talk. I reply fast.",
       cta: "Get in touch",
       copy: "Copy email",
       copied: "Copied",
