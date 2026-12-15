@@ -117,9 +117,9 @@ export const content = {
     stack: {
       title: "Con qué trabajo",
       groups: [
-        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "APIs REST", "Composer"] },
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "APIs REST", "Composer", "Node.js"] },
         { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML y CSS", "Bootstrap", "Leaflet"] },
-        { name: "Datos e integraciones", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark"] },
+        { name: "Datos e integraciones", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark", "Google Maps", "Catastro"] },
         { name: "Herramientas", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
       ],
     },
@@ -262,9 +262,9 @@ export const content = {
     stack: {
       title: "What I work with",
       groups: [
-        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "REST APIs", "Composer"] },
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "REST APIs", "Composer", "Node.js"] },
         { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML & CSS", "Bootstrap", "Leaflet"] },
-        { name: "Data & integrations", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark"] },
+        { name: "Data & integrations", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark", "Google Maps", "Spanish Cadastre"] },
         { name: "Tools", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
       ],
     },

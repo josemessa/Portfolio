@@ -1,5 +1,12 @@
 import {
   siPhp,
+  siComposer,
+  siNodedotjs,
+  siHtml5,
+  siCss,
+  siGooglemaps,
+  siOpenstreetmap,
+  siWordpress,
   siCodeigniter,
   siMongodb,
   siMysql,
@@ -18,8 +25,9 @@ import {
 import Reveal from "./Reveal";
 
 const logos = [
-  siPhp, siCodeigniter, siMongodb, siMysql, siRedis, siJavascript, siJquery,
-  siReact, siBootstrap, siLeaflet, siStripe, siGit, siLinux, siVite, siClaude,
+  siPhp, siCodeigniter, siComposer, siNodedotjs, siMongodb, siMysql, siRedis,
+  siJavascript, siReact, siJquery, siHtml5, siCss, siBootstrap, siLeaflet,
+  siGooglemaps, siOpenstreetmap, siStripe, siWordpress, siGit, siLinux, siVite, siClaude,
 ];
 
 const LogoRow = ({ hidden }) => (
