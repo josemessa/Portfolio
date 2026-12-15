@@ -509,7 +509,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   .cell, .btn { transition: none; }
 }
 
-/* Selector de temas para probar en desarrollo (no existe en la web publicada). */
+/* Selector de temas: plegado tras un ojo con un "¿Qué es esto?"; también en la web publicada. */
 .dev-picker {
   position: fixed; right: 1rem; bottom: 1rem; z-index: var(--z-dev);
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .45rem .6rem;
@@ -528,6 +528,27 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .dev-picker option, .dev-picker optgroup { color: #111; }
 .dev-picker__eye { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0 !important; border-radius: 999px !important; }
 .dev-picker--closed { padding: .3rem; border-radius: 999px; }
+.dev-picker__what {
+  display: inline-flex; align-items: center; gap: .3rem;
+  border: 0 !important; padding: .3rem .5rem .3rem .4rem !important;
+  font: 500 .78rem/1 var(--font) !important; color: var(--muted) !important;
+}
+.dev-picker__what:hover { color: var(--text) !important; }
+.dev-picker__info {
+  position: absolute; right: 0; bottom: calc(100% + .6rem); width: min(19rem, calc(100vw - 2rem));
+  padding: 1rem 1rem .9rem; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: var(--surface); color: var(--text); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .45);
+  font: 400 .86rem/1.5 var(--font);
+}
+.dev-picker__info p { margin: 0 1.2rem .8rem 0; }
+.dev-picker__x {
+  position: absolute; top: .45rem; right: .45rem; display: inline-grid; place-items: center;
+  width: 26px; height: 26px; padding: 0 !important; border: 0 !important; color: var(--muted) !important;
+}
+.dev-picker__try {
+  background: var(--accent) !important; color: var(--on-accent) !important;
+  border: 0 !important; border-radius: 999px !important; padding: .45rem .8rem !important; font: 600 .82rem/1 var(--font) !important;
+}
 
 /* ---------- Chat con mi versión IA ---------- */
 /* Botón flotante abajo a la izquierda y ventana que sale de él. Mismo sistema que el resto:

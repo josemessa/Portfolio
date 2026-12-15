@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { Eye, EyeSlash } from "@phosphor-icons/react";
+import { useEffect, useState } from "react";
+import { Eye, EyeSlash, Question, X } from "@phosphor-icons/react";
 import { ALL, EVENTS } from "./calendar";
 
 // Selector para probar los temas: también está en la web publicada. Cambia ?tema= o ?fecha= y recarga.
-// Sale plegado tras un ojo; si se abre, sigue abierto al recargar durante la sesión.
+// Sale plegado tras un ojo, con un "¿Qué es esto?" que lo explica; si se abre, sigue abierto al
+// recargar durante la sesión.
 
 // "31/12/2026" -> "2026-12-31"; vacío -> "" (vuelve a la fecha real); inválido -> null.
 const toIso = (v) => {
@@ -17,16 +18,25 @@ const toIso = (v) => {
 };
 const toEs = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 
-const label = (t) => (typeof t.badge === "function" ? t.badge(new Date()) : t.badge).es;
+const label = (t, lang) => (typeof t.badge === "function" ? t.badge(new Date()) : t.badge)[lang];
 
 const OPEN_KEY = "dev-picker-open";
 
-export default function DevThemePicker() {
+export default function DevThemePicker({ t, lang }) {
   const [open, setOpen] = useState(() => sessionStorage.getItem(OPEN_KEY) === "1");
-  const toggle = () => setOpen((o) => {
-    sessionStorage.setItem(OPEN_KEY, o ? "0" : "1");
-    return !o;
-  });
+  const [info, setInfo] = useState(false);
+  const setPicker = (value) => {
+    sessionStorage.setItem(OPEN_KEY, value ? "1" : "0");
+    setOpen(value);
+    setInfo(false);
+  };
+  // La explicación se cierra con Escape.
+  useEffect(() => {
+    if (!info) return;
+    const onKey = (e) => e.key === "Escape" && setInfo(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [info]);
   const q = new URLSearchParams(window.location.search);
   const go = (key, value) => {
     const url = new URL(window.location.href);
@@ -39,20 +49,35 @@ export default function DevThemePicker() {
   };
 
   return (
-    <div className={`dev-picker${open ? "" : " dev-picker--closed"}`} role="group" aria-label="Probar temas (solo en desarrollo)">
-      <button type="button" className="dev-picker__eye" onClick={toggle} aria-expanded={open}
-        aria-label={open ? "Ocultar selector de temas" : "Mostrar selector de temas"} title={open ? "Ocultar" : "Probar temas"}>
+    <div className={`dev-picker${open ? "" : " dev-picker--closed"}`} role="group" aria-label={t.group}>
+      {info && (
+        <div className="dev-picker__info" id="dev-picker-info" role="dialog" aria-label={t.what}>
+          <button type="button" className="dev-picker__x" onClick={() => setInfo(false)} aria-label={t.closeInfo}>
+            <X size={14} />
+          </button>
+          <p>{t.info}</p>
+          <button type="button" className="dev-picker__try" onClick={() => setPicker(true)}>{t.tryIt}</button>
+        </div>
+      )}
+      {!open && (
+        <button type="button" className="dev-picker__what" onClick={() => setInfo((v) => !v)}
+          aria-expanded={info} aria-controls="dev-picker-info">
+          <Question size={14} /> {t.what}
+        </button>
+      )}
+      <button type="button" className="dev-picker__eye" onClick={() => setPicker(!open)} aria-expanded={open}
+        aria-label={open ? t.hide : t.show} title={open ? t.hide : t.show}>
         {open ? <EyeSlash size={16} /> : <Eye size={16} />}
       </button>
       {open && <>
-      <span>Tema</span>
+      <span>{t.theme}</span>
       <select value={q.get("tema") || ""} onChange={(e) => go("tema", e.target.value)}>
-        <option value="">Fecha real</option>
-        <optgroup label="Eventos">
-          {EVENTS.map((t) => <option key={t.id} value={t.id}>{label(t)}</option>)}
+        <option value="">{t.real}</option>
+        <optgroup label={t.events}>
+          {EVENTS.map((e) => <option key={e.id} value={e.id}>{label(e, lang)}</option>)}
         </optgroup>
-        <optgroup label="Estaciones">
-          {ALL.filter((t) => !EVENTS.includes(t)).map((t) => <option key={t.id} value={t.id}>{label(t)}</option>)}
+        <optgroup label={t.seasons}>
+          {ALL.filter((e) => !EVENTS.includes(e)).map((e) => <option key={e.id} value={e.id}>{label(e, lang)}</option>)}
         </optgroup>
       </select>
       {/* La fecha se escribe como dd/mm/aaaa y se aplica con Enter o "Ir". */}
@@ -60,15 +85,15 @@ export default function DevThemePicker() {
         e.preventDefault();
         const v = toIso(new FormData(e.currentTarget).get("fecha").trim());
         if (v !== null) go("fecha", v);
-        else e.currentTarget.elements.fecha.setCustomValidity("Usa dd/mm/aaaa");
+        else e.currentTarget.elements.fecha.setCustomValidity(t.bad);
         e.currentTarget.reportValidity();
       }}>
         <input
-          name="fecha" defaultValue={toEs(q.get("fecha"))} placeholder="dd/mm/aaaa" size="10"
-          inputMode="numeric" autoComplete="off" title="Probar una fecha (dd/mm/aaaa)"
+          name="fecha" defaultValue={toEs(q.get("fecha"))} placeholder={t.datePh} size="10"
+          inputMode="numeric" autoComplete="off" title={t.date} aria-label={t.date}
           onInput={(e) => e.currentTarget.setCustomValidity("")}
         />
-        <button type="submit">Ir</button>
+        <button type="submit">{t.go}</button>
       </form>
       </>}
     </div>
