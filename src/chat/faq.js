@@ -75,7 +75,7 @@ export const FAQ = [
   },
   {
     id: "ia",
-    keys: ["inteligencia artificial", " ia ", "openai", "gpt", "chatgpt", "llm", "claude", "machine learning", " ai ", "artificial intelligence"],
+    keys: ["inteligencia artificial", " ia ", "con ia", "haces con ia", "openai", "gpt", "chatgpt", "llm", "claude", "machine learning", " ai ", "artificial intelligence"],
     es: "He metido IA dentro de Zoddak con la API de OpenAI: informes y valoraciones de inmuebles generados automáticamente y un asistente conversacional integrado en la app, también en móvil. Y para programar uso Claude Code a diario.",
     en: "I've built AI into Zoddak with the OpenAI API: automatically generated property reports and valuations, and a conversational assistant built into the app, mobile included. And I use Claude Code daily for coding.",
   },
@@ -105,7 +105,7 @@ export const FAQ = [
   },
   {
     id: "fortalezas",
-    keys: ["puntos fuertes", "fortalezas", "virtudes", "cualidades", "como eres", "describete", "por que deberiamos contratarte", "por que tu", "strengths", "strong points", "qualities", "why should we hire you", "describe yourself"],
+    keys: ["puntos fuertes", "fortalezas", "virtudes", "cualidades", "como eres", "describete", "por que deberiamos contratarte", "por que tu", "strengths", "strong points", "qualities", "why should we hire you", "describe yourself", "adaptas", "adaptarte", "cambios", "responsable", "adapt", "change"],
     es: "Me considero una persona muy responsable y comprometida con lo que hago: si surge una incidencia importante, estoy pendiente para resolverla cuanto antes. Soy resolutivo, he aprendido buena parte de lo que sé por mi cuenta y me adapto rápido a los cambios, algo que en una startup se pone a prueba cada semana.",
     en: "I'm a very responsible person and committed to my work: if an important issue comes up, I'm on hand to resolve it as soon as possible. I'm a problem-solver, I've learned much of what I know on my own, and I adapt quickly to change, something that gets tested every week in a startup.",
   },
@@ -219,13 +219,13 @@ export const FAQ = [
   },
   {
     id: "aficiones",
-    keys: ["aficiones", "hobbies", "tiempo libre", "videojuegos", "novela negra", "libros", "juegos", "free time", "video games", "crime novel", "fun"],
+    keys: ["aficiones", "hobbies", "tiempo libre", "videojuegos", "novela negra", "libros", "juegos", "free time", "video games", "crime novel", "fun", "fuera del trabajo", "que haces cuando no", "outside work", "leer", "lees", "juegas"],
     es: "Fuera del trabajo, videojuegos y novela negra. Si ves la decoración de temporada de la web, en el Día del Libro o el Orgullo Friki se nota bastante.",
     en: "Outside work, video games and crime novels. If you catch this site's seasonal decoration on World Book Day or Geek Pride Day, it shows.",
   },
   {
     id: "forma",
-    keys: ["fortalezas", "puntos fuertes", "como trabajas", "soft skills", "equipo", "presion", "por que deberia", "por que contratarte", "que aportas", "strengths", "how do you work", "team", "why should we hire", "why hire"],
+    keys: ["como trabajas", "soft skills", "habilidades blandas", "que aportas", "que puedes aportar", "how do you work", "what can you bring", "what do you bring"],
     es: "Me gusta el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real. De la cocina y el comercio me traje trabajar bajo presión sin perder el orden y escuchar lo que necesita el cliente. Y en Zoddak he tocado todas las capas desde el día uno.",
     en: "I like the spot where logic meets product: code that's well built and also solves something real. From kitchens and retail I kept staying organised under pressure and listening to what the customer needs. And at Zoddak I've worked on every layer since day one.",
   },
@@ -234,6 +234,48 @@ export const FAQ = [
     keys: ["esta web", "este portfolio", "como esta hecha", "decoracion", "temporada", "este chat", "eres una ia", "eres un bot", "eres real", "this site", "this website", "are you a bot", "are you ai", "are you real"],
     es: `Sí, soy la versión IA de Jose: respondo en primera persona a partir de lo que he contado de mi perfil. Para algo importante, mejor escríbeme a ${EMAIL}. Y la web está hecha con React y Vite, y cambia de colores y decoración según la fecha.`,
     en: `Yes, I'm Jose's AI version: I answer in first person from what I've shared about my profile. For anything important, better email me at ${EMAIL}. And the site is built with React and Vite, and its colours and decoration change with the date.`,
+  },
+  {
+    id: "caracter",
+    keys: ["amable", "simpatico", "sociable", "cercano", "caracter", "personalidad", "como eres como persona", "empatico", "empatia", "paciente", "buen companero", "kind", "friendly", "nice", "personality", "patient", "empathy", "good colleague"],
+    es: "Me considero una persona cercana y sociable: disfruto trabajando en equipo y del trato con los compañeros. De mis años en hostelería y comercio me quedó la costumbre de escuchar y entender lo que necesita quien tengo delante, algo que hoy también aplico al atender el soporte de Zoddak.",
+    en: "I'd describe myself as approachable and sociable: I enjoy working in a team and getting along with colleagues. My years in hospitality and retail left me with the habit of listening and understanding what the other person needs, which I now also apply when handling support at Zoddak.",
+  },
+  {
+    id: "presion",
+    keys: ["presion", "estres", "estresado", "plazos", "deadline", "urgencia", "urgencias", "incidencia", "incidencias", "bajo presion", "pressure", "stress", "deadlines", "urgent", "incident"],
+    es: "Llevo bien la presión. Antes de programar trabajé en cocina y en comercio, donde aprendí a mantener el orden cuando todo va rápido. En Zoddak, si surge una incidencia importante, la priorizo y estoy pendiente hasta que queda resuelta.",
+    en: "I handle pressure well. Before coding I worked in kitchens and retail, where I learned to stay organised when everything moves fast. At Zoddak, if an important issue comes up, I prioritise it and stay on it until it's resolved.",
+  },
+  {
+    id: "comunicacion",
+    keys: ["comunicacion", "comunicas", "comunicarte", "no tecnicos", "perfil no tecnico", "clientes", "explicar", "soporte", "communication", "communicate", "non technical", "clients", "customers", "support"],
+    es: "Estoy acostumbrado a tratar con perfiles no técnicos: en Zoddak atiendo el soporte de la plataforma, hablo a diario con todo el equipo y la dirección tiene muy en cuenta nuestro criterio técnico. Intento explicar las cosas de forma sencilla y entender bien qué necesita la otra persona antes de proponer una solución.",
+    en: "I'm used to working with non-technical people: at Zoddak I handle platform support, I talk with the whole team every day, and management values our technical judgement. I try to explain things simply and to understand what the other person needs before proposing a solution.",
+  },
+  {
+    id: "problemas",
+    keys: ["resolver problemas", "resuelves", "como afrontas", "bloqueado", "atascado", "bug", "bugs", "depurar", "debug", "problem solving", "solve problems", "stuck", "debugging"],
+    es: "Soy resolutivo y bastante autodidacta: buena parte de lo que sé lo he aprendido por mi cuenta. Ante un problema, primero intento entender bien qué está pasando, después busco la causa y, si hace falta, me apoyo en la documentación, en herramientas de IA o en el equipo. Me gusta dejarlo resuelto de verdad, no solo parcheado.",
+    en: "I'm a problem-solver and largely self-taught: much of what I know I've learned on my own. When facing a problem, I first make sure I understand what's happening, then look for the cause and, if needed, lean on documentation, AI tools or the team. I like to really fix things, not just patch them.",
+  },
+  {
+    id: "porqueprogramar",
+    keys: ["por que programas", "por que programar", "que te gusta de programar", "que te gusta de tu trabajo", "por que te dedicas", "por que elegiste", "pasion", "why programming", "why do you code", "what do you like about", "passion"],
+    es: "Internet y la informática siempre me han atraído. Lo que más me gusta de programar es el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real para quien lo usa. Y disfruto especialmente con la parte visual, el diseño de interfaces y la experiencia de usuario.",
+    en: "The internet and computers have always appealed to me. What I like most about programming is where logic meets product: code that's well built and also solves something real for the people using it. And I especially enjoy the visual side, interface design and user experience.",
+  },
+  {
+    id: "iniciativa",
+    keys: ["proactivo", "iniciativa", "propones", "propuestas de mejora", "autonomo", "autonomia", "trabajar solo", "bien solo", "solo o en equipo", "por tu cuenta", "organizado", "organizacion", "proactive", "initiative", "autonomous", "independently", "on your own", "organised", "organized"],
+    es: "Trabajo bien de forma autónoma: en casa me concentro muy bien y estoy acostumbrado a aprender y resolver por mi cuenta. También soy organizado; de los dos desarrolladores de Zoddak, soy quien organiza y supervisa el trabajo, y la dirección suele contar con nuestras propuestas técnicas.",
+    en: "I work well autonomously: I focus very well at home and I'm used to learning and solving things on my own. I'm also organised; of the two developers at Zoddak, I'm the one who organises and oversees the work, and management usually relies on our technical proposals.",
+  },
+  {
+    id: "iaprogramar",
+    keys: ["usas ia para programar", "ia para programar", "copilot", "claude code", "chatgpt para", "asistentes de codigo", "programas con ia", "ai to code", "ai for coding", "ai tools", "use ai"],
+    es: "Sí, uso herramientas de IA como Claude Code en mi día a día para avanzar más rápido, revisar código y explorar soluciones. Las veo como un apoyo: el criterio y la revisión final siguen siendo míos. Además, integrar IA en proyectos es justo lo que estoy aprendiendo ahora.",
+    en: "Yes, I use AI tools such as Claude Code day to day to move faster, review code and explore solutions. I see them as support: the judgement and final review are still mine. Integrating AI into projects is also exactly what I'm learning right now.",
   },
   {
     id: "otratecnologia",
