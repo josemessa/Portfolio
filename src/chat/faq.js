@@ -135,7 +135,7 @@ export const FAQ = [
   },
   {
     id: "trayectoria",
-    keys: ["cocinero", "comerciante", "antes de programar", "cambio de carrera", "trayectoria", "como empezaste", "por que programador", "chef", "career change", "background", "how did you start"],
+    keys: ["cocinero", "cocinar", "cocina", "comerciante", "antes de programar", "cambio de carrera", "trayectoria", "como empezaste", "por que programador", "chef", "cook", "cooking", "career change", "background", "how did you start"],
     es: "Antes de programar fui cocinero y comerciante. De esos años me traje trabajar bajo presión sin perder el orden y entender lo que necesita la persona que tengo delante. Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web.",
     en: "Before coding I was a chef and worked in retail. From those years I kept staying organised under pressure and understanding what the person in front of me needs. The internet and computers were always my thing, so I moved into web development.",
   },
@@ -271,6 +271,9 @@ export const FALLBACK = {
 const norm = (s) => ` ${s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:()"']/g, " ").replace(/\s+/g, " ").trim()} `;
 const KEYS = FAQ.map((item) => item.keys.map((k) => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
 
+// Palabras que indican que se pregunta por una tecnología ("¿sabes Kubernetes?" sí, "¿sabes cocinar?" no).
+const TECH = /\b(kubernetes|k8s|docker|aws|azure|gcp|google cloud|firebase|supabase|vercel|netlify|terraform|ansible|jenkins|github actions|ci ?cd|angular|vue|svelte|nuxt|next|nextjs|astro|tailwind|sass|typescript|ts|python|django|flask|fastapi|java|spring|kotlin|swift|c#|\.net|dotnet|go|golang|rust|ruby|rails|elixir|scala|perl|laravel|symfony|wordpress|drupal|magento|shopify|postgres|postgresql|oracle|sql server|sqlite|mariadb|elasticsearch|kafka|rabbitmq|graphql|grpc|websocket|redux|jest|cypress|playwright|selenium|figma|linux|bash|nginx|apache|microservicios|microservices|serverless|framework|lenguaje|language|libreria|library|base de datos|database|cloud|nube|devops|api|sdk)\b/;
+
 // Respuesta local: la entrada con más coincidencias (las claves largas pesan más).
 export function localAnswer(question, lang) {
   const q = norm(question);
@@ -282,6 +285,7 @@ export function localAnswer(question, lang) {
     let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
     if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
     if (item.id === "personal" && /experien/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
+    if (item.id === "otratecnologia" && !TECH.test(q)) score = 0; // solo si se nombra una tecnología
     if (item.id === "fueradetema" && /jose|mesa|zoddak/.test(q)) score = 0; // "¿quién es Jose?" sí es sobre mí
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
