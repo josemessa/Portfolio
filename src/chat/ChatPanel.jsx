@@ -102,7 +102,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
       aria-labelledby="chat-title"
       aria-hidden={!open}
     >
-      <header className="chat__head">
+      <div className="chat__head">
         <img className="chat__avatar" src={photo} alt="" width="40" height="40" />
         <div className="chat__who">
           <h2 id="chat-title" className="chat__title">{t.title}</h2>
@@ -117,7 +117,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
         <button type="button" className="chat__close" onClick={onClose} aria-label={t.close} title={t.close}>
           <X size={18} />
         </button>
-      </header>
+      </div>
 
       <div className="chat__log" ref={log} role="log" aria-live="polite" aria-relevant="additions">
         <p className="chat__msg chat__msg--bot">{t.greeting}</p>

@@ -10,7 +10,7 @@ export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
   return (
     <header className="nav">
       <div className="nav__inner">
-        <a href="#top" className="nav__brand" aria-label="Jose Messa" onClick={close}>
+        <a href="#top" className="nav__brand" aria-label="Jose Messa, Full stack developer" onClick={close}>
           <Logo className="nav__logo" />
           <span className="nav__role">Full stack developer</span>
         </a>
@@ -26,7 +26,7 @@ export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
         </nav>
 
         <div className="nav__tools">
-          <button className="icon-btn icon-btn--text" onClick={toggleLang} aria-label={t.lang} title={t.lang} data-track="idioma">
+          <button className="icon-btn icon-btn--text" onClick={toggleLang} aria-label={`${lang === "es" ? "EN" : "ES"}: ${t.lang}`} title={t.lang} data-track="idioma">
             {lang === "es" ? "EN" : "ES"}
           </button>
           <button className="icon-btn" onClick={toggleTheme} aria-label={t.theme} title={t.theme} data-track="modo">

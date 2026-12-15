@@ -21,6 +21,7 @@
   --text: #ededee;
   --muted: #9b9ba4;
   --accent: var(--s-accent-d, #ff6b3d);
+  --accent-text: var(--accent);
   --on-accent: #141416;
   --shadow: 0 24px 60px rgb(0 0 0 / 0.45);
   --photo-filter: grayscale(1) contrast(1.05) brightness(0.92);
@@ -36,6 +37,8 @@
   --text: #141416;
   --muted: #595964;
   --accent: var(--s-accent-l, #ec5a2b);
+  /* Para texto, iconos y foco: el acento oscurecido para que se lea bien sobre fondo claro (WCAG AA). */
+  --accent-text: color-mix(in srgb, var(--accent) 62%, #141416);
   --on-accent: #141416;
   --shadow: 0 24px 60px rgb(40 40 60 / 0.12);
   --photo-filter: grayscale(1) contrast(1.02);
@@ -79,7 +82,7 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 .skip {
@@ -216,7 +219,7 @@ main { overflow-x: clip; } /* 100vw incluye la barra de scroll: evita el desplaz
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   background: var(--accent-soft); color: var(--text); font-size: .88rem;
 }
-.season-badge__icon { color: var(--accent); flex: none; }
+.season-badge__icon { color: var(--accent-text); flex: none; }
 .season-badge__ph { display: inline-block; width: 16px; height: 16px; }
 .season-badge__main {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -225,7 +228,7 @@ main { overflow-x: clip; } /* 100vw incluye la barra de scroll: evita el desplaz
 button.season-badge__main { cursor: pointer; }
 .season-badge__more { color: var(--muted); flex: none; transition: color .2s; }
 button.season-badge__main:hover .season-badge__more,
-button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var(--accent); }
+button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var(--accent-text); }
 .season-badge__info {
   position: absolute; top: calc(100% + .5rem); left: 0; z-index: 2;
   width: max-content; max-width: min(44ch, calc(100vw - 2 * var(--pad)));
@@ -241,7 +244,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .season-badge__close { width: 22px; height: 22px; }
 .season-badge__close:hover { color: var(--text); background: var(--line-strong); }
 .season-badge--off { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); margin-bottom: 1.4rem; }
-.season-badge--off:hover { color: var(--accent); border-color: var(--line-strong); }
+.season-badge--off:hover { color: var(--accent-text); border-color: var(--line-strong); }
 
 /* ---------- Hero ---------- */
 
@@ -307,7 +310,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .file__stamp {
   position: absolute; right: clamp(1.2rem, 3vw, 2rem); top: clamp(5.2rem, 8vw, 5.8rem);
   padding: .35rem .8rem; border: 2px solid var(--accent); border-radius: 6px;
-  color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent-text); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
   transform: rotate(-12deg); opacity: .85; mix-blend-mode: normal;
 }
 @media (max-width: 420px) {
@@ -324,7 +327,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   overflow-x: auto; color: var(--muted); max-width: 30rem;
 }
 .code__k { color: var(--text); }
-.code__f { color: var(--accent); }
+.code__f { color: var(--accent-text); }
 .code__a { color: var(--text); }
 
 @media (max-width: 767px) {
@@ -338,7 +341,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: end;
   padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line);
 }
-.job__period { font-family: var(--mono); font-size: .9rem; color: var(--accent); }
+.job__period { font-family: var(--mono); font-size: .9rem; color: var(--accent-text); }
 .job__role { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 620; letter-spacing: -.025em; line-height: 1.15; }
 .job__at { color: var(--muted); font-weight: 500; }
 .job__summary { margin: 1rem 0 1.4rem; max-width: 62ch; color: var(--muted); }
@@ -363,7 +366,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .cell:hover { border-color: var(--line-strong); }
 .cell:hover::before { opacity: 1; }
 .cell > * { position: relative; }
-.cell__icon { color: var(--accent); margin-bottom: auto; }
+.cell__icon { color: var(--accent-text); margin-bottom: auto; }
 .cell h4 { margin-top: 2.5rem; font-size: 1.2rem; font-weight: 620; letter-spacing: -.015em; }
 .cell p { margin-top: .5rem; color: var(--muted); font-size: .975rem; max-width: 52ch; }
 
@@ -420,7 +423,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 }
 .project:hover { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); }
 .project__num { font-family: var(--mono); font-size: .9rem; color: var(--muted); padding-top: .3rem; }
-.project__icon { color: var(--accent); }
+.project__icon { color: var(--accent-text); }
 .project__body h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 620; letter-spacing: -.02em; line-height: 1.2; }
 .project__body p { margin-top: .5rem; color: var(--muted); max-width: 60ch; }
 .project__kind {
@@ -457,7 +460,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .marquee__row svg { width: 26px; height: 26px; fill: currentColor; }
 
 .stack__groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 2rem; margin-top: 3rem; }
-.stack__group h3 { font-family: var(--mono); font-size: .9rem; font-weight: 400; color: var(--accent); margin-bottom: 1rem; }
+.stack__group h3 { font-family: var(--mono); font-size: .9rem; font-weight: 400; color: var(--accent-text); margin-bottom: 1rem; }
 
 @media (max-width: 1023px) { .stack__groups { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 539px) { .stack__groups { grid-template-columns: 1fr; } }
@@ -635,7 +638,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   padding: .4rem .4rem .4rem .9rem; border: 1px solid var(--line-strong); border-radius: 22px;
   background: var(--bg); transition: border-color .2s;
 }
-.chat__form:focus-within { border-color: var(--accent); }
+.chat__form:focus-within { border-color: var(--accent-text); }
 .chat__form textarea {
   flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text);
   font: 400 .95rem/1.45 var(--font); padding: .45rem 0; max-height: 132px;
@@ -648,7 +651,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .chat__send:disabled { opacity: .35; cursor: default; }
 .chat__send:not(:disabled):active { transform: scale(.94); }
 .chat__note { margin: 0; padding: .55rem 1rem .75rem; color: var(--muted); font-size: .74rem; line-height: 1.4; }
-.chat__note a { color: var(--text); }
+.chat__note a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Móvil: la ventana sube desde abajo a todo el ancho. */
 @media (max-width: 640px) {
@@ -723,7 +726,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .quick__stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; padding: 0; list-style: none; }
 .quick__stack li { padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: .875rem; }
 .quick__list { margin-top: .5rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: .2rem; }
-.quick__list li::marker { color: var(--accent); }
+.quick__list li::marker { color: var(--accent-text); }
 
 .quick__cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .quick__side { padding-top: .25rem; }

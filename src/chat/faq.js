@@ -285,9 +285,9 @@ export const FAQ = [
   },
   {
     id: "aficiones",
-    keys: ["aficiones", "hobbies", "tiempo libre", "crossfit", "deporte", "deportes", "gimnasio", "entrenas", "sport", "sports", "gym", "exercise", "videojuegos", "novela negra", "libros", "juegos", "free time", "video games", "crime novel", "fun", "fuera del trabajo", "que haces cuando no", "outside work", "leer", "lees", "juegas"],
-    es: "Fuera del trabajo me gusta entrenar crossfit, jugar a videojuegos y leer novela negra. Si ves la decoración de temporada de la web, en el Día del Libro o el Orgullo Friki se nota bastante.",
-    en: "Outside work I enjoy CrossFit, video games and crime novels. If you catch this site's seasonal decoration on World Book Day or Geek Pride Day, it shows.",
+    keys: ["aficiones", "hobbies", "tiempo libre", "musica", "rock", "nu metal", "heavy metal", "grupo favorito", "grupos favoritos", "music", "favourite band", "favorite band", "crossfit", "deporte", "deportes", "gimnasio", "entrenas", "sport", "sports", "gym", "exercise", "videojuegos", "novela negra", "libros", "juegos", "free time", "video games", "crime novel", "fun", "fuera del trabajo", "que haces cuando no", "outside work", "leer", "lees", "juegas"],
+    es: "Fuera del trabajo me gusta entrenar crossfit, jugar a videojuegos, leer novela negra y escuchar rock y nu metal. Si ves la decoración de temporada de la web, en el Día del Libro o el Orgullo Friki se nota bastante.",
+    en: "Outside work I enjoy CrossFit, video games, crime novels, and listening to rock and nu metal. If you catch this site's seasonal decoration on World Book Day or Geek Pride Day, it shows.",
   },
   {
     id: "forma",

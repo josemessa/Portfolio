@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Eye, EyeSlash, Question, X } from "@phosphor-icons/react";
 import { ALL, EVENTS } from "./calendar";
 
@@ -20,6 +20,29 @@ const toEs = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 
 const label = (t, lang) => (typeof t.badge === "function" ? t.badge(new Date()) : t.badge)[lang];
 
+// Primer día del año en que empieza cada tema (si un periodo cruza el año, cuenta su inicio).
+// Los eventos con fecha publicada solo para algunos años se buscan también en el siguiente.
+const DAY = 864e5;
+function startOf(theme) {
+  const y = new Date().getFullYear();
+  // Días sueltos (aniversarios, días mundiales): dicen directamente qué día caen.
+  if (typeof theme.day === "function") return theme.day(y);
+  if (typeof theme.match !== "function") return null;
+  for (const year of [y, y + 1]) {
+    for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = new Date(d.getTime() + DAY + 36e5)) {
+      d.setHours(12, 0, 0, 0);
+      const prev = new Date(d.getTime() - DAY);
+      if (theme.match(d) && !theme.match(prev)) return d;
+    }
+  }
+  return null;
+}
+const byDate = (list) =>
+  list.map((e) => ({ e, start: startOf(e) }))
+    .sort((a, b) => (a.start ? a.start.getMonth() * 100 + a.start.getDate() : 9999) - (b.start ? b.start.getMonth() * 100 + b.start.getDate() : 9999));
+const short = (date, lang) =>
+  date ? new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "short" }).format(date).replace(".", "") + " · " : "";
+
 const OPEN_KEY = "dev-picker-open";
 
 export default function DevThemePicker({ t, lang }) {
@@ -29,7 +52,12 @@ export default function DevThemePicker({ t, lang }) {
     sessionStorage.setItem(OPEN_KEY, value ? "1" : "0");
     setOpen(value);
     setInfo(false);
+    // Al cerrarlo, la web vuelve al tema de hoy si se estaba probando otro.
+    if (!value && (q.has("tema") || q.has("fecha"))) go("tema", "");
   };
+  // Eventos y estaciones ordenados por fecha, de enero a diciembre.
+  const events = useMemo(() => byDate(EVENTS), []);
+  const seasons = useMemo(() => byDate(ALL.filter((e) => !EVENTS.includes(e))), []);
   // La explicación se cierra con Escape.
   useEffect(() => {
     if (!info) return;
@@ -49,7 +77,7 @@ export default function DevThemePicker({ t, lang }) {
   };
 
   return (
-    <div className={`dev-picker${open ? "" : " dev-picker--closed"}`} role="group" aria-label={t.group}>
+    <aside className={`dev-picker${open ? "" : " dev-picker--closed"}`} aria-label={t.group}>
       {info && (
         <div className="dev-picker__info" id="dev-picker-info" role="dialog" aria-label={t.what}>
           <button type="button" className="dev-picker__x" onClick={() => setInfo(false)} aria-label={t.closeInfo}>
@@ -74,10 +102,10 @@ export default function DevThemePicker({ t, lang }) {
       <select value={q.get("tema") || ""} onChange={(e) => go("tema", e.target.value)}>
         <option value="">{t.real}</option>
         <optgroup label={t.events}>
-          {EVENTS.map((e) => <option key={e.id} value={e.id}>{label(e, lang)}</option>)}
+          {events.map(({ e, start }) => <option key={e.id} value={e.id}>{short(start, lang)}{label(e, lang)}</option>)}
         </optgroup>
         <optgroup label={t.seasons}>
-          {ALL.filter((e) => !EVENTS.includes(e)).map((e) => <option key={e.id} value={e.id}>{label(e, lang)}</option>)}
+          {seasons.map(({ e }) => <option key={e.id} value={e.id}>{label(e, lang)}</option>)}
         </optgroup>
       </select>
       {/* La fecha se escribe como dd/mm/aaaa y se aplica con Enter o "Ir". */}
@@ -96,6 +124,6 @@ export default function DevThemePicker({ t, lang }) {
         <button type="submit">{t.go}</button>
       </form>
       </>}
-    </div>
+    </aside>
   );
 }
