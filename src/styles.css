@@ -375,23 +375,25 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
     var(--surface);
 }
 .cell--comms { grid-column: span 3; }
-.cell--more { grid-column: span 3; background: var(--surface-2); justify-content: space-between; }
+.cell--sites { grid-column: span 3; }
+.cell__link { margin-top: 1rem; align-self: flex-start; white-space: nowrap; }
+.cell--more { grid-column: span 6; background: var(--surface-2); justify-content: space-between; }
 .cell--more h4 { margin-top: 0; }
 .cell--more .tags { margin-top: 1.5rem; }
 
 @media (max-width: 1023px) {
   .bento { grid-template-columns: repeat(2, 1fr); }
   .cell--ai { grid-column: span 2; }
-  .cell--migration, .cell--crm, .cell--portals, .cell--payments, .cell--comms { grid-column: span 1; }
+  .cell--migration, .cell--crm, .cell--portals, .cell--payments, .cell--comms, .cell--sites { grid-column: span 1; }
   .cell--more { grid-column: span 2; }
 }
 @media (max-width: 767px) {
   .job { grid-template-columns: 1fr; }
-  /* De 2 en 2: la de IA, la impar (comms) y "más" ocupan la fila entera. */
+  /* De 2 en 2; las de texto largo (IA, email, webs) y "más" ocupan la fila entera. */
   .bento { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
   .bento > .cell { grid-column: span 1; min-height: 0; padding: 1.1rem; }
   .bento .cell__icon { margin-bottom: 0; }
-  .bento > .cell--ai, .bento > .cell--comms, .bento > .cell--more { grid-column: span 2; }
+  .bento > .cell--ai, .bento > .cell--comms, .bento > .cell--sites, .bento > .cell--more { grid-column: span 2; }
   .cell h4 { margin-top: 1.1rem; font-size: 1rem; line-height: 1.25; }
   .cell p { font-size: .86rem; line-height: 1.5; }
   .cell--ai h4 { font-size: 1.35rem; }

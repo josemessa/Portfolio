@@ -73,8 +73,8 @@ export const content = {
           body: "Gestión de contactos, leads y agenda, y un MLS para que las agencias compartan inmuebles entre ellas.",
         },
         portals: {
-          title: "Portales y webs de agencias",
-          body: "Feeds y APIs con Idealista e Immowelt, un buscador que agrupa anuncios de varias fuentes sin duplicados y un plugin de WordPress para la web de cada agencia.",
+          title: "Portales inmobiliarios",
+          body: "Integración con portales como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.",
         },
         payments: {
           title: "Pagos y suscripciones",
@@ -84,9 +84,14 @@ export const content = {
           title: "Email, newsletters y PDF",
           body: "Campañas, emails transaccionales con Postmark y generación de propuestas y valoraciones en PDF.",
         },
+        sites: {
+          title: "Webs para agencias",
+          body: "Idea propia: webs personalizables para agencias pequeñas sin gran presupuesto, con home y blog, buscador de obra nueva y escaparate de su cartera, en el dominio de Zoddak o en el suyo. Para quien ya tiene web, un plugin de WordPress.",
+          link: { href: "https://agency.zoddak.com/mre-agency/", label: "Ver un ejemplo" },
+        },
         more: {
           title: "Y también",
-          tags: ["API del Catastro", "Google Maps y Places", "Google Translate", "reCAPTCHA", "Geocodificación con OpenStreetMap", "Correo por IMAP", "PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
+          tags: ["API del Catastro", "Google Maps y Places", "Google Translate", "reCAPTCHA", "Geocodificación con OpenStreetMap", "Correo por IMAP", "PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Plataforma de formación"],
         },
       },
     },
@@ -218,8 +223,8 @@ export const content = {
           body: "Contacts, leads and calendar management, plus an MLS so agencies can share listings with each other.",
         },
         portals: {
-          title: "Portals and agency websites",
-          body: "Feeds and APIs with Idealista and Immowelt, a search engine that merges listings from several sources without duplicates, and a WordPress plugin for each agency's website.",
+          title: "Property portals",
+          body: "Integration with portals such as Idealista and Immowelt through feeds and APIs, plus a search engine that aggregates listings from several sources and flags duplicates.",
         },
         payments: {
           title: "Payments and plans",
@@ -229,9 +234,14 @@ export const content = {
           title: "Email, newsletters and PDF",
           body: "Campaigns, transactional email with Postmark and PDF generation for proposals and valuations.",
         },
+        sites: {
+          title: "Websites for agencies",
+          body: "My own idea: customizable websites for small agencies without a big budget, with a home page and blog, a new-build search and a showcase of their listings, on a Zoddak domain or their own. For those who already have a site, a WordPress plugin.",
+          link: { href: "https://agency.zoddak.com/mre-agency/", label: "See an example" },
+        },
         more: {
           title: "Also",
-          tags: ["Spanish Cadastre API", "Google Maps & Places", "Google Translate", "reCAPTCHA", "OpenStreetMap geocoding", "IMAP email", "PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
+          tags: ["Spanish Cadastre API", "Google Maps & Places", "Google Translate", "reCAPTCHA", "OpenStreetMap geocoding", "IMAP email", "PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Training platform"],
         },
       },
     },

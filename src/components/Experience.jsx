@@ -5,6 +5,7 @@ import {
   Buildings,
   CreditCard,
   EnvelopeSimple,
+  Browsers,
   ArrowUpRight,
 } from "@phosphor-icons/react";
 import Reveal from "./Reveal";
@@ -23,6 +24,7 @@ const cells = [
   { key: "portals", Icon: Buildings, className: "cell--portals" },
   { key: "payments", Icon: CreditCard, className: "cell--payments" },
   { key: "comms", Icon: EnvelopeSimple, className: "cell--comms" },
+  { key: "sites", Icon: Browsers, className: "cell--sites" },
 ];
 
 export default function Experience({ t }) {
@@ -57,6 +59,11 @@ export default function Experience({ t }) {
             <Icon size={26} weight="duotone" className="cell__icon" />
             <h4>{t.items[key].title}</h4>
             <p>{t.items[key].body}</p>
+            {t.items[key].link && (
+              <a className="link cell__link" href={t.items[key].link.href} target="_blank" rel="noreferrer">
+                {t.items[key].link.label} <ArrowUpRight size={14} weight="bold" />
+              </a>
+            )}
           </Reveal>
         ))}
         <Reveal delay={cells.length * 60} className="cell cell--more" onPointerMove={spotlight}>
