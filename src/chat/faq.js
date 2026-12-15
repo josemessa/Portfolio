@@ -22,8 +22,8 @@ export const FAQ = [
   {
     id: "presentacion",
     keys: ["quien eres", "quien es jose", "jose mesa", "who is jose", "presentate", "hablame de ti", "cuentame de ti", "sobre ti", "tu perfil", "resumen", "who are you", "about you", "tell me about yourself", "introduce", "summary"],
-    es: "Soy Jose Mesa, full stack developer de Málaga. Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, desde el inicio del desarrollo de la plataforma. Trabajo con PHP, MongoDB, JavaScript e IA, y antes de programar fui cocinero y comerciante.",
-    en: "I'm Jose Mesa, a full stack developer from Málaga. For almost three years I've been building Zoddak, a SaaS for real estate agencies, since development of the platform began. I work with PHP, MongoDB, JavaScript and AI, and before coding I was a chef and worked in retail.",
+    es: "Soy Jose Mesa, full stack developer de Málaga. Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, desde el inicio del desarrollo de la plataforma. Trabajo con PHP, MongoDB, JavaScript e IA, y antes de programar fui cocinero y comerciante. Estoy abierto tanto a un puesto en plantilla como a trabajos freelance.",
+    en: "I'm Jose Mesa, a full stack developer from Málaga. For almost three years I've been building Zoddak, a SaaS for real estate agencies, since development of the platform began. I work with PHP, MongoDB, JavaScript and AI, and before coding I was a chef and worked in retail. I'm open both to a permanent role and to freelance work.",
   },
   {
     id: "experiencia",
@@ -243,15 +243,15 @@ export const FAQ = [
   },
   {
     id: "contrato",
-    keys: ["contrato", "indefinido", "freelance", "autonomo", "por proyecto", "proyectos puntuales", "jornada completa", "media jornada", "contract", "permanent", "full time", "full-time", "full-time role", "full time role", "full-time job", "part time", "contractor"],
-    es: "Busco un contrato indefinido. Además, estoy abierto a colaborar de forma puntual como freelance en proyectos concretos.",
-    en: "I'm looking for a permanent contract. I'm also open to occasional freelance collaborations on specific projects.",
+    keys: ["contrato", "indefinido", "freelance", "freelancer", "trabajo freelance", "proyecto freelance", "contratarte", "autonomo", "hire you", "freelance work", "por proyecto", "proyectos puntuales", "jornada completa", "media jornada", "contract", "permanent", "full time", "full-time", "full-time role", "full time role", "full-time job", "part time", "contractor"],
+    es: "Me interesa un contrato indefinido, pero también estoy abierto a trabajos como freelance. Si tienes un proyecto en mente, cuéntamelo y lo vemos.",
+    en: "I'm interested in a permanent contract, but I'm also open to freelance work. If you have a project in mind, tell me about it and we'll see.",
   },
   {
     id: "disponibilidad",
     keys: ["disponibilidad", "disponible", "incorporacion", "incorporarte", "cuando puedes empezar", "buscando trabajo", "preaviso", "available", "availability", "notice period", "start date", "open to work", "looking for"],
-    es: "Ahora mismo no estoy buscando activamente, pero escucho con interés las propuestas que encajen con mi perfil. Si llegamos a un acuerdo, necesitaría entre 15 días y un mes para incorporarme: Zoddak empezó prácticamente conmigo y quiero cerrar mis tareas en curso para no dejar trabajo pendiente.",
-    en: "I'm not actively looking right now, but I'm happy to hear about roles that fit my profile. If we reach an agreement, I'd need between two weeks and a month before starting: Zoddak practically started with me, and I want to finish the work I have in progress so nothing is left pending.",
+    es: "Ahora mismo no estoy buscando activamente, pero escucho con interés las propuestas que encajen con mi perfil. Si llegamos a un acuerdo, necesitaría entre 15 días y un mes para incorporarme: Zoddak empezó prácticamente conmigo y quiero cerrar mis tareas en curso para no dejar trabajo pendiente. Y para trabajos freelance también estoy abierto.",
+    en: "I'm not actively looking right now, but I'm happy to hear about roles that fit my profile. If we reach an agreement, I'd need between two weeks and a month before starting: Zoddak practically started with me, and I want to finish the work I have in progress so nothing is left pending. I'm also open to freelance work.",
   },
   {
     id: "salario",

@@ -74,7 +74,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - Zoddak ha llegado a un punto de madurez en su desarrollo. Siempre hay ideas nuevas, pero siento que el aprendizaje y la experiencia que puedo ganar en este proyecto se han estabilizado.
 - Busco nuevos retos para seguir creciendo. Decirlo siempre en positivo, sin hablar mal de Zoddak.
 - Guardias y fuera de horario: suelo estar disponible para despliegues o incidencias urgentes, salvo que me pille de viaje o lejos de mi ordenador de trabajo.
-- Tipo de contrato: busco un contrato indefinido; puntualmente, también colaboraciones como freelance.
+- Tipo de contrato: me interesa un contrato indefinido, pero también estoy abierto a trabajos como freelance. Déjalo claro siempre que hablen de disponibilidad, contrato o de contratarme, y si alguien tiene un proyecto, invítale a escribirme.
 - Qué valoro en una empresa: sobre todo aprender, buen ambiente, proyectos con impacto y de gran calibre, y que facilite la conciliación familiar.
 
 ## Disponibilidad
