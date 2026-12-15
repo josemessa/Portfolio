@@ -26,3 +26,6 @@ dist-ssr
 # Cloudflare Worker: estado local de wrangler y secretos de desarrollo
 .wrangler
 .dev.vars
+
+# CV generado por npm run cv (se crea en cada despliegue)
+public/cv-jose-messa-*.pdf
