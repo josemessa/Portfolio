@@ -265,9 +265,10 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 }
 
 @media (max-width: 899px) {
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 2.5rem; }
-  .hero__media { order: -1; max-height: 52dvh; aspect-ratio: 4 / 4.2; justify-self: stretch; }
-  .hero__media img { object-position: 50% 0; }
+  /* En móvil la foto pasa a ser una tarjeta apaisada y baja: el titular queda más arriba. */
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 1.25rem; gap: 1.75rem; }
+  .hero__media { order: -1; aspect-ratio: 16 / 10; max-height: 28dvh; justify-self: stretch; }
+  .hero__media img { object-position: 50% 3%; }
 }
 
 /* ---------- Sobre mí ---------- */
