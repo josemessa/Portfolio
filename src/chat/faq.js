@@ -28,14 +28,14 @@ export const FAQ = [
   {
     id: "experiencia",
     keys: ["experiencia", "zoddak", "trabajo actual", "donde trabajas", "empresa", "experience", "current job", "where do you work", "company"],
-    es: "Trabajo como Full Stack Developer en Zoddak desde 2024, desde el inicio del desarrollo de la plataforma. Es un SaaS para agencias inmobiliarias de la Costa del Sol y la Costa Blanca, y toco todo el producto: backend, frontend, integraciones con terceros y datos.",
-    en: "I've been a Full Stack Developer at Zoddak since 2024, from the start of the platform's development. It's a SaaS for real estate agencies on the Costa del Sol and Costa Blanca, and I work across the whole product: backend, frontend, third-party integrations and data.",
+    es: "Trabajo como Full Stack Developer en Zoddak desde 2024 y he construido la plataforma desde sus inicios. Es un SaaS para agencias inmobiliarias de la Costa del Sol y la Costa Blanca, y toco todo el producto: backend, frontend, integraciones con terceros y datos.",
+    en: "I've been a Full Stack Developer at Zoddak since 2024, and I've built the platform from its very beginning. It's a SaaS for real estate agencies on the Costa del Sol and Costa Blanca, and I work across the whole product: backend, frontend, third-party integrations and data.",
   },
   {
     id: "funciones",
-    keys: ["que haces", "funciones", "responsabilidades", "dia a dia", "en que trabajas", "que has hecho", "logros", "what do you do", "responsibilities", "day to day", "achievements", "what have you built"],
-    es: "En Zoddak he hecho un poco de todo: IA dentro del producto (informes, valoraciones y un asistente con la API de OpenAI), la migración de CodeIgniter 3 a 4 sin parar el servicio, el CRM y el MLS, integraciones con portales como Idealista e Immowelt, pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
-    en: "At Zoddak I've done a bit of everything: AI inside the product (reports, valuations and an assistant using the OpenAI API), the CodeIgniter 3 to 4 migration without downtime, the CRM and MLS, integrations with portals like Idealista and Immowelt, Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
+    keys: ["que haces", "funciones", "responsabilidades", "dia a dia", "en que trabajas", "que has hecho", "logros", "what do you do", "responsibilities", "day to day", "achievements", "what have you built", "what did you build", "que construiste", "que has construido", "que has desarrollado"],
+    es: "Zoddak lo he construido desde sus inicios, y he trabajado en todas sus partes: IA integrada (informes, valoraciones y un asistente con la API de OpenAI), la migración de CodeIgniter 3 a 4 sin parar el servicio, el CRM y el MLS, integraciones con portales como Idealista e Immowelt, pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
+    en: "I've built Zoddak from its very beginning, and I've worked on every part of it: built-in AI (reports, valuations and an assistant using the OpenAI API), the CodeIgniter 3 to 4 migration without downtime, the CRM and MLS, integrations with portals like Idealista and Immowelt, Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
   },
   {
     id: "anos",

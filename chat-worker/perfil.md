@@ -13,7 +13,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 ## Experiencia
 - Full Stack Developer en Zoddak desde 2024 hasta hoy (casi tres años). Es mi primer y único trabajo como developer.
 - Zoddak (zoddak.com) es una plataforma SaaS para agencias inmobiliarias de la Costa del Sol y la Costa Blanca.
-- Estoy en el equipo desde el inicio del desarrollo de la plataforma y trabajo en todo el producto: backend, frontend, integraciones con terceros y datos.
+- He construido Zoddak desde sus inicios: la plataforma empezó prácticamente conmigo. Trabajo en todo el producto: backend, frontend, integraciones con terceros y datos.
 - Más de 1.200 commits desde la migración a CodeIgniter 4.
 - Lo que he construido en Zoddak:
   - IA dentro del producto: informes y valoraciones de inmuebles generados con la API de OpenAI, y un asistente conversacional integrado en la app, también en móvil.
