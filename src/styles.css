@@ -294,6 +294,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .file__rows dt { color: var(--muted); text-transform: uppercase; font-size: .74rem; letter-spacing: .08em; padding-top: .15em; }
 .file__rows dd { margin: 0; color: var(--text); }
 .file__note { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--line-strong); font-size: .82rem; line-height: 1.6; color: var(--muted); font-style: italic; }
+.file__photo { display: block; width: 100%; margin-top: 1.4rem; border-radius: 8px; object-fit: cover; max-height: 180px; filter: grayscale(20%); }
 .file__stamp {
   position: absolute; right: clamp(1.2rem, 3vw, 2rem); top: clamp(5.2rem, 8vw, 5.8rem);
   padding: .35rem .8rem; border: 2px solid var(--accent); border-radius: 6px;

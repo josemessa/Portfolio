@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import fotoSetup from "../assets/Imagenes/foto-setup.webp";
 
 function Pad() {
   return (
@@ -31,6 +32,7 @@ export default function About({ t, stamp }) {
             ))}
           </dl>
           <p className="file__note">{f.note}</p>
+          <img className="file__photo" src={fotoSetup} alt="Jose en su setup de trabajo" />
           <span className="file__stamp" aria-hidden="true">{stamp || f.stamp}</span>
         </article>
       </Reveal>
