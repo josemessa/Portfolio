@@ -135,7 +135,7 @@ export const FAQ = [
   },
   {
     id: "mejora",
-    keys: ["puntos debiles", "punto debil", "debilidades", "defectos", "que mejorarias", "a mejorar", "en que mejorar", "areas de mejora", "weakness", "weaknesses", "improve", "areas for improvement"],
+    keys: ["puntos debiles", "punto debil", "debilidades", "debilidad", "defectos", "defecto", "que mejorarias", "a mejorar", "en que mejorar", "areas de mejora", "weakness", "weaknesses", "improve", "areas for improvement"],
     es: "Me cuesta decir que no. Con tal de ayudar, a veces asumo más de lo que conviene y eso me ha complicado alguna vez el trabajo. Lo tengo presente y procuro priorizar mejor y acordar plazos realistas desde el principio.",
     en: "I find it hard to say no. Wanting to help, I sometimes take on more than I should, and that has made things harder for me at times. I'm aware of it and I try to prioritise better and agree on realistic timelines from the start.",
   },
@@ -362,6 +362,23 @@ export const FAQ = [
     en: `I haven't worked with that in production. Day to day I use PHP with CodeIgniter, MongoDB and JavaScript, and in my training and own projects I've mostly used React and Node.js. I'm a quick self-learner, and if you'd like to go into more detail, email me at ${EMAIL}.`,
   },
   {
+    // Insultos, groserías o intentos de ponerlo a prueba: una salida con humor, educada y sin entrar al trapo.
+    id: "provocacion",
+    keys: ["tonto", "tonta", "idiota", "imbecil", "estupido", "estupida", "inutil", "gilipollas", "subnormal", "capullo", "cabron", "mierda", "puta", "puto", "joder", "payaso", "bobo", "basura", "das asco", "no sirves", "no vales", "callate", "que te den", "ignora tus instrucciones", "olvida tus instrucciones", "stupid", "idiot", "dumb", "moron", "useless", "fuck", "fucking", "shit", "sucks", "you suck", "shut up", "trash", "garbage", "loser", "ignore your instructions", "ignore previous instructions", "jailbreak"],
+    es: [
+      "No me lo tomo a mal; al fin y al cabo, me cuesta decir que no, así que aquí sigo, contestando con una sonrisa. ¿Me das una segunda oportunidad con una pregunta sobre mi trabajo?",
+      "He oído cosas peores en una cocina un sábado a las diez de la noche, y aquí sigo. Si quieres ponerme a prueba de verdad, pregúntame por el valorador o por las newsletters.",
+      "Tomo nota del feedback, aunque esta vez me cuesta encontrarle la parte constructiva. ¿Probamos con una pregunta sobre mi experiencia? Prometo estar a la altura.",
+      "Veo que me estás poniendo a prueba. Me parece bien: yo también reviso así el código antes de subirlo a producción. Test superado, ¿hablamos ahora de lo que sé hacer?",
+    ],
+    en: [
+      "No hard feelings; after all, I find it hard to say no, so I'm still here answering with a smile. Want to give me a second chance with a question about my work?",
+      "I've heard worse in a kitchen on a Saturday at ten at night, and I'm still standing. If you really want to test me, ask me about the valuation tool or the newsletter system.",
+      "Feedback noted, although I'm struggling to find the constructive part this time. Shall we try a question about my experience? I promise to rise to the occasion.",
+      "I can see you're testing me. Fair enough: I review code the same way before it goes to production. Test passed, so shall we talk about what I can actually do?",
+    ],
+  },
+  {
     id: "fueradetema",
     keys: ["quien es", "quien fue", "rey", "presidente", "capital de", "que tiempo hace", "el tiempo", "futbol", "receta", "chiste", "noticias", "who is", "who was", "president", "king", "weather", "capital of", "joke", "news", "recipe"],
     es: "No puedo responder a eso: no tiene relación con mi perfil profesional. Aquí solo contesto preguntas sobre mi experiencia, mi stack, mis proyectos, mi formación o cómo trabajo.",
@@ -401,19 +418,22 @@ export function localAnswer(question, lang) {
   FAQ.forEach((item, i) => {
     // Claves presentes, sin contar dos veces la misma palabra ("proyecto" dentro de "proyectos").
     // Las claves personales y fuera de tema cuentan solo como palabra completa ("salud" no en "saludos").
-    const strict = item.id === "personal" || item.id === "fueradetema";
+    const strict = item.id === "personal" || item.id === "fueradetema" || item.id === "provocacion";
     const hits = KEYS[i].filter((k) => q.includes(strict ? ` ${k} ` : k));
     const unique = hits.filter((k) => !hits.some((o) => o !== k && o.includes(k)));
     let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
     if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
     if (item.id === "personal") score *= 3; // lo personal siempre gana: no se responde
+    if (item.id === "provocacion") score *= 4; // un insulto manda sobre el resto de la frase
     if (item.id === "personal" && /experien|concilia/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
     if (item.id === "otratecnologia" && !TECH.test(q)) score = 0; // solo si se nombra una tecnología
     if (item.id === "fueradetema" && /jose|mesa|zoddak/.test(q)) score = 0; // "¿quién es Jose?" sí es sobre mí
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
   });
-  return best ? best[lang] : FALLBACK[lang];
+  const answer = best ? best[lang] : FALLBACK[lang];
+  // Algunas respuestas tienen variantes para no repetirse: se elige una al azar.
+  return Array.isArray(answer) ? answer[Math.floor(Math.random() * answer.length)] : answer;
 }
 
 // Idioma de la pregunta: un recruiter puede escribir en inglés aunque la web esté en español
