@@ -26,7 +26,7 @@ export const content = {
       sub: "Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, con PHP, MongoDB, JavaScript e IA.",
       primary: "Ver experiencia",
       deco: { off: "Quitar la decoración de temporada", on: "Volver a poner la decoración de temporada" },
-      photoAlt: "Jose Mesa con la mano hacia la cámara",
+      photoAlt: "Jose Mesa sonriendo, de pie y con las manos en los bolsillos",
     },
     about: {
       title: "Sobre mí",
@@ -171,7 +171,7 @@ export const content = {
       sub: "For almost three years I've been building Zoddak, a real estate SaaS, with PHP, MongoDB, JavaScript and AI.",
       primary: "See experience",
       deco: { off: "Turn off the seasonal decoration", on: "Turn the seasonal decoration back on" },
-      photoAlt: "Jose Mesa holding his hand towards the camera",
+      photoAlt: "Jose Mesa smiling, standing with hands in pockets",
     },
     about: {
       title: "About me",

@@ -1,5 +1,5 @@
 import { ArrowDown, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
-import photo from "../assets/Imagenes/foto-hero.webp";
+import photo from "../assets/Imagenes/foto.webp";
 import { contact } from "../content";
 import SeasonBadge from "../seasons/SeasonBadge";
 
@@ -31,7 +31,7 @@ export default function Hero({ t, cta, season, lang, fx }) {
       </div>
 
       <figure className="hero__media">
-        <img src={photo} alt={t.photoAlt} width="924" height="1027" />
+        <img src={photo} alt={t.photoAlt} width="1086" height="1448" />
       </figure>
     </section>
   );

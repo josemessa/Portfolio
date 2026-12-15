@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowCounterClockwise, PaperPlaneRight, X } from "@phosphor-icons/react";
-import photo from "../assets/Imagenes/foto-hero.webp";
+import photo from "../assets/Imagenes/foto-avatar.webp";
 import { contact } from "../content.js";
 import { ask, hasAI } from "./api.js";
 
