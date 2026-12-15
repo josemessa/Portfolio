@@ -74,7 +74,7 @@ export const content = {
         },
         portals: {
           title: "Portales inmobiliarios",
-          body: "Integración con portales como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.",
+          body: "Publicación de inmuebles en portales mediante feeds y APIs, y captura automática de los leads que llegan por email desde Idealista, Fotocasa, Pisos.com, Habitaclia o Kyero, que entran directamente en el CRM. Además, un buscador que agrega anuncios de varias fuentes detectando duplicados.",
         },
         payments: {
           title: "Pagos y suscripciones",
@@ -228,7 +228,7 @@ export const content = {
         },
         portals: {
           title: "Property portals",
-          body: "Integration with portals such as Idealista and Immowelt through feeds and APIs, plus a search engine that aggregates listings from several sources and flags duplicates.",
+          body: "Publishing listings to portals through feeds and APIs, and automatic capture of the leads that arrive by email from Idealista, Fotocasa, Pisos.com, Habitaclia or Kyero, which go straight into the CRM. Plus a search engine that aggregates listings from several sources and flags duplicates.",
         },
         payments: {
           title: "Payments and plans",
