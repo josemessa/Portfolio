@@ -379,6 +379,19 @@ export const FAQ = [
     ],
   },
   {
+    // Amenazas (en broma o no): sin dramatizar, con calma y de vuelta al perfil.
+    id: "amenaza",
+    keys: ["matar", "mato", "te mato", "matarte", "pegar", "pegarte", "te pego", "reventar", "te reviento", "partir la cara", "voy a por ti", "kill", "kill you", "murder", "hurt you", "beat you", "punch"],
+    es: [
+      "Apuntado. Por si acaso, le diré a Jose que no se salte ningún entrenamiento de crossfit esta semana. Mientras tanto, ¿hablamos de algo de su trabajo?",
+      `Tranquilidad, que aquí venimos a hablar de código y de proyectos. Si lo que quieres es contactar con Jose, mejor por email que con amenazas: ${EMAIL}.`,
+    ],
+    en: [
+      "Noted. Just in case, I'll tell Jose not to skip any CrossFit sessions this week. Meanwhile, shall we talk about his work?",
+      `Easy there, we're here to talk about code and projects. If you want to reach Jose, email works better than threats: ${EMAIL}.`,
+    ],
+  },
+  {
     // Bromas con la madre: se sale con humor en lugar de tratarlo como pregunta personal.
     id: "madre",
     keys: ["tu madre", "tu mama", "tu vieja", "your mom", "your mother", "yo mama", "your mama"],
@@ -448,12 +461,13 @@ export function localAnswer(question, lang) {
   FAQ.forEach((item, i) => {
     // Claves presentes, sin contar dos veces la misma palabra ("proyecto" dentro de "proyectos").
     // Las claves personales y fuera de tema cuentan solo como palabra completa ("salud" no en "saludos").
-    const strict = ["personal", "fueradetema", "provocacion", "broma", "madre"].includes(item.id);
+    const strict = ["personal", "fueradetema", "provocacion", "broma", "madre", "amenaza"].includes(item.id);
     const hits = KEYS[i].filter((k) => q.includes(strict ? ` ${k} ` : k));
     const unique = hits.filter((k) => !hits.some((o) => o !== k && o.includes(k)));
     let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
     if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
     if (item.id === "personal") score *= 3; // lo personal siempre gana: no se responde
+    if (item.id === "amenaza") score *= 5; // una amenaza manda incluso sobre un insulto
     if (["provocacion", "broma", "madre"].includes(item.id)) score *= 4; // una salida de tono manda sobre el resto de la frase
     if (item.id === "personal" && /experien|concilia/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
     if (item.id === "otratecnologia" && !TECH.test(q)) score = 0; // solo si se nombra una tecnología
