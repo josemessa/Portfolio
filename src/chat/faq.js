@@ -284,6 +284,12 @@ export const FAQ = [
     en: "Yes, I use AI tools such as Claude Code day to day to move faster, review code and explore solutions. I see them as support: the judgement and final review are still mine. Integrating AI into projects is also exactly what I'm learning right now.",
   },
   {
+    id: "valores",
+    keys: ["quitar el trabajo", "quitara el trabajo", "reemplazar", "sustituir", "sustituira", "futuro de la programacion", "valores", "que valoras", "filosofia", "replace developers", "replace you", "take your job", "future of programming", "values", "what do you value"],
+    es: "Creo que en un mundo donde la IA empieza a tomar el control, el factor humano y el compromiso se convierten en el verdadero valor. La IA me ayuda a trabajar más rápido, pero entender lo que necesita cada persona, decidir bien y responsabilizarse del resultado sigue siendo cosa nuestra.",
+    en: "I believe that in a world where AI is starting to take control, the human factor and commitment become what truly matters. AI helps me work faster, but understanding what each person needs, making good decisions and owning the result is still up to us.",
+  },
+  {
     id: "otratecnologia",
     keys: ["sabes", "conoces", "has trabajado con", "has usado", "manejas", "dominas", "experiencia con", "do you know", "have you used", "have you worked with", "experience with", "familiar with"],
     es: `Con eso no he trabajado en producción. Mi día a día es PHP con CodeIgniter, MongoDB y JavaScript, y en mi formación y proyectos propios he usado sobre todo React y Node.js. Aprendo rápido por mi cuenta, y si quieres comentarlo con más detalle, escríbeme a ${EMAIL}.`,

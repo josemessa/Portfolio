@@ -167,6 +167,28 @@ main > section { max-width: var(--max); margin: 0 auto; padding-inline: var(--pa
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
+/* ---------- Frase (entre el stack y el contacto) ---------- */
+
+.manifesto__quote { margin: 0; }
+.manifesto__quote p {
+  max-width: 25ch; /* en la escala grande de la frase */
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-weight: 650; letter-spacing: -.035em; line-height: 1.12;
+}
+.manifesto__lead, .manifesto__point { display: block; text-wrap: balance; }
+.manifesto__lead { color: var(--muted); }
+.manifesto__point { color: var(--text); }
+.manifesto mark {
+  color: inherit; padding: 0 .06em; border-radius: .12em;
+  background: linear-gradient(transparent 58%, var(--accent-soft) 58%, var(--accent-soft) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.manifesto__by {
+  display: block; margin-top: clamp(1.4rem, 3vw, 2rem);
+  font-size: 1rem; font-weight: 550; color: var(--muted);
+}
+.manifesto__by::before { content: ""; display: inline-block; width: 2rem; height: 1px; margin-right: .75rem; vertical-align: middle; background: var(--line-strong); }
+
 /* ---------- Decoración de temporada ---------- */
 
 /* Partículas solo en el hero y en contacto: lienzo a todo el ancho de la ventana,

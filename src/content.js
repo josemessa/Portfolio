@@ -123,6 +123,11 @@ export const content = {
         { name: "Herramientas", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
       ],
     },
+    manifesto: {
+      label: "Mi forma de entender el trabajo",
+      lead: "En un mundo donde la IA empieza a tomar el control,",
+      point: "{el factor humano} y {el compromiso} se convierten en el verdadero valor.",
+    },
     contactSection: {
       title: "¿Hablamos?",
       body: "Si tienes un proyecto o una oferta en la que encaje, escríbeme. Respondo rápido.",
@@ -262,6 +267,11 @@ export const content = {
         { name: "Data & integrations", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark"] },
         { name: "Tools", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
       ],
+    },
+    manifesto: {
+      label: "How I see the work",
+      lead: "In a world where AI is starting to take control,",
+      point: "{the human factor} and {commitment} become what truly matters.",
     },
     contactSection: {
       title: "Let's talk",

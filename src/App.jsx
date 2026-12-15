@@ -12,6 +12,7 @@ import About from "./components/About";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Stack from "./components/Stack";
+import Manifesto from "./components/Manifesto";
 import Contact from "./components/Contact";
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
         <Experience t={t.experience} />
         <Projects t={t.projects} />
         <Stack t={t.stack} />
+        <Manifesto t={t.manifesto} />
         <Contact t={t.contactSection} footer={t.footer} fx={fx("contact")} />
       </main>
       <ChatLauncher t={t.chat} lang={prefs.lang} />
