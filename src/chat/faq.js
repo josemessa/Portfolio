@@ -407,7 +407,7 @@ export const FAQ = [
   {
     // Preguntas de broma o para ver si se sale del guion: una ocurrencia y de vuelta al perfil.
     id: "broma",
-    keys: ["huelen", "huele", "apestas", "pies", "pedo", "pedos", "feo", "fea", "gordo", "gorda", "calvo", "sexy", "ligar", "ligas", "me gustas", "te quiero", "casate conmigo", "un beso", "eres guapo", "borracho", "smell", "smells", "stink", "stinky", "feet", "fart", "ugly", "fat", "bald", "marry me", "kiss me", "i love you", "date me", "drunk"],
+    keys: ["huelen", "huele", "apestas", "pies", "pedo", "pedos", "feo", "fea", "gordo", "gorda", "calvo", "sexy", "ligar", "ligas", "me gustas", "te quiero", "casate conmigo", "un beso", "eres guapo", "borracho", "smell", "smells", "stink", "stinky", "feet", "fart", "ugly", "fat", "bald", "marry me", "kiss me", "i love you", "date me", "drunk", "me superarias", "me ganarias", "me ganas", "te gano", "quien ganaria", "quien gana", "en una carrera", "en una pelea", "pelea", "pulso", "echamos una", "apostamos", "te reto", "would you beat", "could you beat", "who would win", "a race", "a fight", "i bet", "i dare you"],
     es: [
       "Esa no venía en el temario de la entrevista. Te doy un punto por la creatividad, pero lo mío son PHP, JavaScript y la IA, y ahí sí te puedo sorprender.",
       "Me la apunto como pregunta trampa y la paso con comodín. ¿Qué tal si me preguntas por mi experiencia? En lo profesional sí tengo respuesta para todo.",
@@ -443,8 +443,8 @@ export const FAQ = [
 
 // Cuando nada encaja.
 export const FALLBACK = {
-  es: `No puedo responder a eso: aquí solo contesto preguntas sobre mi perfil profesional, como mi experiencia, mi stack, mis proyectos, mi formación o cómo trabajo. Si es algo de mi perfil que no he contado aquí, escríbeme a ${EMAIL} y te respondo.`,
-  en: `I can't answer that: here I only answer questions about my professional profile, such as my experience, stack, projects, training or how I work. If it's something about my profile that I haven't covered here, email me at ${EMAIL} and I'll get back to you.`,
+  es: `Esa no la tengo preparada. Aquí respondo sobre mi perfil profesional: experiencia, stack, proyectos, formación o cómo trabajo. Si es algo de eso que no he contado, escríbeme a ${EMAIL} y te respondo.`,
+  en: `I don't have that one ready. Here I answer questions about my professional profile: experience, stack, projects, training or how I work. If it's something along those lines that I haven't covered, email me at ${EMAIL} and I'll get back to you.`,
 };
 
 // Minúsculas, sin tildes ni signos, con un espacio a cada lado (para claves como " ia").
