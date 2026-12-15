@@ -16,7 +16,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - He construido Zoddak desde sus inicios: la plataforma empezó prácticamente conmigo. Trabajo en todo el producto: backend, frontend, integraciones con terceros y datos.
 - Más de 1.200 commits desde la migración a CodeIgniter 4.
 - Lo que he construido en Zoddak:
-  - IA dentro del producto: informes y valoraciones de inmuebles generados con la API de OpenAI, y un asistente conversacional integrado en la app, también en móvil.
+  - IA dentro del producto: informes y valoraciones de inmuebles generados con la API de OpenAI, y un chatbot muy avanzado integrado en la app (también en móvil) que reúne funcionalidades complejas de la plataforma y las simplifica para usarlas mediante una conversación.
   - Migración de CodeIgniter 3 a CodeIgniter 4 con una capa de compatibilidad, sin parar el servicio.
   - CRM (contactos, leads y agenda) y un MLS para que las agencias compartan inmuebles entre ellas.
   - Integración con portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.

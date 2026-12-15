@@ -34,8 +34,8 @@ export const FAQ = [
   {
     id: "funciones",
     keys: ["que haces", "funciones", "responsabilidades", "dia a dia", "en que trabajas", "que has hecho", "logros", "what do you do", "responsibilities", "day to day", "achievements", "what have you built", "what did you build", "que construiste", "que has construido", "que has desarrollado"],
-    es: "Zoddak lo he construido desde sus inicios, y he trabajado en todas sus partes: IA integrada (informes, valoraciones y un asistente con la API de OpenAI), la migración de CodeIgniter 3 a 4 sin parar el servicio, el CRM y el MLS, integraciones con portales como Idealista e Immowelt, pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
-    en: "I've built Zoddak from its very beginning, and I've worked on every part of it: built-in AI (reports, valuations and an assistant using the OpenAI API), the CodeIgniter 3 to 4 migration without downtime, the CRM and MLS, integrations with portals like Idealista and Immowelt, Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
+    es: "Zoddak lo he construido desde sus inicios, y he trabajado en todas sus partes: IA integrada (informes, valoraciones y un chatbot avanzado con la API de OpenAI), la migración de CodeIgniter 3 a 4 sin parar el servicio, el CRM y el MLS, integraciones con portales como Idealista e Immowelt, pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
+    en: "I've built Zoddak from its very beginning, and I've worked on every part of it: built-in AI (reports, valuations and an advanced chatbot using the OpenAI API), the CodeIgniter 3 to 4 migration without downtime, the CRM and MLS, integrations with portals like Idealista and Immowelt, Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
   },
   {
     id: "anos",
@@ -76,8 +76,8 @@ export const FAQ = [
   {
     id: "ia",
     keys: ["inteligencia artificial", " ia ", "con ia", "haces con ia", "openai", "gpt", "chatgpt", "llm", "claude", "machine learning", " ai ", "artificial intelligence"],
-    es: "He metido IA dentro de Zoddak con la API de OpenAI: informes y valoraciones de inmuebles generados automáticamente y un asistente conversacional integrado en la app, también en móvil. Y para programar uso Claude Code a diario.",
-    en: "I've built AI into Zoddak with the OpenAI API: automatically generated property reports and valuations, and a conversational assistant built into the app, mobile included. And I use Claude Code daily for coding.",
+    es: "He metido IA dentro de Zoddak con la API de OpenAI: informes y valoraciones de inmuebles generados automáticamente y un chatbot avanzado que permite usar las funciones más complejas de la plataforma con una simple conversación, también en móvil. Y para programar uso Claude Code a diario.",
+    en: "I've built AI into Zoddak with the OpenAI API: automatically generated property reports and valuations, and an advanced chatbot that lets users handle the platform's most complex features through a simple conversation, mobile included. And I use Claude Code daily for coding.",
   },
   {
     id: "migracion",

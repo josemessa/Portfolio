@@ -62,7 +62,7 @@ export const content = {
       items: {
         ai: {
           title: "IA dentro del producto",
-          body: "Informes y valoraciones de inmuebles generados con la API de OpenAI, y un asistente conversacional integrado en la app, también en móvil.",
+          body: "Informes y valoraciones de inmuebles generados con la API de OpenAI, y un chatbot avanzado que reúne las funciones más complejas de la plataforma y las pone al alcance de una simple conversación, también en móvil.",
         },
         migration: {
           title: "Migración a CodeIgniter 4",
@@ -207,7 +207,7 @@ export const content = {
       items: {
         ai: {
           title: "AI inside the product",
-          body: "Property reports and valuations generated with the OpenAI API, plus a conversational assistant built into the app, mobile included.",
+          body: "Property reports and valuations generated with the OpenAI API, plus an advanced chatbot that brings the platform's most complex features within reach of a simple conversation, mobile included.",
         },
         migration: {
           title: "Migration to CodeIgniter 4",
