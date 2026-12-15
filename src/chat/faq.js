@@ -296,10 +296,22 @@ export const FAQ = [
     en: "I like the spot where logic meets product: code that's well built and also solves something real. From kitchens and retail I kept staying organised under pressure and listening to what the customer needs. And at Zoddak I've worked on every layer since day one.",
   },
   {
+    id: "temas",
+    keys: ["temas", "eventos", "decoracion", "decorado", "temporada", "colores", "cambia de color", "cambian los colores", "animaciones", "particulas", "navidad", "halloween", "efemerides", "aniversario", "dia del programador", "selector", "boton del ojo", "themes", "events", "decoration", "seasonal", "colors", "colours", "christmas", "anniversary"],
+    es: "Es un detalle que programé yo: la web cambia de colores y decoración según la fecha. Celebra días como Navidad, Halloween o el Día del Programador, y aniversarios tecnológicos como el del transistor. En la portada verás un aviso con el evento del día y una × para quitar la decoración si prefieres la versión sobria. Y con el botón del ojo, abajo a la derecha, puedes probar todos los temas.",
+    en: "It's a detail I built myself: the site changes its colours and decoration depending on the date. It marks days like Christmas, Halloween or Programmers' Day, and tech anniversaries such as the transistor's. On the home section you'll see a notice with the day's event and an × to turn the decoration off if you prefer the plain version. And with the eye button, bottom right, you can try out every theme.",
+  },
+  {
     id: "web",
-    keys: ["esta web", "este portfolio", "como esta hecha", "decoracion", "temporada", "este chat", "eres una ia", "eres un bot", "eres real", "this site", "this website", "are you a bot", "are you ai", "are you real"],
-    es: `Sí, soy la versión IA de Jose: respondo en primera persona a partir de lo que he contado de mi perfil. Para algo importante, mejor escríbeme a ${EMAIL}. Y la web está hecha con React y Vite, y cambia de colores y decoración según la fecha.`,
-    en: `Yes, I'm Jose's AI version: I answer in first person from what I've shared about my profile. For anything important, better email me at ${EMAIL}. And the site is built with React and Vite, and its colours and decoration change with the date.`,
+    keys: ["esta web", "este portfolio", "esta pagina", "como esta hecha", "como la hiciste", "con que esta hecha", "this site", "this website", "this portfolio", "how is it built", "how did you build"],
+    es: "Este portfolio lo hice yo con React y Vite, y está publicado en GitHub Pages. Tiene modo claro y oscuro, está en español e inglés, cambia de colores y decoración según la fecha, y este chat responde por mí sobre mi perfil.",
+    en: "I built this portfolio myself with React and Vite, and it's hosted on GitHub Pages. It has light and dark modes, comes in Spanish and English, changes its colours and decoration with the date, and this chat answers for me about my profile.",
+  },
+  {
+    id: "eresia",
+    keys: ["este chat", "eres una ia", "eres un bot", "eres real", "eres jose", "eres tu", "hablo con jose", "are you a bot", "are you ai", "are you real", "is this jose", "am i talking to"],
+    es: `Sí, soy la versión IA de Jose: respondo en primera persona a partir de lo que he contado de mi perfil. Para algo importante, mejor escríbeme a ${EMAIL}.`,
+    en: `Yes, I'm Jose's AI version: I answer in first person from what I've shared about my profile. For anything important, better email me at ${EMAIL}.`,
   },
   {
     id: "caracter",
