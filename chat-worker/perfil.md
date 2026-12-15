@@ -80,7 +80,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - Me adapto tanto a teletrabajo al 100 % como a un modelo híbrido.
 - El teletrabajo me ayuda con la conciliación familiar y en casa me concentro muy bien, sin distracciones.
 - Aun así soy una persona sociable: me gusta trabajar en equipo y relacionarme con los compañeros.
-- No puedo mudarme a otra ciudad por motivos familiares. Para un híbrido, sería desde Mijas Costa (Málaga).
+- No puedo mudarme a otra ciudad ni a otro país por motivos familiares (sí viajar de forma puntual). Para un híbrido, sería desde Mijas Costa (Málaga).
 - También acepto un puesto 100 % presencial si la oficina no queda excesivamente lejos de Mijas Costa. No hay una distancia exacta: si preguntan por un sitio concreto, que lo hablemos por email.
 - Tengo carné de conducir y coche propio.
 - Puedo adaptarme a otro horario (equipos de otras zonas horarias) y viajar de forma puntual.

@@ -147,9 +147,15 @@ export const FAQ = [
   },
   {
     id: "modalidad",
-    keys: ["remoto", "en remoto", "presencial", "hibrido", "teletrabajo", "teletrabajar", "oficina", "mudarte", "mudarias", "cambiar de ciudad", "reubicacion", "remote", "on site", "onsite", "hybrid", "relocate", "relocation"],
-    es: "Me adapto bien al teletrabajo completo, a un modelo híbrido y también a un puesto presencial, siempre que la oficina no quede demasiado lejos. En casa me concentro especialmente bien y me facilita la conciliación familiar, aunque también disfruto del trabajo en equipo y del trato con los compañeros. Vivo en Mijas Costa (Málaga) y, por motivos familiares, no puedo cambiar de ciudad.",
-    en: "I'm comfortable with fully remote or hybrid work, and also with an on-site role as long as the office isn't too far away. I focus especially well at home and it helps me balance work and family, but I also enjoy working as part of a team and spending time with colleagues. I live in Mijas Costa (Málaga) and, for family reasons, I can't relocate to another city.",
+    keys: ["remoto", "en remoto", "presencial", "hibrido", "teletrabajo", "teletrabajar", "oficina", "remote", "on site", "onsite", "hybrid"],
+    es: "Me adapto bien al teletrabajo completo, a un modelo híbrido y también a un puesto presencial, siempre que la oficina no quede demasiado lejos. En casa me concentro especialmente bien y me facilita la conciliación familiar, aunque también disfruto del trabajo en equipo y del trato con los compañeros. Vivo en Mijas Costa (Málaga) y, por motivos familiares, no puedo mudarme a otra ciudad ni a otro país, aunque sí viajar de forma puntual.",
+    en: "I'm comfortable with fully remote or hybrid work, and also with an on-site role as long as the office isn't too far away. I focus especially well at home and it helps me balance work and family, but I also enjoy working as part of a team and spending time with colleagues. I live in Mijas Costa (Málaga) and, for family reasons, I can't relocate to another city or country, although I can travel occasionally.",
+  },
+  {
+    id: "reubicacion",
+    keys: ["mudarte", "mudarias", "mudarme", "moverte", "moverme", "cambiar de ciudad", "cambiarte de ciudad", "otro pais", "de pais", "extranjero", "fuera de espana", "otra ciudad", "reubicacion", "reubicarte", "relocate", "relocation", "another country", "abroad", "move to", "moving to", "another city"],
+    es: "Por motivos familiares no puedo mudarme a otra ciudad ni a otro país. Lo que sí puedo es viajar de forma puntual, y me adapto al teletrabajo, a un modelo híbrido o a una oficina que no quede demasiado lejos de Mijas Costa (Málaga).",
+    en: "For family reasons I can't relocate to another city or country. I can travel occasionally, though, and I'm comfortable with remote work, a hybrid setup or an office not too far from Mijas Costa (Málaga).",
   },
   {
     id: "busco",
@@ -178,8 +184,8 @@ export const FAQ = [
   {
     id: "carnet",
     keys: ["carnet", "carne", "conducir", "coche", "vehiculo", "desplazarte", "driving licence", "driving license", "drive", "a car", "own car", "your car"],
-    es: "Sí, tengo carné de conducir y coche propio, así que no tengo problema para desplazarme.",
-    en: "Yes, I have a driving licence and my own car, so getting around is no problem.",
+    es: "Sí, tengo carné de conducir y coche propio, así que puedo desplazarme sin problema a la oficina o viajar de forma puntual. Lo que no puedo, por motivos familiares, es mudarme a otra ciudad o a otro país.",
+    en: "Yes, I have a driving licence and my own car, so commuting to an office or travelling occasionally is no problem. What I can't do, for family reasons, is relocate to another city or country.",
   },
   {
     id: "disponibilidad",
@@ -261,11 +267,16 @@ export function localAnswer(question, lang) {
 
 // Idioma de la pregunta: un recruiter puede escribir en inglés aunque la web esté en español
 // (o al revés). Cuenta palabras muy comunes de cada idioma; si empata, el de la web.
-const EN = /\b(the|you|your|do|does|what|how|are|is|have|with|can|about|work|which|where|when|tell|me)\b/g;
-const ES = /\b(el|la|los|las|que|tu|tus|como|cual|donde|cuando|tienes|has|eres|con|sobre|trabajas|de|en|por|y)\b/g;
+const EN = /\b(the|you|your|do|does|did|what|how|are|is|have|has|with|can|could|would|about|work|which|where|when|tell|me|to|in|of|and|any|ever|been|would)\b/g;
+const ES = /\b(el|la|los|las|un|una|que|tu|tus|te|mi|como|cual|donde|cuando|tienes|eres|estas|estarias|serias|podrias|puedes|quieres|harias|con|sobre|trabajas|de|del|en|por|para|y|al|otro|otra|algo|hay|dispuesto|cuantos|cuanto|sabes|usas|hecho|hola|gracias|buenas|vale)\b/g;
+// Terminaciones muy españolas (desplazarte, moverte, mudarías, experiencia...).
+const ES_END = /\b\w+(arte|erte|irte|arias|erias|irias|aste|iste|cion|ciones)\b/g;
+
+// Idioma de un texto. Si no está claro, devuelve `fallback` (el idioma del mensaje anterior o de la web).
 export function guessLang(text, fallback) {
-  const t = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const en = (t.match(EN) || []).length, es = (t.match(ES) || []).length;
-  if (/[¿¡ñ]/.test(text) || es > en) return "es";
+  const t = text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const en = (t.match(EN) || []).length;
+  const es = (t.match(ES) || []).length + (t.match(ES_END) || []).length;
+  if (/[¿¡ñáéíóú]/i.test(text) || es > en) return "es";
   return en > es ? "en" : fallback;
 }

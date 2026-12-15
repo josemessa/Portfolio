@@ -13,7 +13,9 @@ export const hasAI = Boolean(API);
 // messages: [{ role: "user" | "assistant", text }]. Devuelve { text, source: "ai" | "local" }.
 export async function ask(messages, lang) {
   const question = messages[messages.length - 1].text;
-  lang = guessLang(question, lang); // responder en el idioma de la pregunta
+  // Responder en el idioma de la pregunta. Si es ambigua ("a otro pais??"), seguir en el
+  // idioma de los mensajes anteriores del usuario y, si tampoco lo dicen, en el de la web.
+  for (const m of messages) if (m.role === "user") lang = guessLang(m.text, lang);
   if (!API) return { text: localAnswer(question, lang), source: "local" };
 
   const ctrl = new AbortController();
