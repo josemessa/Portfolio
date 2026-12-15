@@ -471,6 +471,7 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 .contact__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem; margin-top: 2.5rem; color: var(--muted); }
 .contact__social a { display: inline-flex; align-items: center; gap: .45rem; transition: color .2s; }
 .contact__social a:hover { color: var(--text); }
+.contact__cv { margin-top: 2rem; font-size: .95rem; }
 
 .footer {
   max-width: var(--max); margin: 0 auto; padding: 2rem var(--pad) 2.5rem;
@@ -747,4 +748,28 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 }
 @media (prefers-reduced-motion: reduce) {
   .quick[open] .quick__card { animation: none; }
+}
+
+/* ---------- Indicador de «hay más abajo» en el hero ---------- */
+
+.hero__mark { position: absolute; top: 80px; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.hero__scroll {
+  position: fixed; left: 50%; bottom: clamp(1rem, 3vh, 1.75rem); z-index: var(--z-nav);
+  display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px;
+  border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text);
+  background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(8px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), border-color .2s;
+  animation: scroll-in .8s .9s var(--ease) both;
+}
+.hero__scroll:hover { border-color: var(--text); }
+.hero__scroll svg { animation: nudge 1.8s 1.8s ease-in-out infinite; }
+.hero__scroll.is-hidden { animation: none; opacity: 0; transform: translateY(12px); pointer-events: none; }
+@keyframes scroll-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll, .hero__scroll svg { animation: none; }
+}
+/* En móvil el hero ya se corta por abajo y la flecha chocaría con el chat y los botones. */
+@media (max-width: 767px), (max-height: 520px) {
+  .hero__scroll { display: none; }
 }

@@ -6,9 +6,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/jose-mesa",
   whatsapp: "https://wa.me/34664454043",
   telegram: "https://t.me/josemessa",
-  // CV en PDF: pon el archivo en public/ (por ejemplo public/cv-jose-mesa.pdf) y aquí su nombre.
-  // Mientras sea null, el botón de descarga no aparece.
-  cv: null,
+  phone: "+34 664 454 043",
+  web: "https://josemessa.github.io/Portfolio/",
 };
 
 export const content = {
@@ -28,8 +27,35 @@ export const content = {
       role: "Full stack developer.",
       sub: "Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, con PHP, MongoDB, JavaScript e IA.",
       primary: "Ver experiencia",
+      scroll: "Bajar para ver más contenido",
       deco: { off: "Quitar la decoración de temporada", on: "Volver a poner la decoración de temporada" },
       photoAlt: "Jose Messa sonriendo, de pie y con las manos en los bolsillos",
+    },
+    // CV en PDF: lo genera scripts/cv.mjs a partir de estos textos (npm run cv).
+    cv: {
+      file: "cv-jose-messa-es.pdf",
+      docTitle: "CV de Jose Messa, full stack developer",
+      profile: "Perfil",
+      experience: "Experiencia",
+      projects: "Otros proyectos",
+      contact: "Contacto",
+      stack: "Stack",
+      education: "Formación",
+      languages: "Idiomas",
+      attitudes: "Cómo soy",
+      before: "Antes de programar",
+      beforeText: "Fui cocinero y comerciante. De ahí vienen mi atención al detalle, la calma cuando todo va rápido y el trato directo con el cliente.",
+      also: "Y también",
+      location: "Mijas Costa (Málaga)",
+      setup: "Remoto, híbrido o presencial cerca de Málaga",
+      educationItems: [
+        ["Experto en Back End", "Code Space Academy, Málaga", "2025", "Servidores, Docker, seguridad, AWS y despliegue continuo."],
+        ["Bootcamp Full Stack Web Development", "Code Space Academy, Málaga", "2023 - 2024", "425 horas presenciales."],
+        ["Autodidacta", "", "Desde 2020", "Aprendizaje por mi cuenta antes de formarme."],
+      ],
+      languageItems: [["Español", "Nativo"], ["Inglés", "Nivel alto"]],
+      portfolio: "Portfolio completo y chat con mi versión IA:",
+      training: ["425 h", "de bootcamp full stack presencial"],
     },
     quick: {
       open: "Modo recruiter, 30 s",
@@ -179,6 +205,7 @@ export const content = {
       cta: "Escríbeme",
       copy: "Copiar email",
       copied: "Copiado",
+      cv: "Descargar mi CV en PDF",
     },
     footer: "Hecho con React y Vite.",
     picker: {
@@ -233,8 +260,34 @@ export const content = {
       role: "Full stack developer.",
       sub: "For almost three years I've been building Zoddak, a real estate SaaS, with PHP, MongoDB, JavaScript and AI.",
       primary: "See experience",
+      scroll: "Scroll down to see more",
       deco: { off: "Turn off the seasonal decoration", on: "Turn the seasonal decoration back on" },
       photoAlt: "Jose Messa smiling, standing with hands in pockets",
+    },
+    cv: {
+      file: "cv-jose-messa-en.pdf",
+      docTitle: "Jose Messa CV, full stack developer",
+      profile: "Profile",
+      experience: "Experience",
+      projects: "Other projects",
+      contact: "Contact",
+      stack: "Stack",
+      education: "Education",
+      languages: "Languages",
+      attitudes: "What I'm like",
+      before: "Before coding",
+      beforeText: "I worked as a chef and in retail. That's where my attention to detail, my calm when things move fast and my direct way with clients come from.",
+      also: "And also",
+      location: "Mijas Costa (Málaga, Spain)",
+      setup: "Remote, hybrid or on-site near Málaga",
+      educationItems: [
+        ["Back End Expert", "Code Space Academy, Málaga", "2025", "Servers, Docker, security, AWS and continuous deployment."],
+        ["Full Stack Web Development Bootcamp", "Code Space Academy, Málaga", "2023 - 2024", "425 in-person hours."],
+        ["Self-taught", "", "Since 2020", "Learning on my own before formal training."],
+      ],
+      languageItems: [["Spanish", "Native"], ["English", "High level"]],
+      portfolio: "Full portfolio and a chat with my AI version:",
+      training: ["425 h", "of in-person full stack bootcamp"],
     },
     quick: {
       open: "Recruiter mode, 30 s",
@@ -384,6 +437,7 @@ export const content = {
       cta: "Get in touch",
       copy: "Copy email",
       copied: "Copied",
+      cv: "Download my CV (PDF)",
     },
     footer: "Built with React and Vite.",
     picker: {

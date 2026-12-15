@@ -5,13 +5,13 @@ import { contact } from "../content";
 
 // «Modo recruiter»: toda la web resumida en una tarjeta para quien tiene prisa.
 // <dialog> nativo: atrapa el foco, se cierra con Esc y queda por encima de todo.
-export default function QuickCard({ t }) {
+export default function QuickCard({ t, cvFile }) {
   const ref = useRef(null);
   const open = () => ref.current?.showModal();
   const close = () => ref.current?.close();
   // Clic en el fondo oscuro (fuera de la tarjeta) cierra.
   const onBackdrop = (e) => { if (e.target === ref.current) close(); };
-  const cv = contact.cv && `${import.meta.env.BASE_URL}${contact.cv}`;
+  const cv = cvFile && `${import.meta.env.BASE_URL}${cvFile}`;
 
   return (
     <>

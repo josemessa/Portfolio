@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Copy, Check, LinkedinLogo, WhatsappLogo, TelegramLogo } from "@phosphor-icons/react";
+import { Copy, Check, LinkedinLogo, WhatsappLogo, TelegramLogo, FilePdf } from "@phosphor-icons/react";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
 import { contact } from "../content";
 
-export default function Contact({ t, footer, fx }) {
+export default function Contact({ t, cvFile, footer, fx }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -35,6 +35,13 @@ export default function Contact({ t, footer, fx }) {
           <a href={contact.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp"><WhatsappLogo size={20} /> WhatsApp</a>
           <a href={contact.telegram} target="_blank" rel="noreferrer" data-track="telegram"><TelegramLogo size={20} /> Telegram</a>
         </Reveal>
+        {cvFile && (
+          <Reveal delay={260} className="contact__cv">
+            <a href={`${import.meta.env.BASE_URL}${cvFile}`} download className="link" data-track="cv-contacto">
+              <FilePdf size={18} /> {t.cv}
+            </a>
+          </Reveal>
+        )}
       </section>
 
       <footer className="footer">
