@@ -139,7 +139,7 @@ export const content = {
     },
     contactSection: {
       title: "¿Hablamos?",
-      body: "Estoy abierto tanto a un puesto en plantilla como a trabajos freelance. Si tienes una oferta o un proyecto en el que encaje, escríbeme. Respondo rápido.",
+      body: "Si tienes una oferta o un proyecto en el que encaje, escríbeme. También estoy abierto a trabajos freelance. Respondo rápido.",
       cta: "Escríbeme",
       copy: "Copiar email",
       copied: "Copiado",
@@ -293,7 +293,7 @@ export const content = {
     },
     contactSection: {
       title: "Let's talk",
-      body: "I'm open both to a permanent role and to freelance work. If you have a role or a project where I'd fit, get in touch. I reply fast.",
+      body: "If you have a role or a project where I'd fit, get in touch. I'm also open to freelance work. I reply fast.",
       cta: "Get in touch",
       copy: "Copy email",
       copied: "Copied",
