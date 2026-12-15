@@ -12,6 +12,7 @@ export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
       <div className="nav__inner">
         <a href="#top" className="nav__brand" aria-label="Jose Mesa" onClick={close}>
           <Logo className="nav__logo" />
+          <span className="nav__role">Full stack developer</span>
         </a>
 
         <nav className={`nav__links ${open ? "is-open" : ""}`} aria-label="Principal">

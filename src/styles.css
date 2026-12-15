@@ -133,6 +133,13 @@ button { font: inherit; color: inherit; }
   max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
   height: 68px; display: flex; align-items: center; gap: 2rem;
 }
+.nav__brand { display: flex; align-items: center; gap: .85rem; }
+.nav__role {
+  padding-left: .85rem; border-left: 1px solid var(--line-strong);
+  font-size: .9rem; font-weight: 500; letter-spacing: -.01em; color: var(--muted); white-space: nowrap;
+  transition: color .2s;
+}
+.nav__brand:hover .nav__role { color: var(--text); }
 .nav__logo { width: 58px; height: auto; display: block; overflow: visible; }
 .nav__logo .logo__top { transition: transform .35s var(--ease); }
 .nav__brand:hover .logo__top { transform: translateY(-3px); }
@@ -643,4 +650,15 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
   .chat-launch, .chat { transition: opacity .15s, visibility .15s; }
   .chat, .chat-launch--hidden { transform: none; }
   .chat__typing span { animation: none; opacity: .6; }
+}
+
+/* Móviles estrechos: el logo y "Full stack developer" tienen que dejar sitio a los botones. */
+@media (max-width: 420px) {
+  .nav__inner { gap: .75rem; }
+  .nav__brand { gap: .6rem; }
+  .nav__logo { width: 48px; }
+  .nav__role { padding-left: .6rem; font-size: .78rem; }
+}
+@media (max-width: 340px) {
+  .nav__role { display: none; }
 }
