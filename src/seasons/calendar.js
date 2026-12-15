@@ -760,8 +760,8 @@ function around(theme, date, part) {
       ? { es: `Mañana es ${es}`, en: `Tomorrow is ${en}` }
       : { es: `Este ${wd.es} es ${es}`, en: `This ${wd.en} is ${en}` },
     info: {
-      es: `Esta semana se celebra ${es}: será el ${full.es}.`,
-      en: `${En} is this week, on ${full.en}.`,
+      es: `Esta semana se celebra ${es}: será el ${full.es}. ${theme.info?.es ?? ""}`.trim(),
+      en: `${En} is this week, on ${full.en}. ${theme.info?.en ?? ""}`.trim(),
     },
   };
 }
