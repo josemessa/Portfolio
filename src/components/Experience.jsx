@@ -6,6 +6,7 @@ import {
   CreditCard,
   EnvelopeSimple,
   Browsers,
+  Calculator,
   ArrowUpRight,
 } from "@phosphor-icons/react";
 import Reveal from "./Reveal";
@@ -25,6 +26,7 @@ const cells = [
   { key: "payments", Icon: CreditCard, className: "cell--payments" },
   { key: "comms", Icon: EnvelopeSimple, className: "cell--comms" },
   { key: "sites", Icon: Browsers, className: "cell--sites" },
+  { key: "valuations", Icon: Calculator, className: "cell--valuations" },
 ];
 
 export default function Experience({ t }) {

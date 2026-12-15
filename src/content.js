@@ -78,16 +78,20 @@ export const content = {
         },
         payments: {
           title: "Pagos y suscripciones",
-          body: "Planes por mercado con Stripe y una API de precios que alimenta la web pública.",
+          body: "Planes por mercado con Stripe y servicios adicionales (addons) que se contratan aparte, como las webs de agencia, el plugin de WordPress o los feeds, con periodos de prueba, renovaciones, avisos y promociones. Y una API de precios que alimenta la web pública.",
         },
         comms: {
-          title: "Email, newsletters y PDF",
-          body: "Campañas, emails transaccionales con Postmark y generación de propuestas y valoraciones en PDF.",
+          title: "Newsletters, email y PDF",
+          body: "Un sistema de newsletters completo: editor visual de arrastrar y soltar con plantillas propias, inmuebles y promociones de la plataforma insertados con un buscador, listas segmentadas desde el CRM, envíos programados en segundo plano y estadísticas de aperturas y clics por destinatario. Además, emails transaccionales con Postmark y propuestas en PDF.",
         },
         sites: {
           title: "Webs para agencias",
           body: "Idea propia: webs personalizables para agencias pequeñas sin gran presupuesto, con home y blog, buscador de obra nueva y escaparate de su cartera, en el dominio de Zoddak o en el suyo. Para quien ya tiene web, un plugin de WordPress.",
           link: { href: "https://agency.zoddak.com/mre-agency/", label: "Ver un ejemplo" },
+        },
+        valuations: {
+          title: "Valorador de inmuebles",
+          body: "Localiza la vivienda por referencia catastral o dirección, delimita la zona en el mapa con un radio, un polígono o por barrios, y la compara con testigos de portales, del MLS y de obra nueva. Calcula el valor de mercado y la horquilla entre venta rápida y oferta alta, y genera un informe en PDF con la imagen de la agencia, mapas y varias plantillas.",
         },
         more: {
           title: "Y también",
@@ -228,16 +232,20 @@ export const content = {
         },
         payments: {
           title: "Payments and plans",
-          body: "Per-market plans on Stripe and a pricing API that feeds the public website.",
+          body: "Per-market plans on Stripe and add-ons sold separately, such as agency websites, the WordPress plugin or feeds, with free trials, renewals, reminders and promotions. Plus a pricing API that feeds the public website.",
         },
         comms: {
-          title: "Email, newsletters and PDF",
-          body: "Campaigns, transactional email with Postmark and PDF generation for proposals and valuations.",
+          title: "Newsletters, email and PDF",
+          body: "A complete newsletter system: a drag-and-drop visual editor with custom templates, properties and developments from the platform inserted through a search tool, segmented lists from the CRM, scheduled sends processed in the background, and open and click stats for each recipient. Plus transactional email with Postmark and PDF proposals.",
         },
         sites: {
           title: "Websites for agencies",
           body: "My own idea: customizable websites for small agencies without a big budget, with a home page and blog, a new-build search and a showcase of their listings, on a Zoddak domain or their own. For those who already have a site, a WordPress plugin.",
           link: { href: "https://agency.zoddak.com/mre-agency/", label: "See an example" },
+        },
+        valuations: {
+          title: "Property valuation tool",
+          body: "It finds the property by cadastral reference or address, lets you mark the area on the map with a radius, a polygon or by district, and compares it with comparables from portals, the MLS and new developments. It works out the market value and the range between a quick sale and a high offer, and produces a PDF report with the agency's branding, maps and several templates.",
         },
         more: {
           title: "Also",
