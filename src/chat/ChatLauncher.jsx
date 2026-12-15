@@ -28,6 +28,7 @@ export default function ChatLauncher({ t, lang }) {
         type="button"
         className={`chat-launch${open ? " chat-launch--hidden" : ""}`}
         onClick={show}
+        data-track="chat-abrir"
         onPointerEnter={loadPanel}
         onFocus={loadPanel}
         aria-label={t.openLabel}

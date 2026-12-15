@@ -24,16 +24,16 @@ export default function Contact({ t, footer, fx }) {
         <Reveal as="h2" className="contact__title">{t.title}</Reveal>
         <Reveal delay={80}><p className="contact__body">{t.body}</p></Reveal>
         <Reveal delay={140} className="contact__actions">
-          <a href={`mailto:${contact.email}`} className="btn btn--primary btn--lg">{t.cta}</a>
-          <button type="button" className="btn btn--ghost btn--lg" onClick={copy} aria-live="polite">
+          <a href={`mailto:${contact.email}`} className="btn btn--primary btn--lg" data-track="email-contacto">{t.cta}</a>
+          <button type="button" className="btn btn--ghost btn--lg" onClick={copy} aria-live="polite" data-track="copiar-email">
             {copied ? <Check size={18} weight="bold" /> : <Copy size={18} />}
             {copied ? t.copied : t.copy}
           </button>
         </Reveal>
         <Reveal delay={200} className="contact__social">
-          <a href={contact.linkedin} target="_blank" rel="noreferrer"><LinkedinLogo size={20} /> LinkedIn</a>
-          <a href={contact.whatsapp} target="_blank" rel="noreferrer"><WhatsappLogo size={20} /> WhatsApp</a>
-          <a href={contact.telegram} target="_blank" rel="noreferrer"><TelegramLogo size={20} /> Telegram</a>
+          <a href={contact.linkedin} target="_blank" rel="noreferrer" data-track="linkedin"><LinkedinLogo size={20} /> LinkedIn</a>
+          <a href={contact.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp"><WhatsappLogo size={20} /> WhatsApp</a>
+          <a href={contact.telegram} target="_blank" rel="noreferrer" data-track="telegram"><TelegramLogo size={20} /> Telegram</a>
         </Reveal>
       </section>
 

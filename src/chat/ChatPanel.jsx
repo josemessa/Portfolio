@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowCounterClockwise, PaperPlaneRight, X } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto-avatar.webp";
 import { contact } from "../content.js";
-import { ask, hasAI } from "./api.js";
+import { ask, hasAI, logTurn, newChat, saving } from "./api.js";
 
 const MAX = 500; // caracteres por pregunta
 
@@ -76,6 +76,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
     const [reply] = await Promise.all([ask(next, lang), new Promise((r) => setTimeout(r, hasAI ? 0 : 650))]);
     setMessages((m) => [...m, { role: "assistant", text: reply.text }]);
     setBusy(false);
+    logTurn(text, reply);
   };
 
   const onKeyDown = (e) => {
@@ -108,7 +109,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
           <p className="chat__subtitle">{t.subtitle}</p>
         </div>
         {messages.length > 0 && (
-          <button type="button" className="chat__close" onClick={() => { setMessages([]); field.current?.focus(); }}
+          <button type="button" className="chat__close" onClick={() => { setMessages([]); newChat(); field.current?.focus(); }}
             aria-label={t.reset} title={t.reset} disabled={busy}>
             <ArrowCounterClockwise size={18} />
           </button>
@@ -156,7 +157,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
         </button>
       </form>
       <p className="chat__note">
-        {t.note} <a href={`mailto:${contact.email}`}>{t.noteLink}</a>.
+        {t.note} <a href={`mailto:${contact.email}`}>{t.noteLink}</a>.{saving && ` ${t.privacy}`}
       </p>
     </section>
   );

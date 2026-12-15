@@ -1,0 +1,270 @@
+// Backoffice: /admin (panel) y /admin/datos.json (todo en JSON).
+// Protegido con contraseña (secreto ADMIN_PASSWORD) mediante la autenticación básica del navegador.
+// La página no lleva JavaScript y todo lo que escriben los visitantes se escapa antes de pintarlo.
+
+import { limiter } from "./http.js";
+import { madridDay } from "./store.js";
+
+const failed = limiter(10, 15 * 60 * 1000); // intentos fallidos de contraseña por IP
+const PERIODS = [7, 30, 90, 365];
+const CHAT_LIMIT = 150;
+
+const SECTIONS = [
+  ["about", "Sobre mí"],
+  ["experience", "Experiencia"],
+  ["projects", "Proyectos"],
+  ["stack", "Con qué trabajo"],
+  ["manifesto", "La frase"],
+  ["contact", "¿Hablamos?"],
+];
+const CLICKS = {
+  "email-nav": "Escríbeme (menú)",
+  "email-hero": "Escríbeme (portada)",
+  "email-contacto": "Escríbeme (contacto)",
+  "copiar-email": "Copiar email",
+  "linkedin-hero": "LinkedIn (portada)",
+  linkedin: "LinkedIn (contacto)",
+  whatsapp: "WhatsApp",
+  telegram: "Telegram",
+  "ver-experiencia": "Ver experiencia",
+  zoddak: "Visitar zoddak.com",
+  "ejemplo-webs": "Ejemplo de web para agencias",
+  "chat-abrir": "Abrir el chat",
+  "temas-que-es": "¿Qué es esto? (temas)",
+  "temas-probar": "Probar temas",
+  idioma: "Cambiar idioma",
+  modo: "Modo claro / oscuro",
+};
+
+const esc = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const SECURITY = {
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow",
+  "Cache-Control": "no-store",
+};
+
+// ---------- Acceso ----------
+
+async function sameSecret(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
+  return crypto.subtle.timingSafeEqual(x, y);
+}
+
+async function authorized(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!auth.startsWith("Basic ")) return false;
+  let pass = "";
+  try { pass = new TextDecoder().decode(Uint8Array.from(atob(auth.slice(6)), (c) => c.charCodeAt(0))).split(":").slice(1).join(":"); }
+  catch { return false; }
+  return pass.length > 0 && sameSecret(pass, env.ADMIN_PASSWORD);
+}
+
+const plain = (body, status, extra = {}) =>
+  new Response(body, { status, headers: { ...SECURITY, "Content-Type": "text/plain; charset=utf-8", ...extra } });
+
+// ---------- Datos ----------
+
+async function load(env, days) {
+  const since = Date.now() - days * 86400000;
+  const all = async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results;
+  const [totals] = await all(
+    "SELECT COUNT(*) AS visits, ROUND(AVG(NULLIF(duration, 0))) AS avgSecs FROM visits WHERE ts >= ?", since);
+  const [chatTotals] = await all(
+    "SELECT COUNT(*) AS chats, COALESCE(SUM(turns), 0) AS questions, COUNT(DISTINCT visit_id) AS visitsWithChat FROM chats WHERE updated >= ?", since);
+  const [sources] = await all(
+    `SELECT SUM(source = 'ai') AS ai, SUM(source = 'local') AS local FROM messages
+     WHERE role = 'assistant' AND ts >= ?`, since);
+  const group = (col) => all(
+    `SELECT ${col} AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY k ORDER BY n DESC LIMIT 10`, since);
+  const [perDay, refs, countries, devices, langs, sections, clicks, chats, messages] = await Promise.all([
+    all("SELECT day AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY day", since),
+    group("CASE WHEN src != '' THEN src || ' (enlace)' WHEN ref != '' THEN ref ELSE 'Directo' END"),
+    group("country"),
+    group("device"),
+    group("lang"),
+    all("SELECT name AS k, COUNT(*) AS n FROM events WHERE kind = 'section' AND ts >= ? GROUP BY name", since),
+    all("SELECT name AS k, COUNT(*) AS n FROM events WHERE kind = 'click' AND ts >= ? GROUP BY name ORDER BY n DESC", since),
+    all(`SELECT id, started, updated, lang, country, device, turns FROM chats WHERE updated >= ?
+         ORDER BY updated DESC LIMIT ${CHAT_LIMIT}`, since),
+    all(`SELECT m.chat_id, m.ts, m.role, m.text, m.source FROM messages m
+         JOIN (SELECT id FROM chats WHERE updated >= ? ORDER BY updated DESC LIMIT ${CHAT_LIMIT}) c ON c.id = m.chat_id
+         ORDER BY m.ts`, since),
+  ]);
+  const byChat = new Map(chats.map((c) => [c.id, { ...c, messages: [] }]));
+  for (const m of messages) byChat.get(m.chat_id)?.messages.push(m);
+  return { days, since, totals, chatTotals, sources, perDay, refs, countries, devices, langs, sections, clicks, chats: [...byChat.values()] };
+}
+
+// ---------- Página ----------
+
+const fmtDate = (ts) =>
+  new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(ts);
+const fmtDay = (day) =>
+  new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(`${day}T00:00:00Z`));
+const fmtSecs = (s) => (!s ? "—" : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60 ? `${s % 60} s` : ""}`.trim());
+const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0);
+
+let regions;
+const country = (code) => {
+  if (!code) return "Desconocido";
+  try { regions ??= new Intl.DisplayNames(["es"], { type: "region" }); return regions.of(code) || code; }
+  catch { return code; }
+};
+const LANGS = { es: "Español", en: "Inglés" };
+const DEVICE_LABEL = { "móvil": "Móvil", tablet: "Tablet", ordenador: "Ordenador", "": "Desconocido" };
+
+function bars(rows, total, label = (k) => k) {
+  if (!rows.length) return `<p class="empty">Sin datos todavía.</p>`;
+  return `<ul class="bars">${rows.map((r) => `
+    <li><span class="bars__k">${esc(label(r.k))}</span><span class="bars__n">${r.n}<small>${pct(r.n, total)}%</small></span>
+    <span class="bars__track"><span style="width:${Math.max(pct(r.n, total), 2)}%"></span></span></li>`).join("")}</ul>`;
+}
+
+function daily(perDay, days) {
+  const counts = new Map(perDay.map((r) => [r.k, r.n]));
+  const n = Math.min(days, 90); // más de 90 barras no se leen
+  const list = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const day = madridDay(Date.now() - i * 86400000);
+    list.push({ day, n: counts.get(day) || 0 });
+  }
+  const max = Math.max(1, ...list.map((d) => d.n));
+  return `<div class="chart" role="img" aria-label="Visitas por día">${list.map((d) =>
+    `<span title="${esc(fmtDay(d.day))}: ${d.n} ${d.n === 1 ? "visita" : "visitas"}" style="height:${Math.max((d.n / max) * 100, d.n ? 4 : 1)}%"></span>`).join("")}</div>
+    <div class="chart__axis"><span>${esc(fmtDay(list[0].day))}</span><span>Hoy</span></div>`;
+}
+
+function chatItem(c) {
+  const first = c.messages.find((m) => m.role === "user")?.text || "(sin preguntas)";
+  const ai = c.messages.some((m) => m.source === "ai");
+  const meta = [country(c.country), DEVICE_LABEL[c.device] ?? c.device, LANGS[c.lang] ?? c.lang].filter(Boolean).join(" · ");
+  return `<details class="conv">
+    <summary>
+      <span class="conv__q">${esc(first.length > 110 ? `${first.slice(0, 110)}…` : first)}</span>
+      <span class="conv__meta">${esc(fmtDate(c.updated))} · ${c.turns} ${c.turns === 1 ? "pregunta" : "preguntas"} · ${esc(meta)}${ai ? ' · <b class="tag">IA</b>' : ""}</span>
+    </summary>
+    <ol class="msgs">${c.messages.map((m) => `
+      <li class="msg msg--${m.role === "user" ? "user" : "bot"}">
+        <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "ai" ? "Respuesta IA" : "Respuesta preparada"}</span>
+        <p>${esc(m.text)}</p>
+      </li>`).join("")}</ol>
+  </details>`;
+}
+
+function page(d) {
+  const v = d.totals.visits || 0;
+  const sectionCounts = new Map(d.sections.map((r) => [r.k, r.n]));
+  const answered = (d.sources?.ai || 0) + (d.sources?.local || 0);
+  const kpis = [
+    ["Visitas", v],
+    ["Tiempo medio", fmtSecs(d.totals.avgSecs)],
+    ["Visitas que usan el chat", `${pct(d.chatTotals.visitsWithChat, v)}%`],
+    ["Conversaciones", d.chatTotals.chats],
+    ["Preguntas al chat", d.chatTotals.questions],
+  ];
+  return `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Backoffice · Jose Mesa</title>
+<style>
+:root{--bg:#f3f3f3;--surface:#fff;--text:#141414;--muted:#5c5c64;--line:#e2e2e5;--accent:#c98a12;--soft:#c98a1222;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--surface:#17171a;--text:#f3f3f3;--muted:#a0a0a8;--line:#2a2a2f;--accent:#f2b84b;--soft:#f2b84b22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Geist","Inter",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:28px}
+h1{margin:0;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+h1 svg{width:46px;height:auto}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.88rem}
+nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#141414;font-weight:600}
+nav a.json{border-style:dashed}
+h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi b{display:block;font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}.kpi span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line)}
+.chart span{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-width:2px}
+.chart__axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:6px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.9rem}
+.bars__n small{color:var(--muted);margin-left:8px;font-size:.78rem}
+.bars__track{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars__track span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.empty{color:var(--muted);margin:0}
+.conv{border-top:1px solid var(--line)}.conv:first-of-type{border-top:0}
+.conv summary{cursor:pointer;padding:12px 0;list-style:none;display:grid;gap:2px}
+.conv summary::-webkit-details-marker{display:none}
+.conv summary:hover .conv__q{color:var(--accent)}
+.conv__q{font-weight:550}.conv__meta{color:var(--muted);font-size:.82rem}
+.tag{font-size:.7rem;padding:1px 6px;border-radius:99px;background:var(--soft);color:var(--text)}
+.msgs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.msg--user{justify-self:end;background:var(--soft);border-color:transparent}
+.msg__who{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.82rem;margin-top:24px}
+@media (max-width:640px){nav{margin-left:0}.msg{max-width:92%}}
+</style></head><body><div class="wrap">
+<header>
+  <h1><svg viewBox="-34 0 174 84" aria-hidden="true"><path d="M34 0L106 0L112.1 15L27.9 15Z" fill="var(--accent)"/><path d="M25.5 21L114.5 21L140 84L111 84L92 37L84 37L84 84L56 84L56 37L48 37L29 84L-34 84L-19.4 48L0.6 48L-6.7 66L7.3 66Z" fill="currentColor"/></svg>Backoffice</h1>
+  <nav aria-label="Periodo">${PERIODS.map((p) => `<a href="?dias=${p}"${p === d.days ? ' aria-current="page"' : ""}>${p === 365 ? "1 año" : `${p} días`}</a>`).join("")}
+    <a class="json" href="/admin/datos.json?dias=${d.days}">Descargar JSON</a></nav>
+</header>
+
+<section class="kpis">${kpis.map(([k, val]) => `<div class="card kpi"><b>${esc(val)}</b><span>${esc(k)}</span></div>`).join("")}</section>
+
+<section class="card" style="margin-bottom:12px"><h2>Visitas por día</h2>${daily(d.perDay, d.days)}</section>
+
+<section class="grid">
+  <div class="card"><h2>De dónde llegan</h2>${bars(d.refs, v)}</div>
+  <div class="card"><h2>Hasta dónde bajan</h2>${bars(v ? SECTIONS.map(([k]) => ({ k, n: sectionCounts.get(k) || 0 })) : [], v, (k) => Object.fromEntries(SECTIONS)[k])}</div>
+  <div class="card"><h2>Qué pulsan</h2>${bars(d.clicks, v, (k) => CLICKS[k] || k)}</div>
+</section>
+<section class="grid">
+  <div class="card"><h2>Países</h2>${bars(d.countries, v, country)}</div>
+  <div class="card"><h2>Dispositivo</h2>${bars(d.devices, v, (k) => DEVICE_LABEL[k] ?? k)}</div>
+  <div class="card"><h2>Idioma de la web</h2>${bars(d.langs, v, (k) => LANGS[k] ?? k)}</div>
+</section>
+
+<section class="card">
+  <h2>Conversaciones del chat${answered ? ` <small style="color:var(--muted);font-weight:400">· ${pct(d.sources.ai || 0, answered)}% respondidas por la IA</small>` : ""}</h2>
+  ${d.chats.length ? d.chats.map(chatItem).join("") : `<p class="empty">Todavía nadie ha usado el chat en este periodo.</p>`}
+  ${d.chats.length === CHAT_LIMIT ? `<p class="note">Se muestran las ${CHAT_LIMIT} más recientes. El resto está en el JSON.</p>` : ""}
+</section>
+
+<p class="note">Sin cookies ni IPs: cada visita tiene un identificador aleatorio que solo dura mientras la página está abierta. No se cuentan los robots ni las visitas desde un navegador con <code>?notrack=1</code>. Los datos de más de un año se borran solos.</p>
+</div></body></html>`;
+}
+
+// ---------- Rutas ----------
+
+export async function handleAdmin(request, env, url) {
+  if (request.method !== "GET") return plain("Método no permitido", 405);
+  if (!env.ADMIN_PASSWORD) return plain("Falta configurar la contraseña: npx wrangler secret put ADMIN_PASSWORD", 503);
+  if (!env.DB) return plain("Falta la base de datos D1 (binding DB). Mira chat-worker/README.md.", 503);
+
+  if (!(await authorized(request, env))) {
+    const ip = request.headers.get("CF-Connecting-IP") || "?";
+    if (request.headers.get("Authorization") && failed(ip)) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
+    return plain("Necesitas la contraseña del backoffice.", 401, { "WWW-Authenticate": 'Basic realm="Backoffice", charset="UTF-8"' });
+  }
+
+  const asked = Number(url.searchParams.get("dias"));
+  const days = PERIODS.includes(asked) ? asked : 30;
+  const data = await load(env, days);
+
+  if (url.pathname === "/admin/datos.json") {
+    return new Response(JSON.stringify(data, null, 2), {
+      headers: { ...SECURITY, "Content-Type": "application/json; charset=utf-8",
+        "Content-Disposition": `attachment; filename="backoffice-${madridDay(Date.now())}-${days}dias.json"` },
+    });
+  }
+  if (url.pathname !== "/admin" && url.pathname !== "/admin/") return plain("No encontrado", 404);
+  return new Response(page(data), { headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
+}

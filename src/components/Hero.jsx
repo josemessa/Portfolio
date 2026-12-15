@@ -15,12 +15,12 @@ export default function Hero({ t, cta, season, lang, fx }) {
         </h1>
         <p className="hero__sub">{t.sub}</p>
         <div className="hero__actions">
-          <a href="#experience" className="btn btn--primary">
+          <a href="#experience" className="btn btn--primary" data-track="ver-experiencia">
             {t.primary} <ArrowDown size={16} weight="bold" />
           </a>
-          <a href={`mailto:${contact.email}`} className="btn btn--ghost">{cta}</a>
+          <a href={`mailto:${contact.email}`} className="btn btn--ghost" data-track="email-hero">{cta}</a>
           <span className="hero__social">
-            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="icon-btn">
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="icon-btn" data-track="linkedin-hero">
               <LinkedinLogo size={20} />
             </a>
           </span>

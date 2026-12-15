@@ -177,6 +177,7 @@ export const content = {
       typing: "Escribiendo",
       note: "Respuestas generadas por IA a partir de mi perfil. Para algo importante,",
       noteLink: "escríbeme",
+      privacy: "Las conversaciones se guardan de forma anónima para mejorar las respuestas.",
     },
   },
 
@@ -348,6 +349,7 @@ export const content = {
       typing: "Typing",
       note: "AI-generated answers based on my profile. For anything important,",
       noteLink: "email me",
+      privacy: "Conversations are stored anonymously to improve the answers.",
     },
   },
 };

@@ -1,6 +1,8 @@
 import "@fontsource-variable/geist";
 import "./styles.css";
+import { useEffect } from "react";
 import usePrefs from "./hooks/usePrefs";
+import { startTracking } from "./track";
 import useSeason from "./seasons/useSeason";
 import SeasonFx from "./seasons/SeasonFx";
 import DevThemePicker from "./seasons/DevThemePicker";
@@ -18,6 +20,8 @@ import Contact from "./components/Contact";
 export default function App() {
   const prefs = usePrefs();
   const t = content[prefs.lang];
+  // Estadísticas para el backoffice (solo con Worker configurado): una vez, al cargar.
+  useEffect(() => { startTracking(prefs.lang); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const season = useSeason();
   const deco = season.off ? null : season.theme;
   // Partículas solo en el hero y en contacto (place: dónde va cada lienzo).

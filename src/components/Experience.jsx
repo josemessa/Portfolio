@@ -41,7 +41,7 @@ export default function Experience({ t }) {
             {t.role} <span className="job__at">@ {t.company}</span>
           </h3>
           <p className="job__summary">{t.summary}</p>
-          <a className="link" href="https://zoddak.com" target="_blank" rel="noreferrer">
+          <a className="link" href="https://zoddak.com" target="_blank" rel="noreferrer" data-track="zoddak">
             {t.visit} <ArrowUpRight size={14} weight="bold" />
           </a>
         </div>
@@ -62,7 +62,7 @@ export default function Experience({ t }) {
             <h4>{t.items[key].title}</h4>
             <p>{t.items[key].body}</p>
             {t.items[key].link && (
-              <a className="link cell__link" href={t.items[key].link.href} target="_blank" rel="noreferrer">
+              <a className="link cell__link" href={t.items[key].link.href} target="_blank" rel="noreferrer" data-track={`ejemplo-${key === "sites" ? "webs" : key}`}>
                 {t.items[key].link.label} <ArrowUpRight size={14} weight="bold" />
               </a>
             )}

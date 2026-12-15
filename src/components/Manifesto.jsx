@@ -7,7 +7,7 @@ const marked = (text) =>
 
 export default function Manifesto({ t }) {
   return (
-    <section className="section manifesto" aria-label={t.label}>
+    <section className="section manifesto" id="manifesto" aria-label={t.label}>
       <blockquote className="manifesto__quote">
         <p>
           <Reveal as="span" className="manifesto__lead">{t.lead}</Reveal>{" "}

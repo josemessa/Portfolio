@@ -1,6 +1,6 @@
 # Pendiente
 
-Notas para retomar el trabajo. Última actualización: 14/12/2026.
+Notas para retomar el trabajo. Última actualización: 15/12/2026.
 
 ## Chatbot ("Pregúntame")
 
@@ -13,13 +13,9 @@ Notas para retomar el trabajo. Última actualización: 14/12/2026.
 **Falta:**
 
 1. ~~Responder las preguntas de recruiter~~: hecho el 15/12/2026. Las respuestas están en `chat-worker/perfil.md` y en `src/chat/faq.js`.
-2. **Activar la IA:**
-   1. Pedir la clave de Gemini en AI Studio.
-   2. Comprobar allí qué modelo Flash es gratuito y, si hace falta, cambiar `GEMINI_MODEL` en `chat-worker/wrangler.toml`.
-   3. Ejecutar `wrangler deploy`.
-   4. Poner la dirección del Worker en `VITE_CHAT_API`, dentro de `.env.production.local`.
-3. **Decidir** si se guardan las preguntas que hacen los recruiters (solo el texto, sin datos personales).
-4. **Volver a publicar la web** con `npm run deploy` cuando la IA esté activa. La versión publicada ya tiene el chat, pero solo con las respuestas escritas a mano.
+2. ~~Decidir si se guardan las preguntas~~: hecho el 15/12/2026. Hay un backoffice con visitas y conversaciones (Cloudflare D1, panel en `/admin` del Worker).
+3. **Activar el Worker** (IA + backoffice) siguiendo los 8 pasos de `chat-worker/README.md`: cuenta de Cloudflare, clave de Gemini, base de datos D1, secretos y `wrangler deploy`.
+4. **Volver a publicar la web** con `npm run deploy` después de poner `VITE_CHAT_API` en `.env.production.local`. Hasta entonces la web publicada no registra visitas y el chat usa solo las respuestas escritas a mano.
 
 ## Calendario de temas
 

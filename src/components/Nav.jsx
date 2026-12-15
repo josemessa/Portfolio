@@ -20,16 +20,16 @@ export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
           <a href="#experience" onClick={close}>{t.experience}</a>
           <a href="#projects" onClick={close}>{t.projects}</a>
           <a href="#stack" onClick={close}>{t.stack}</a>
-          <a href={`mailto:${contact.email}`} className="btn btn--primary btn--sm nav__cta" onClick={close}>
+          <a href={`mailto:${contact.email}`} className="btn btn--primary btn--sm nav__cta" onClick={close} data-track="email-nav">
             {t.cta}
           </a>
         </nav>
 
         <div className="nav__tools">
-          <button className="icon-btn icon-btn--text" onClick={toggleLang} aria-label={t.lang} title={t.lang}>
+          <button className="icon-btn icon-btn--text" onClick={toggleLang} aria-label={t.lang} title={t.lang} data-track="idioma">
             {lang === "es" ? "EN" : "ES"}
           </button>
-          <button className="icon-btn" onClick={toggleTheme} aria-label={t.theme} title={t.theme}>
+          <button className="icon-btn" onClick={toggleTheme} aria-label={t.theme} title={t.theme} data-track="modo">
             {theme === "dark" ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}
           </button>
           <button

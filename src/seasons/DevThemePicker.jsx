@@ -56,11 +56,11 @@ export default function DevThemePicker({ t, lang }) {
             <X size={14} />
           </button>
           <p>{t.info}</p>
-          <button type="button" className="dev-picker__try" onClick={() => setPicker(true)}>{t.tryIt}</button>
+          <button type="button" className="dev-picker__try" onClick={() => setPicker(true)} data-track="temas-probar">{t.tryIt}</button>
         </div>
       )}
       {!open && (
-        <button type="button" className="dev-picker__what" onClick={() => setInfo((v) => !v)}
+        <button type="button" className="dev-picker__what" onClick={() => setInfo((v) => !v)} data-track="temas-que-es"
           aria-expanded={info} aria-controls="dev-picker-info">
           <Question size={14} /> {t.what}
         </button>
