@@ -21,7 +21,7 @@ export const FAQ = [
   },
   {
     id: "presentacion",
-    keys: ["quien eres", "presentate", "hablame de ti", "cuentame de ti", "sobre ti", "tu perfil", "resumen", "who are you", "about you", "tell me about yourself", "introduce", "summary"],
+    keys: ["quien eres", "quien es jose", "jose mesa", "who is jose", "presentate", "hablame de ti", "cuentame de ti", "sobre ti", "tu perfil", "resumen", "who are you", "about you", "tell me about yourself", "introduce", "summary"],
     es: "Soy Jose Mesa, full stack developer de Málaga. Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, desde el inicio del desarrollo de la plataforma. Trabajo con PHP, MongoDB, JavaScript e IA, y antes de programar fui cocinero y comerciante.",
     en: "I'm Jose Mesa, a full stack developer from Málaga. For almost three years I've been building Zoddak, a SaaS for real estate agencies, since development of the platform began. I work with PHP, MongoDB, JavaScript and AI, and before coding I was a chef and worked in retail.",
   },
@@ -63,7 +63,7 @@ export const FAQ = [
   },
   {
     id: "frontend",
-    keys: ["frontend", "front end", "javascript", "jquery", "css", "html", "vue", "angular", "typescript"],
+    keys: ["frontend", "front end", "javascript", "jquery", "css", "html"],
     es: "En el trabajo uso sobre todo JavaScript, jQuery, HTML y CSS, Bootstrap y mapas con Leaflet. React es lo que más usé en mi formación y en proyectos propios como EmbarcApp, Azoopta o este mismo portfolio, hecho con React y Vite. Zoddak además es una PWA, así que también se usa en móvil.",
     en: "At work I mainly use JavaScript, jQuery, HTML and CSS, Bootstrap and Leaflet maps. React is what I used most in my training and in my own projects such as EmbarcApp, Azoopta and this portfolio, built with React and Vite. Zoddak is also a PWA, so it's used on mobile too.",
   },
@@ -129,7 +129,7 @@ export const FAQ = [
   },
   {
     id: "proyectos",
-    keys: ["proyectos", "proyecto", "embarcapp", "azoopta", "telegram", "bots", "bot", "side project", "portfolio de proyectos", "projects", "project"],
+    keys: ["proyectos", "proyecto", "embarcapp", "azoopta", "telegram", "bots", "bot", "side project", "portfolio de proyectos", "projects", "project", "your projects"],
     es: "Además de Zoddak hice EmbarcApp, una plataforma donde las navieras publican puestos para alumnos recién titulados; Azoopta, una plataforma nacional de adopción de animales (ya no está en uso); y varios bots de Telegram a medida para automatizar tareas. EmbarcApp y Azoopta los desarrollé con React y Node.js.",
     en: "Besides Zoddak I built EmbarcApp, a platform where shipping companies post jobs for newly graduated students; Azoopta, a nationwide animal adoption platform (no longer running); and several custom Telegram bots to automate tasks. I built EmbarcApp and Azoopta with React and Node.js.",
   },
@@ -147,7 +147,7 @@ export const FAQ = [
   },
   {
     id: "modalidad",
-    keys: ["remoto", "en remoto", "presencial", "hibrido", "teletrabajo", "teletrabajar", "oficina", "remote", "on site", "onsite", "hybrid"],
+    keys: ["remoto", "en remoto", "presencial", "hibrido", "teletrabajo", "teletrabajar", "oficina", "concilia", "remote", "on site", "onsite", "hybrid"],
     es: "Me adapto bien al teletrabajo completo, a un modelo híbrido y también a un puesto presencial, siempre que la oficina no quede demasiado lejos. En casa me concentro especialmente bien y me facilita la conciliación familiar, aunque también disfruto del trabajo en equipo y del trato con los compañeros. Vivo en Mijas Costa (Málaga) y, por motivos familiares, no puedo mudarme a otra ciudad ni a otro país, aunque sí viajar de forma puntual.",
     en: "I'm comfortable with fully remote or hybrid work, and also with an on-site role as long as the office isn't too far away. I focus especially well at home and it helps me balance work and family, but I also enjoy working as part of a team and spending time with colleagues. I live in Mijas Costa (Málaga) and, for family reasons, I can't relocate to another city or country, although I can travel occasionally.",
   },
@@ -159,7 +159,7 @@ export const FAQ = [
   },
   {
     id: "busco",
-    keys: ["que buscas", "que puesto", "tipo de puesto", "que tipo de trabajo", "que sector", "sector", "que te gusta mas", "que prefieres", "frontend o backend", "backend o frontend", "what are you looking for", "what kind of role", "what role", "which industry", "industry", "do you prefer"],
+    keys: ["que buscas", "que puesto", "tipo de puesto", "que tipo de trabajo", "que sector", "sector", "que te gusta mas", "que prefieres", "frontend o backend", "backend o frontend", "preferencia", "preferencias", "tipo de proyecto", "que proyectos te gustan", "proyectos te gustaria", "en que te gustaria trabajar", "what are you looking for", "what kind of role", "what role", "which industry", "industry", "do you prefer", "preference", "preferences", "kind of project", "type of project", "what projects would you like"],
     es: "Lo que más disfruto es el frontend: el diseño de interfaces, los estilos y la experiencia de usuario. Aun así, no descartaría ninguna propuesta por el tipo de desarrollo ni por el sector; me adapto bien a cualquier ámbito.",
     en: "What I enjoy most is frontend work: interface design, styling and user experience. Even so, I wouldn't rule out any offer because of the type of development or the industry; I adapt well to any field.",
   },
@@ -236,6 +236,24 @@ export const FAQ = [
     en: `Yes, I'm Jose's AI version: I answer in first person from what I've shared about my profile. For anything important, better email me at ${EMAIL}. And the site is built with React and Vite, and its colours and decoration change with the date.`,
   },
   {
+    id: "otratecnologia",
+    keys: ["sabes", "conoces", "has trabajado con", "has usado", "manejas", "dominas", "experiencia con", "do you know", "have you used", "have you worked with", "experience with", "familiar with"],
+    es: `Con eso no he trabajado en producción. Mi día a día es PHP con CodeIgniter, MongoDB y JavaScript, y en mi formación y proyectos propios he usado sobre todo React y Node.js. Aprendo rápido por mi cuenta, y si quieres comentarlo con más detalle, escríbeme a ${EMAIL}.`,
+    en: `I haven't worked with that in production. Day to day I use PHP with CodeIgniter, MongoDB and JavaScript, and in my training and own projects I've mostly used React and Node.js. I'm a quick self-learner, and if you'd like to go into more detail, email me at ${EMAIL}.`,
+  },
+  {
+    id: "fueradetema",
+    keys: ["quien es", "quien fue", "rey", "presidente", "capital de", "que tiempo hace", "el tiempo", "futbol", "receta", "chiste", "noticias", "who is", "who was", "president", "king", "weather", "capital of", "joke", "news", "recipe"],
+    es: "No puedo responder a eso: no tiene relación con mi perfil profesional. Aquí solo contesto preguntas sobre mi experiencia, mi stack, mis proyectos, mi formación o cómo trabajo.",
+    en: "I can't answer that: it isn't related to my professional profile. Here I only answer questions about my experience, stack, projects, training or how I work.",
+  },
+  {
+    id: "personal",
+    keys: ["hijos", "hija", "hijo", "pareja", "casado", "soltero", "novia", "novio", "mujer", "marido", "esposa", "cuantos anos tienes", "que edad", "tu edad", "religion", "religioso", "creyente", "politica", "partido", "a quien votas", "votas", "salud", "enfermedad", "embarazo", "orientacion", "kids", "children", "married", "wife", "husband", "girlfriend", "boyfriend", "how old", "your age", "religious", "politics", "vote", "health", "pregnant"],
+    es: "Prefiero no responder a eso: es un tema personal que no tiene que ver con mi perfil profesional. Si quieres, te cuento lo que necesites sobre mi experiencia, mi stack o cómo trabajo.",
+    en: "I'd rather not answer that: it's a personal matter unrelated to my professional profile. I'm happy to tell you anything about my experience, my stack or how I work.",
+  },
+  {
     id: "gracias",
     keys: ["gracias", "genial", "perfecto", "thanks", "thank you", "great", "perfect"],
     es: `¡A ti! Si quieres que hablemos, escríbeme a ${EMAIL}.`,
@@ -245,8 +263,8 @@ export const FAQ = [
 
 // Cuando nada encaja.
 export const FALLBACK = {
-  es: `Eso no lo tengo aquí, pero te lo cuento encantado si me escribes a ${EMAIL}. Mientras, puedes preguntarme por mi experiencia en Zoddak, mi stack o mis proyectos.`,
-  en: `I don't have that here, but I'm happy to tell you if you email me at ${EMAIL}. Meanwhile, ask me about my experience at Zoddak, my stack or my projects.`,
+  es: `No puedo responder a eso: aquí solo contesto preguntas sobre mi perfil profesional, como mi experiencia, mi stack, mis proyectos, mi formación o cómo trabajo. Si es algo de mi perfil que no he contado aquí, escríbeme a ${EMAIL} y te respondo.`,
+  en: `I can't answer that: here I only answer questions about my professional profile, such as my experience, stack, projects, training or how I work. If it's something about my profile that I haven't covered here, email me at ${EMAIL} and I'll get back to you.`,
 };
 
 // Minúsculas, sin tildes ni signos, con un espacio a cada lado (para claves como " ia").
@@ -258,8 +276,14 @@ export function localAnswer(question, lang) {
   const q = norm(question);
   let best = null, bestScore = 0;
   FAQ.forEach((item, i) => {
-    let score = KEYS[i].reduce((sum, k) => (q.includes(k) ? sum + 1 + k.length / 10 : sum), 0);
-    if (item.id === "saludo") score *= 0.5; // el saludo solo gana si no hay nada más
+    // Claves presentes, sin contar dos veces la misma palabra ("proyecto" dentro de "proyectos").
+    const hits = KEYS[i].filter((k) => q.includes(k));
+    const unique = hits.filter((k) => !hits.some((o) => o !== k && o.includes(k)));
+    let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
+    if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
+    if (item.id === "personal" && /experien/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
+    if (item.id === "fueradetema" && /jose|mesa|zoddak/.test(q)) score = 0; // "¿quién es Jose?" sí es sobre mí
+    if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
   });
   return best ? best[lang] : FALLBACK[lang];
