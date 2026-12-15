@@ -30,7 +30,7 @@ export const content = {
     },
     about: {
       title: "Sobre mí",
-      p1: "Antes de escribir código fui cocinero y comerciante. No lo veo como un desvío: es justo lo que me ha convertido en el desarrollador que soy.",
+      p1: "Antes de escribir código fui cocinero y comerciante, aunque la programación me venía rondando desde hace mucho: de adolescente, hacia 2005, ya montaba mis primeras webs con WordPress. En 2020 empecé a aprender por mi cuenta y en 2023 di el paso de formarme en serio. Mi etapa anterior no la veo como un desvío: es justo lo que me ha convertido en el desarrollador que soy.",
       p2: "La cocina me apasiona por su creatividad y por el cuidado de cada detalle. Del comercio me encantaba el trato directo con el cliente, algo que encaja de lleno con mi forma de ser. Hoy llevo esos mismos valores al desarrollo: soluciones creativas, atención al detalle y la mirada siempre puesta en la persona que va a usar lo que construyo.",
       p3: "Soy de Málaga, vivo en Mijas Costa y, fuera del trabajo, me encontrarás entrenando crossfit, con un mando en las manos o enganchado a una novela negra.",
       file: {
@@ -73,8 +73,8 @@ export const content = {
           body: "Gestión de contactos, leads y agenda, y un MLS para que las agencias compartan inmuebles entre ellas.",
         },
         portals: {
-          title: "Portales inmobiliarios",
-          body: "Integración con portales como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.",
+          title: "Portales y webs de agencias",
+          body: "Feeds y APIs con Idealista e Immowelt, un buscador que agrupa anuncios de varias fuentes sin duplicados y un plugin de WordPress para la web de cada agencia.",
         },
         payments: {
           title: "Pagos y suscripciones",
@@ -86,7 +86,7 @@ export const content = {
         },
         more: {
           title: "Y también",
-          tags: ["API del Catastro", "Google Maps y Places", "Google Translate", "reCAPTCHA", "Geocodificación con OpenStreetMap", "Plugin de WordPress", "Correo por IMAP", "PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
+          tags: ["API del Catastro", "Google Maps y Places", "Google Translate", "reCAPTCHA", "Geocodificación con OpenStreetMap", "Correo por IMAP", "PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
         },
       },
     },
@@ -175,7 +175,7 @@ export const content = {
     },
     about: {
       title: "About me",
-      p1: "Before writing code I was a chef and worked in retail. I don't see it as a detour: it's exactly what made me the developer I am.",
+      p1: "Before writing code I was a chef and worked in retail, although programming had been on my mind for a long time: as a teenager, around 2005, I was already building my first websites with WordPress. In 2020 I started teaching myself, and in 2023 I took the step of training properly. I don't see my earlier career as a detour: it's exactly what made me the developer I am.",
       p2: "I love cooking for its creativity and its care for every detail. In retail I loved dealing directly with customers, something that fits my personality perfectly. Today I bring those same values to development: creative solutions, attention to detail and a constant focus on the people who will use what I build.",
       p3: "I'm from Málaga, I live in Mijas Costa and, outside work, you'll find me doing CrossFit, holding a controller or hooked on a crime novel.",
       file: {
@@ -218,8 +218,8 @@ export const content = {
           body: "Contacts, leads and calendar management, plus an MLS so agencies can share listings with each other.",
         },
         portals: {
-          title: "Property portals",
-          body: "Integration with portals such as Idealista and Immowelt through feeds and APIs, plus a search engine that aggregates listings from several sources and flags duplicates.",
+          title: "Portals and agency websites",
+          body: "Feeds and APIs with Idealista and Immowelt, a search engine that merges listings from several sources without duplicates, and a WordPress plugin for each agency's website.",
         },
         payments: {
           title: "Payments and plans",
@@ -231,7 +231,7 @@ export const content = {
         },
         more: {
           title: "Also",
-          tags: ["Spanish Cadastre API", "Google Maps & Places", "Google Translate", "reCAPTCHA", "OpenStreetMap geocoding", "WordPress plugin", "IMAP email", "PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
+          tags: ["Spanish Cadastre API", "Google Maps & Places", "Google Translate", "reCAPTCHA", "OpenStreetMap geocoding", "IMAP email", "PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
         },
       },
     },

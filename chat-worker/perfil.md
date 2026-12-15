@@ -20,9 +20,10 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
   - Migración de CodeIgniter 3 a CodeIgniter 4 con una capa de compatibilidad, sin parar el servicio.
   - CRM (contactos, leads y agenda) y un MLS para que las agencias compartan inmuebles entre ellas.
   - Integración con portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.
+  - Plugin de WordPress (Zoddak New Developments Connector) que conecta la web de cada agencia con la API de Zoddak: listado de promociones, ficha de cada inmueble, buscador con filtros, formulario de contacto y diseño personalizable.
   - Pagos y suscripciones: planes por mercado con Stripe y una API de precios que alimenta la web pública.
   - Email, newsletters y PDF: campañas, emails transaccionales con Postmark y generación de propuestas y valoraciones en PDF.
-  - Otras integraciones: API del Catastro (búsqueda por referencia catastral, callejero y cartografía), Google Maps, Places, Translate y reCAPTCHA, geocodificación con OpenStreetMap, sincronización de correo por IMAP y un plugin de WordPress para que las agencias muestren sus inmuebles en su web.
+  - Otras integraciones: API del Catastro (búsqueda por referencia catastral, callejero y cartografía), Google Maps, Places, Translate y reCAPTCHA, geocodificación con OpenStreetMap y sincronización de correo por IMAP.
   - También: PWA, mapas con Leaflet, i18n español / inglés, tests con PHPUnit, microsites para agentes y una plataforma de formación.
 
 ## Equipo en Zoddak

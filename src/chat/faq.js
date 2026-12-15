@@ -159,9 +159,9 @@ export const FAQ = [
   },
   {
     id: "trayectoria",
-    keys: ["cocinero", "cocinar", "cocina", "comerciante", "antes de programar", "cambio de carrera", "trayectoria", "como empezaste", "por que programador", "chef", "cook", "cooking", "career change", "background", "how did you start"],
-    es: "Antes de programar fui cocinero y comerciante. La cocina me apasiona por su creatividad y el cuidado de cada detalle, y del comercio me encantaba el trato directo con el cliente, algo que va con mi forma de ser. Esos mismos valores son los que hoy llevo al desarrollo.",
-    en: "Before coding I was a chef and worked in retail. I love cooking for its creativity and care for detail, and in retail I loved dealing directly with customers, which suits my personality. Those same values are what I bring to development today.",
+    keys: ["cocinero", "cocinar", "cocina", "comerciante", "antes de programar", "cambio de carrera", "trayectoria", "como empezaste", "por que programador", "chef", "cook", "cooking", "career change", "background", "how did you start", "autodidacta", "self taught", "self-taught", "empezaste a programar", "primeras webs", "inicios"],
+    es: "Antes de dedicarme a programar fui cocinero y comerciante, aunque la programación venía de lejos: de adolescente, hacia 2005, ya hacía mis primeras webs con WordPress, en 2020 empecé a aprender por mi cuenta y en 2023 decidí formarme en serio. La cocina me apasiona por su creatividad y el cuidado de cada detalle, y del comercio me encantaba el trato directo con el cliente, algo que va con mi forma de ser. Esos mismos valores son los que hoy llevo al desarrollo.",
+    en: "Before coding professionally I was a chef and worked in retail, although programming goes back a long way for me: as a teenager, around 2005, I was already building my first websites with WordPress, in 2020 I started teaching myself, and in 2023 I decided to train properly. I love cooking for its creativity and care for detail, and in retail I loved dealing directly with customers, which suits my personality. Those same values are what I bring to development today.",
   },
   {
     id: "ubicacion",
