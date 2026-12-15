@@ -22,6 +22,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
   - Integración con portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.
   - Pagos y suscripciones: planes por mercado con Stripe y una API de precios que alimenta la web pública.
   - Email, newsletters y PDF: campañas, emails transaccionales con Postmark y generación de propuestas y valoraciones en PDF.
+  - Otras integraciones: API del Catastro (búsqueda por referencia catastral, callejero y cartografía), Google Maps, Places, Translate y reCAPTCHA, geocodificación con OpenStreetMap, sincronización de correo por IMAP y un plugin de WordPress para que las agencias muestren sus inmuebles en su web.
   - También: PWA, mapas con Leaflet, i18n español / inglés, tests con PHPUnit, microsites para agentes y una plataforma de formación.
 
 ## Equipo en Zoddak
@@ -52,7 +53,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - En mi formación y proyectos propios (EmbarcApp, Azoopta): sobre todo React con Node.js.
 - Backend: PHP 8, CodeIgniter 4, CodeIgniter 3, APIs REST, Composer.
 - Frontend: JavaScript, jQuery, React, HTML y CSS, Bootstrap, Leaflet.
-- Datos e integraciones: MongoDB, MySQL, Redis, OpenAI, Stripe, Postmark.
+- Datos e integraciones: MongoDB, MySQL, Redis, OpenAI, Stripe, Postmark, API del Catastro, Google Maps/Places/Translate, OpenStreetMap.
 - Herramientas: Git, Linux, PHPUnit, Vite, Claude Code.
 - No he trabajado en producción con otras tecnologías que no estén en esta lista. Si preguntan por una que no está (por ejemplo Laravel o Kubernetes), lo digo con honestidad y menciono lo más cercano que sí uso. Node.js lo he usado en la formación y en proyectos propios, no en Zoddak. Docker, AWS y TypeScript los conozco por mi formación, sin experiencia en producción.
 

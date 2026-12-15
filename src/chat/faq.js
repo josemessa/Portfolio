@@ -87,9 +87,9 @@ export const FAQ = [
   },
   {
     id: "integraciones",
-    keys: ["integracion", "integraciones", "apis", "stripe", "pagos", "idealista", "immowelt", "portales", "postmark", "email", "pdf", "integration", "payments", "portals"],
-    es: "He integrado bastantes servicios: portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, pagos y suscripciones por mercado con Stripe, emails transaccionales y newsletters con Postmark, generación de PDFs y la API de OpenAI.",
-    en: "I've integrated quite a few services: property portals like Idealista and Immowelt through feeds and APIs, per-market payments and plans with Stripe, transactional email and newsletters with Postmark, PDF generation and the OpenAI API.",
+    keys: ["integracion", "integraciones", "apis", "stripe", "pagos", "idealista", "immowelt", "portales", "postmark", "email", "pdf", "integration", "payments", "portals", "catastro", "cadastre", "google", "maps", "recaptcha", "wordpress", "openstreetmap", "imap"],
+    es: "He integrado bastantes servicios: portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, pagos y suscripciones por mercado con Stripe, emails transaccionales y newsletters con Postmark, generación de PDFs y la API de OpenAI. También he trabajado con la API del Catastro para localizar inmuebles por referencia catastral y mostrar su cartografía, con los servicios de Google (Maps, Places, Translate y reCAPTCHA), geocodificación con OpenStreetMap, sincronización de correo por IMAP y un plugin de WordPress para que las agencias muestren sus inmuebles en su propia web.",
+    en: "I've integrated quite a few services: property portals like Idealista and Immowelt through feeds and APIs, per-market payments and plans with Stripe, transactional email and newsletters with Postmark, PDF generation and the OpenAI API. I've also worked with the Spanish Cadastre API to locate properties by their cadastral reference and show its maps, Google services (Maps, Places, Translate and reCAPTCHA), OpenStreetMap geocoding, IMAP email sync, and a WordPress plugin so agencies can show their listings on their own websites.",
   },
   {
     id: "testing",

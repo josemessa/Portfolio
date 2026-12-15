@@ -86,7 +86,7 @@ export const content = {
         },
         more: {
           title: "Y también",
-          tags: ["PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
+          tags: ["API del Catastro", "Google Maps y Places", "Google Translate", "reCAPTCHA", "Geocodificación con OpenStreetMap", "Plugin de WordPress", "Correo por IMAP", "PWA", "Mapas con Leaflet", "i18n español / inglés", "Tests con PHPUnit", "Microsites para agentes", "Plataforma de formación"],
         },
       },
     },
@@ -231,7 +231,7 @@ export const content = {
         },
         more: {
           title: "Also",
-          tags: ["PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
+          tags: ["Spanish Cadastre API", "Google Maps & Places", "Google Translate", "reCAPTCHA", "OpenStreetMap geocoding", "WordPress plugin", "IMAP email", "PWA", "Leaflet maps", "Spanish / English i18n", "PHPUnit tests", "Agent microsites", "Training platform"],
         },
       },
     },
