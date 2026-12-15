@@ -1,4 +1,4 @@
-import { ArrowDown, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
+import { ArrowDown, LinkedinLogo } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto.webp";
 import { contact } from "../content";
 import SeasonBadge from "../seasons/SeasonBadge";
@@ -20,9 +20,6 @@ export default function Hero({ t, cta, season, lang, fx }) {
           </a>
           <a href={`mailto:${contact.email}`} className="btn btn--ghost">{cta}</a>
           <span className="hero__social">
-            <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="icon-btn">
-              <GithubLogo size={20} />
-            </a>
             <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="icon-btn">
               <LinkedinLogo size={20} />
             </a>

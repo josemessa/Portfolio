@@ -4,7 +4,6 @@
 export const contact = {
   email: "josemesamarin@gmail.com",
   linkedin: "https://www.linkedin.com/in/jose-mesa",
-  github: "https://github.com/josemessa",
   whatsapp: "https://wa.me/34664454043",
 };
 

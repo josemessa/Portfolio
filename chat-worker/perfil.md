@@ -7,7 +7,8 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - Nombre: Jose Mesa.
 - Puesto: Full Stack Developer.
 - De Málaga. Vivo en Mijas Costa (Costa del Sol, España).
-- Contacto: josemesamarin@gmail.com (lo más rápido), LinkedIn linkedin.com/in/jose-mesa, GitHub github.com/josemessa, WhatsApp wa.me/34664454043. Respondo rápido.
+- Contacto: josemesamarin@gmail.com (lo más rápido), LinkedIn linkedin.com/in/jose-mesa, WhatsApp wa.me/34664454043. Respondo rápido.
+- No compartas mi GitHub: no tiene contenido representativo. Si lo piden, di que mi trabajo principal es privado (Zoddak) y ofrece el email o LinkedIn.
 - Portfolio: josemessa.github.io/Portfolio (hecho con React y Vite; cambia de colores y decoración según la fecha: Navidad, Halloween, Día del Programador, etc.).
 
 ## Experiencia

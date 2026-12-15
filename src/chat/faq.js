@@ -10,7 +10,7 @@ import { contact } from "../content.js";
 const EMAIL = contact.email;
 // Enlaces sin "https://" para que se lean mejor (el chat los convierte en enlaces igualmente).
 const short = (url) => url.replace(/^https?:\/\/(www\.)?/, "");
-const LINKEDIN = short(contact.linkedin), GITHUB = short(contact.github), WHATSAPP = short(contact.whatsapp);
+const LINKEDIN = short(contact.linkedin), WHATSAPP = short(contact.whatsapp);
 
 export const FAQ = [
   {
@@ -96,6 +96,12 @@ export const FAQ = [
     keys: ["crm", "mls", "leads", "contactos", "agenda", "calendario", "compartir inmuebles", "asociaciones", "multiple listing", "contacts", "calendar", "share listings"],
     es: "En Zoddak desarrollé el CRM y el MLS. El CRM gestiona contactos y leads, que se asignan a cada agente, con importación y exportación, documentos, historial de actividad y una agenda con calendario y tablero de eventos. El MLS permite a las agencias compartir inmuebles entre ellas, incluidos los MLS de asociaciones inmobiliarias con sus propias normas, y tiene permisos de comercialización, control de qué agencias ven tus inmuebles y búsquedas guardadas con sus coincidencias.",
     en: "At Zoddak I built the CRM and the MLS. The CRM handles contacts and leads, assigned to each agent, with import and export, documents, activity history and a diary with a calendar and an events board. The MLS lets agencies share listings with each other, including real estate association MLSs with their own rules, and it has selling permissions, control over which agencies see your listings, and saved searches with their matches.",
+  },
+  {
+    id: "codigo",
+    keys: ["github", "gitlab", "repositorio", "repositorios", "tu codigo", "ver codigo", "codigo fuente", "repo", "repos", "source code", "your code", "repository", "repositories"],
+    es: `Casi todo mi trabajo está en Zoddak, y su código es privado, así que no lo tengo publicado. Si quieres, te enseño cómo trabajo en una llamada o te cuento en detalle cualquiera de los proyectos. Puedes escribirme a ${EMAIL}.`,
+    en: `Almost all my work is at Zoddak, and its code is private, so it isn't published. If you like, I can show you how I work on a call or walk you through any of the projects in detail. You can email me at ${EMAIL}.`,
   },
   {
     id: "valorador",
@@ -273,9 +279,9 @@ export const FAQ = [
   },
   {
     id: "contacto",
-    keys: ["contacto", "contactar", "email", "correo", "linkedin", "github", "whatsapp", "telefono", "cv", "curriculum", "contact", "reach you", "phone", "resume"],
-    es: `Lo más rápido es el email: ${EMAIL}. También estoy en LinkedIn (${LINKEDIN}), GitHub (${GITHUB}) y WhatsApp (${WHATSAPP}). Respondo rápido.`,
-    en: `Email is the quickest: ${EMAIL}. I'm also on LinkedIn (${LINKEDIN}), GitHub (${GITHUB}) and WhatsApp (${WHATSAPP}). I reply fast.`,
+    keys: ["contacto", "contactar", "email", "correo", "linkedin", "whatsapp", "telefono", "cv", "curriculum", "contact", "reach you", "phone", "resume"],
+    es: `Lo más rápido es el email: ${EMAIL}. También estoy en LinkedIn (${LINKEDIN}) y WhatsApp (${WHATSAPP}). Respondo rápido.`,
+    en: `Email is the quickest: ${EMAIL}. I'm also on LinkedIn (${LINKEDIN}) and WhatsApp (${WHATSAPP}). I reply fast.`,
   },
   {
     id: "aficiones",

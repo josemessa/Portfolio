@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Check, GithubLogo, LinkedinLogo, WhatsappLogo } from "@phosphor-icons/react";
+import { Copy, Check, LinkedinLogo, WhatsappLogo } from "@phosphor-icons/react";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
 import { contact } from "../content";
@@ -32,7 +32,6 @@ export default function Contact({ t, footer, fx }) {
         </Reveal>
         <Reveal delay={200} className="contact__social">
           <a href={contact.linkedin} target="_blank" rel="noreferrer"><LinkedinLogo size={20} /> LinkedIn</a>
-          <a href={contact.github} target="_blank" rel="noreferrer"><GithubLogo size={20} /> GitHub</a>
           <a href={contact.whatsapp} target="_blank" rel="noreferrer"><WhatsappLogo size={20} /> WhatsApp</a>
         </Reveal>
       </section>
