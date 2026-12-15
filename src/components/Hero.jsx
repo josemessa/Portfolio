@@ -31,7 +31,7 @@ export default function Hero({ t, cta, season, lang, fx }) {
       </div>
 
       <figure className="hero__media">
-        <img src={photo} alt={t.photoAlt} width="1086" height="1448" />
+        <img src={photo} alt={t.photoAlt} width="746" height="900" />
       </figure>
     </section>
   );
