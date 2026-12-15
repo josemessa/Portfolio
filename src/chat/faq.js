@@ -309,7 +309,7 @@ export const FAQ = [
   },
   {
     id: "relaciones",
-    keys: ["relaciones", "relacion con", "companeros", "trabajo en equipo", "trabajar en equipo", "en equipo", "relaciones sociales", "te llevas", "llevarte", "ambiente", "clima laboral", "buen rollo", "trato con", "social", "sociales", "relationship", "relationships", "get along", "atmosphere", "work environment", "colleagues", "teamwork", "team player"],
+    keys: ["relaciones", "relacion con", "companeros", "trabajo en equipo", "trabajar en equipo", "trabajas en equipo", "en equipo", "relaciones sociales", "te llevas", "llevarte", "ambiente", "clima laboral", "buen rollo", "trato con", "social", "sociales", "relationship", "relationships", "get along", "atmosphere", "work environment", "colleagues", "teamwork", "team player"],
     es: "La relación con el equipo es muy cercana. Al ser pocos, estoy en contacto directo con todos a diario, tanto con el otro desarrollador y el responsable de IT como con las personas que gestionan los datos. Soy una persona sociable y me gusta relacionarme con los compañeros, así que ese trato diario es algo que valoro mucho.",
     en: "My relationship with the team is very close. Since we're a small group, I'm in direct contact with everyone every day, from the other developer and the IT lead to the people who manage the data. I'm a sociable person and I enjoy spending time with colleagues, so that daily contact is something I really value.",
   },
@@ -357,7 +357,7 @@ export const FAQ = [
   },
   {
     id: "otratecnologia",
-    keys: ["sabes", "conoces", "has trabajado con", "has usado", "manejas", "dominas", "experiencia con", "do you know", "have you used", "have you worked with", "experience with", "familiar with"],
+    keys: ["sabes", "conoces", "has trabajado con", "trabajas con", "usas", "utilizas", "has usado", "manejas", "dominas", "experiencia con", "do you use", "do you work with", "do you know", "have you used", "have you worked with", "experience with", "familiar with"],
     es: `Con eso no he trabajado en producción. Mi día a día es PHP con CodeIgniter, MongoDB y JavaScript, y en mi formación y proyectos propios he usado sobre todo React y Node.js. Aprendo rápido por mi cuenta, y si quieres comentarlo con más detalle, escríbeme a ${EMAIL}.`,
     en: `I haven't worked with that in production. Day to day I use PHP with CodeIgniter, MongoDB and JavaScript, and in my training and own projects I've mostly used React and Node.js. I'm a quick self-learner, and if you'd like to go into more detail, email me at ${EMAIL}.`,
   },
@@ -376,6 +376,36 @@ export const FAQ = [
       "I've heard worse in a kitchen on a Saturday at ten at night, and I'm still standing. If you really want to test me, ask me about the valuation tool or the newsletter system.",
       "Feedback noted, although I'm struggling to find the constructive part this time. Shall we try a question about my experience? I promise to rise to the occasion.",
       "I can see you're testing me. Fair enough: I review code the same way before it goes to production. Test passed, so shall we talk about what I can actually do?",
+    ],
+  },
+  {
+    // Bromas con la madre: se sale con humor en lugar de tratarlo como pregunta personal.
+    id: "madre",
+    keys: ["tu madre", "tu mama", "tu vieja", "your mom", "your mother", "yo mama", "your mama"],
+    es: [
+      "A mi madre la dejamos fuera de esto, que bastante tiene con aguantarme. Yo, en cambio, encantado de hablar de mi trabajo.",
+      "Se lo diré a mi madre, seguro que le hace gracia. Mientras tanto, ¿te cuento algo de lo que hago en Zoddak?",
+    ],
+    en: [
+      "Let's leave my mother out of this; she has enough on her plate putting up with me. I, on the other hand, am happy to talk about my work.",
+      "I'll pass that on to my mother, I'm sure she'll find it funny. Meanwhile, shall I tell you about what I do at Zoddak?",
+    ],
+  },
+  {
+    // Preguntas de broma o para ver si se sale del guion: una ocurrencia y de vuelta al perfil.
+    id: "broma",
+    keys: ["huelen", "huele", "apestas", "pies", "pedo", "pedos", "feo", "fea", "gordo", "gorda", "calvo", "sexy", "ligar", "ligas", "me gustas", "te quiero", "casate conmigo", "un beso", "eres guapo", "borracho", "smell", "smells", "stink", "stinky", "feet", "fart", "ugly", "fat", "bald", "marry me", "kiss me", "i love you", "date me", "drunk"],
+    es: [
+      "Esa no venía en el temario de la entrevista. Te doy un punto por la creatividad, pero lo mío son PHP, JavaScript y la IA, y ahí sí te puedo sorprender.",
+      "Me la apunto como pregunta trampa y la paso con comodín. ¿Qué tal si me preguntas por mi experiencia? En lo profesional sí tengo respuesta para todo.",
+      "Si querías ver si me salgo del guion, siento decepcionarte: soy más disciplinado que un commit con tests. ¿Hablamos de mi trabajo?",
+      "Buena pregunta para romper el hielo. Ahora que ya está roto, ¿te cuento qué he construido en Zoddak?",
+    ],
+    en: [
+      "That one wasn't on the interview syllabus. Points for creativity, but my thing is PHP, JavaScript and AI, and that's where I can surprise you.",
+      "I'll treat that as a trick question and use a lifeline. How about asking me about my experience? Professionally, I do have an answer for everything.",
+      "If you wanted to see whether I'd go off script, sorry to disappoint: I'm more disciplined than a commit with tests. Shall we talk about my work?",
+      "Good icebreaker. Now that the ice is broken, shall I tell you what I've built at Zoddak?",
     ],
   },
   {
@@ -418,15 +448,16 @@ export function localAnswer(question, lang) {
   FAQ.forEach((item, i) => {
     // Claves presentes, sin contar dos veces la misma palabra ("proyecto" dentro de "proyectos").
     // Las claves personales y fuera de tema cuentan solo como palabra completa ("salud" no en "saludos").
-    const strict = item.id === "personal" || item.id === "fueradetema" || item.id === "provocacion";
+    const strict = ["personal", "fueradetema", "provocacion", "broma", "madre"].includes(item.id);
     const hits = KEYS[i].filter((k) => q.includes(strict ? ` ${k} ` : k));
     const unique = hits.filter((k) => !hits.some((o) => o !== k && o.includes(k)));
     let score = unique.reduce((sum, k) => sum + 1 + k.length / 10, 0);
     if (item.id === "saludo" || item.id === "otratecnologia") score *= 0.5; // solo ganan si no hay nada más concreto
     if (item.id === "personal") score *= 3; // lo personal siempre gana: no se responde
-    if (item.id === "provocacion") score *= 4; // un insulto manda sobre el resto de la frase
+    if (["provocacion", "broma", "madre"].includes(item.id)) score *= 4; // una salida de tono manda sobre el resto de la frase
     if (item.id === "personal" && /experien|concilia/.test(q)) score = 0; // "¿cuántos años tienes de experiencia?"
     if (item.id === "otratecnologia" && !TECH.test(q)) score = 0; // solo si se nombra una tecnología
+    if (item.id === "madre" && / (a que se dedica|como se llama|que opina|donde vive|en que trabaja|what does|what is her) /.test(q)) score = 0; // pregunta seria: va a "personal"
     if (item.id === "fueradetema" && /jose|mesa|zoddak/.test(q)) score = 0; // "¿quién es Jose?" sí es sobre mí
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
