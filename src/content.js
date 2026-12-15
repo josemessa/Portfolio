@@ -132,8 +132,8 @@ export const content = {
     },
     footer: "Hecho con React y Vite.",
     chat: {
-      open: "Pregúntame",
-      openLabel: "Abrir el chat con mi versión IA",
+      open: "Habla con mi yo digital",
+      openLabel: "Hablar con mi yo digital (versión IA)",
       title: "Jose Mesa",
       subtitle: "Versión IA · responde al momento",
       greeting: "¡Hola! Soy la versión IA de Jose. Pregúntame lo que quieras sobre mi experiencia, mi stack o mis proyectos y te respondo como lo haría yo.",
@@ -272,8 +272,8 @@ export const content = {
     },
     footer: "Built with React and Vite.",
     chat: {
-      open: "Ask me",
-      openLabel: "Open the chat with my AI version",
+      open: "Chat with my digital self",
+      openLabel: "Chat with my digital self (AI version)",
       title: "Jose Mesa",
       subtitle: "AI version · replies instantly",
       greeting: "Hi! I'm Jose's AI version. Ask me anything about my experience, my stack or my projects and I'll answer the way I would.",

@@ -589,7 +589,9 @@ button.season-badge__main[aria-expanded="true"] .season-badge__more { color: var
 
 /* Móvil: la ventana sube desde abajo a todo el ancho. */
 @media (max-width: 640px) {
-  .chat-launch { padding: .75rem 1rem .75rem .85rem; font-size: .9rem; }
+  /* En móvil solo el icono: el texto sigue disponible para lectores de pantalla (aria-label). */
+  .chat-launch { padding: .9rem; }
+  .chat-launch span { display: none; }
   .chat {
     left: 0; right: 0; bottom: 0; width: 100%; height: min(88dvh, 640px);
     border-radius: var(--radius) var(--radius) 0 0; border-bottom: 0; transform-origin: bottom center;
