@@ -30,9 +30,9 @@ export const content = {
     },
     about: {
       title: "Sobre mí",
-      p1: "Soy de Málaga y vivo en Mijas Costa. Antes de programar fui cocinero y comerciante, y de esos años me traje dos cosas: trabajar bajo presión sin perder el orden y entender lo que necesita la persona que tengo delante.",
-      p2: "Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web. Me gusta el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real.",
-      p3: "Fuera del trabajo, videojuegos y novela negra.",
+      p1: "Antes de escribir código fui cocinero y comerciante. No lo veo como un desvío: es justo lo que me ha convertido en el desarrollador que soy.",
+      p2: "La cocina me apasiona por su creatividad y por el cuidado de cada detalle. Del comercio me encantaba el trato directo con el cliente, algo que encaja de lleno con mi forma de ser. Hoy llevo esos mismos valores al desarrollo: soluciones creativas, atención al detalle y la mirada siempre puesta en la persona que va a usar lo que construyo.",
+      p3: "Soy de Málaga, vivo en Mijas Costa y, fuera del trabajo, me pierdo entre videojuegos y novela negra.",
       file: {
         label: "Expediente nº 042",
         name: "Jose Mesa",
@@ -175,9 +175,9 @@ export const content = {
     },
     about: {
       title: "About me",
-      p1: "I'm from Málaga and live in Mijas Costa. Before coding I worked as a chef and in retail, and I kept two things from those years: staying organised under pressure and understanding what the person in front of me actually needs.",
-      p2: "The internet and computers were always my thing, so I moved into web development. I like the spot where logic meets product: code that is well built and also solves something real.",
-      p3: "Outside work: video games and crime novels.",
+      p1: "Before writing code I was a chef and worked in retail. I don't see it as a detour: it's exactly what made me the developer I am.",
+      p2: "I love cooking for its creativity and its care for every detail. In retail I loved dealing directly with customers, something that fits my personality perfectly. Today I bring those same values to development: creative solutions, attention to detail and a constant focus on the people who will use what I build.",
+      p3: "I'm from Málaga, I live in Mijas Costa and, outside work, I get lost in video games and crime novels.",
       file: {
         label: "Case file no. 042",
         name: "Jose Mesa",

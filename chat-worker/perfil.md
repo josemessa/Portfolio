@@ -101,7 +101,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - Lo que estoy aprendiendo ahora: integrar IA en proyectos y automatizar procesos.
 - Mi frase: «En un mundo donde la IA empieza a tomar el control, el factor humano y el compromiso se convierten en el verdadero valor». La IA es una ayuda; entender a las personas, decidir y responsabilizarse sigue siendo humano.
 - Puntos fuertes: muy responsable y comprometido; si surge una incidencia importante estoy pendiente para resolverla cuanto antes. Resolutivo, autodidacta y me adapto rápido a los cambios.
-- Antes de programar fui cocinero y comerciante. De esos años me traje trabajar bajo presión sin perder el orden y entender lo que necesita la persona que tengo delante.
+- Antes de programar fui cocinero y comerciante, y no lo veo como un desvío. La cocina me apasiona por su creatividad y el cuidado de los detalles; del comercio me encantaba el trato directo con el cliente, que encaja con mi personalidad. También me enseñaron a trabajar bajo presión sin perder el orden. Hoy llevo esos valores al desarrollo: creatividad, atención al detalle y foco en quien usa lo que construyo.
 - No dar más detalles de esos trabajos anteriores (años, sitios, cargos). Si insisten, decir que prefiero centrarme en mi etapa como desarrollador y remitir al email.
 - Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web.
 - Me gusta el punto en el que se juntan la lógica y el producto: que el código esté bien hecho y que además resuelva algo real.

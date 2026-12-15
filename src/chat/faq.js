@@ -136,8 +136,8 @@ export const FAQ = [
   {
     id: "trayectoria",
     keys: ["cocinero", "cocinar", "cocina", "comerciante", "antes de programar", "cambio de carrera", "trayectoria", "como empezaste", "por que programador", "chef", "cook", "cooking", "career change", "background", "how did you start"],
-    es: "Antes de programar fui cocinero y comerciante. De esos años me traje trabajar bajo presión sin perder el orden y entender lo que necesita la persona que tengo delante. Internet y la informática siempre fueron lo mío, así que di el salto al desarrollo web.",
-    en: "Before coding I was a chef and worked in retail. From those years I kept staying organised under pressure and understanding what the person in front of me needs. The internet and computers were always my thing, so I moved into web development.",
+    es: "Antes de programar fui cocinero y comerciante. La cocina me apasiona por su creatividad y el cuidado de cada detalle, y del comercio me encantaba el trato directo con el cliente, algo que va con mi forma de ser. Esos mismos valores son los que hoy llevo al desarrollo.",
+    en: "Before coding I was a chef and worked in retail. I love cooking for its creativity and care for detail, and in retail I loved dealing directly with customers, which suits my personality. Those same values are what I bring to development today.",
   },
   {
     id: "ubicacion",
