@@ -70,7 +70,7 @@ export const content = {
         },
         crm: {
           title: "CRM y MLS",
-          body: "Gestión de contactos, leads y agenda, y un MLS para que las agencias compartan inmuebles entre ellas.",
+          body: "Un CRM con contactos y leads asignables a cada agente, importación y exportación, documentos, historial de actividad y agenda con calendario y tablero de eventos. Y un MLS para que las agencias compartan inmuebles: incluye los MLS de asociaciones inmobiliarias, permisos de comercialización, control de visibilidad por agencia y búsquedas guardadas con sus coincidencias.",
         },
         portals: {
           title: "Portales inmobiliarios",
@@ -224,7 +224,7 @@ export const content = {
         },
         crm: {
           title: "CRM and MLS",
-          body: "Contacts, leads and calendar management, plus an MLS so agencies can share listings with each other.",
+          body: "A CRM with contacts and leads assignable to each agent, import and export, documents, activity history and a diary with a calendar and an events board. Plus an MLS so agencies can share listings: it covers real estate association MLSs, selling permissions, per-agency visibility control and saved searches with their matches.",
         },
         portals: {
           title: "Property portals",

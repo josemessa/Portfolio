@@ -18,7 +18,8 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - Lo que he construido en Zoddak:
   - IA dentro del producto: informes y valoraciones de inmuebles generados con la API de OpenAI, y un chatbot muy avanzado integrado en la app (también en móvil) que reúne funcionalidades complejas de la plataforma y las simplifica para usarlas mediante una conversación.
   - Migración de CodeIgniter 3 a CodeIgniter 4 con una capa de compatibilidad, sin parar el servicio.
-  - CRM (contactos, leads y agenda) y un MLS para que las agencias compartan inmuebles entre ellas.
+  - CRM: contactos y leads asignables a cada agente, importación y exportación, documentos adjuntos, historial de actividad, resumen por contacto, y agenda con categorías, calendario y tablero de eventos.
+  - MLS para que las agencias compartan inmuebles entre ellas: incluye los MLS de asociaciones inmobiliarias (como LPA o GIPE) con sus propias normas, permisos de comercialización, control de visibilidad y lista de exclusión de agencias, y búsquedas guardadas con sus coincidencias.
   - Integración con portales inmobiliarios como Idealista e Immowelt mediante feeds y APIs, y un buscador que agrega anuncios de varias fuentes detectando duplicados.
   - Webs para agencias (idea mía): servicio para agencias pequeñas o clientes sin gran presupuesto que no pueden encargar una web propia. Desde la plataforma contratan una web totalmente personalizable: una home con blog, una página de búsqueda de obra nueva y otra que muestra su cartera de propiedades, bajo el dominio de Zoddak o bajo su propio dominio. Ejemplo: https://agency.zoddak.com/mre-agency/
   - Plugin de WordPress (Zoddak New Developments Connector) que conecta la web de cada agencia con la API de Zoddak: listado de promociones, ficha de cada inmueble, buscador con filtros, formulario de contacto y diseño personalizable.

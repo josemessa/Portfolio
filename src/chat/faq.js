@@ -92,6 +92,12 @@ export const FAQ = [
     en: "One of the ideas I proposed myself at Zoddak was a website service for small agencies that can't afford a custom-built site. From the platform they can sign up for a fully customizable website, with a home page and blog, a new-build search and a showcase of their listings, on a Zoddak domain or their own. For agencies that already have a website, I built a WordPress plugin that connects it to Zoddak. You can see an example at https://agency.zoddak.com/mre-agency/",
   },
   {
+    id: "crm",
+    keys: ["crm", "mls", "leads", "contactos", "agenda", "calendario", "compartir inmuebles", "asociaciones", "multiple listing", "contacts", "calendar", "share listings"],
+    es: "En Zoddak desarrollé el CRM y el MLS. El CRM gestiona contactos y leads, que se asignan a cada agente, con importación y exportación, documentos, historial de actividad y una agenda con calendario y tablero de eventos. El MLS permite a las agencias compartir inmuebles entre ellas, incluidos los MLS de asociaciones inmobiliarias con sus propias normas, y tiene permisos de comercialización, control de qué agencias ven tus inmuebles y búsquedas guardadas con sus coincidencias.",
+    en: "At Zoddak I built the CRM and the MLS. The CRM handles contacts and leads, assigned to each agent, with import and export, documents, activity history and a diary with a calendar and an events board. The MLS lets agencies share listings with each other, including real estate association MLSs with their own rules, and it has selling permissions, control over which agencies see your listings, and saved searches with their matches.",
+  },
+  {
     id: "valorador",
     keys: ["valorador", "valoracion", "valoraciones", "valorar", "tasacion", "tasar", "testigos", "comparables", "valuation", "valuations", "appraisal"],
     es: "Desarrollé el valorador de inmuebles de Zoddak. Localiza la vivienda por referencia catastral o por dirección, permite delimitar la zona en el mapa con un radio, un polígono o por barrios, y la compara con testigos de anuncios de portales, del MLS y de obra nueva. A partir de ahí calcula el valor de mercado y una horquilla entre venta rápida y oferta alta, y genera un informe en PDF con la imagen de la agencia, mapas y varias plantillas. El chatbot de la plataforma también puede preparar valoraciones con el mismo motor.",
