@@ -39,7 +39,7 @@ export default function Contact({ t, footer, fx }) {
 
       <footer className="footer">
         <Logo className="footer__logo" />
-        <p>© {new Date().getFullYear()} Jose Mesa. {footer}</p>
+        <p>© {new Date().getFullYear()} Jose Messa. {footer}</p>
       </footer>
     </>
   );

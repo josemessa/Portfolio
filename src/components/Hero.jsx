@@ -2,8 +2,9 @@ import { ArrowDown, LinkedinLogo } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto.webp";
 import { contact } from "../content";
 import SeasonBadge from "../seasons/SeasonBadge";
+import QuickCard from "./QuickCard";
 
-export default function Hero({ t, cta, season, lang, fx }) {
+export default function Hero({ t, quick, cta, season, lang, fx }) {
   return (
     <section className="hero" id="top">
       {fx}
@@ -19,6 +20,7 @@ export default function Hero({ t, cta, season, lang, fx }) {
             {t.primary} <ArrowDown size={16} weight="bold" />
           </a>
           <a href={`mailto:${contact.email}`} className="btn btn--ghost" data-track="email-hero">{cta}</a>
+          <QuickCard t={quick} />
           <span className="hero__social">
             <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="icon-btn" data-track="linkedin-hero">
               <LinkedinLogo size={20} />

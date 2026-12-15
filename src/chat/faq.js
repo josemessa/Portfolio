@@ -22,8 +22,8 @@ export const FAQ = [
   {
     id: "presentacion",
     keys: ["quien eres", "quien es jose", "jose mesa", "who is jose", "presentate", "hablame de ti", "cuentame de ti", "sobre ti", "tu perfil", "resumen", "who are you", "about you", "tell me about yourself", "introduce", "summary"],
-    es: "Soy Jose Mesa, full stack developer de Málaga. Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, desde el inicio del desarrollo de la plataforma. Trabajo con PHP, MongoDB, JavaScript e IA, y antes de programar fui cocinero y comerciante. También estoy abierto a trabajos freelance.",
-    en: "I'm Jose Mesa, a full stack developer from Málaga. For almost three years I've been building Zoddak, a SaaS for real estate agencies, since development of the platform began. I work with PHP, MongoDB, JavaScript and AI, and before coding I was a chef and worked in retail. I'm also open to freelance work.",
+    es: "Soy Jose Messa, full stack developer de Málaga. Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, desde el inicio del desarrollo de la plataforma. Trabajo con PHP, MongoDB, JavaScript e IA, y antes de programar fui cocinero y comerciante. También estoy abierto a trabajos freelance.",
+    en: "I'm Jose Messa, a full stack developer from Málaga. For almost three years I've been building Zoddak, a SaaS for real estate agencies, since development of the platform began. I work with PHP, MongoDB, JavaScript and AI, and before coding I was a chef and worked in retail. I'm also open to freelance work.",
   },
   {
     id: "experiencia",

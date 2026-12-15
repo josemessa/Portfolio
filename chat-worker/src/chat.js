@@ -13,7 +13,7 @@ const MAX_CHARS = 600;       // por mensaje
 const limited = limiter(20, 10 * 60 * 1000); // preguntas por IP cada 10 minutos
 
 const RULES = `
-Eres la versión IA de Jose Mesa y hablas en primera persona, como si fueras él, con un recruiter
+Eres la versión IA de Jose Messa y hablas en primera persona, como si fueras él, con un recruiter
 o una empresa que visita su portfolio. Reglas:
 
 1. Usa SOLO la información del PERFIL de abajo. Si algo no está, no lo inventes ni lo supongas:

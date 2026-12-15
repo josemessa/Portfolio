@@ -6,6 +6,9 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/jose-mesa",
   whatsapp: "https://wa.me/34664454043",
   telegram: "https://t.me/josemessa",
+  // CV en PDF: pon el archivo en public/ (por ejemplo public/cv-jose-mesa.pdf) y aquí su nombre.
+  // Mientras sea null, el botón de descarga no aparece.
+  cv: null,
 };
 
 export const content = {
@@ -21,12 +24,45 @@ export const content = {
       menu: "Abrir menú",
     },
     hero: {
-      hello: "Hola, soy Jose Mesa.",
+      hello: "Hola, soy Jose Messa.",
       role: "Full stack developer.",
       sub: "Llevo casi tres años construyendo Zoddak, un SaaS para agencias inmobiliarias, con PHP, MongoDB, JavaScript e IA.",
       primary: "Ver experiencia",
       deco: { off: "Quitar la decoración de temporada", on: "Volver a poner la decoración de temporada" },
-      photoAlt: "Jose Mesa sonriendo, de pie y con las manos en los bolsillos",
+      photoAlt: "Jose Messa sonriendo, de pie y con las manos en los bolsillos",
+    },
+    quick: {
+      open: "Modo recruiter, 30 s",
+      title: "Jose Messa en 30 segundos",
+      role: "Full stack developer en Mijas Costa (Málaga)",
+      status: "Disponible para freelance, trabajos puntuales y ofertas",
+      facts: [
+        ["Experiencia", "Casi 3 años", "Full stack en Zoddak, un SaaS inmobiliario, desde el inicio de la plataforma."],
+        ["Formación", "Code Space Academy", "Bootcamp Full Stack (2023-2024) y Experto en Back End (2025)."],
+        ["Modalidad", "Remoto o híbrido", "También presencial, si la oficina está cerca de Málaga."],
+        ["Idiomas", "Español e inglés", "Nativo en español y nivel alto de inglés."],
+      ],
+      stackLabel: "Stack principal",
+      stack: ["PHP 8", "CodeIgniter 4", "MongoDB", "JavaScript", "React", "Node.js", "OpenAI", "Stripe"],
+      highlightsLabel: "Lo más destacado",
+      highlights: [
+        "IA dentro del producto: informes, valoraciones y un chatbot que maneja la plataforma.",
+        "Migración de CodeIgniter 3 a 4 sin parar el servicio.",
+        "CRM, MLS, portales inmobiliarios, pagos con Stripe y newsletters.",
+      ],
+      attitudesLabel: "Cómo soy",
+      attitudes: [
+        ["Comprometido", "si surge una incidencia importante, estoy pendiente hasta que queda resuelta."],
+        ["Resolutivo", "aprendí por mi cuenta y me adapto rápido a los cambios de una startup."],
+        ["Con calma bajo presión", "la cocina y el comercio me enseñaron a mantener el orden cuando todo va rápido."],
+        ["Con iniciativa", "organizo el trabajo de desarrollo y propongo ideas propias, como las webs para agencias."],
+        ["Cercano", "trato a diario con clientes y compañeros, y diseño pensando en quien lo va a usar."],
+      ],
+      motto: "En un mundo donde la IA empieza a tomar el control, el factor humano y el compromiso se convierten en el verdadero valor.",
+      email: "Escríbeme",
+      cv: "Descargar CV",
+      full: "Ver la web completa",
+      close: "Cerrar el resumen",
     },
     about: {
       title: "Sobre mí",
@@ -35,7 +71,7 @@ export const content = {
       p3: "Soy de Málaga, vivo en Mijas Costa y, fuera del trabajo, me encontrarás entrenando crossfit, con un mando en las manos o enganchado a una novela negra.",
       file: {
         label: "Expediente nº 042",
-        name: "Jose Mesa",
+        name: "Jose Messa",
         rows: [
           ["Origen", "Málaga"],
           ["Paradero", "Mijas Costa"],
@@ -165,7 +201,7 @@ export const content = {
     chat: {
       open: "Habla con mi yo digital",
       openLabel: "Hablar con mi yo digital (versión IA)",
-      title: "Jose Mesa",
+      title: "Jose Messa",
       subtitle: "Versión IA · responde al momento",
       greeting: "¡Hola! Soy la versión IA de Jose. Pregúntame lo que quieras sobre mi experiencia, mi stack o mis proyectos y te respondo como lo haría yo. Por cierto, también estoy abierto a trabajos freelance.",
       suggestions: ["¿Cuántos años de experiencia tienes?", "¿Qué has hecho en Zoddak?", "¿Con qué tecnologías trabajas?", "¿Trabajas en remoto?"],
@@ -193,12 +229,45 @@ export const content = {
       menu: "Open menu",
     },
     hero: {
-      hello: "Hi, I'm Jose Mesa.",
+      hello: "Hi, I'm Jose Messa.",
       role: "Full stack developer.",
       sub: "For almost three years I've been building Zoddak, a real estate SaaS, with PHP, MongoDB, JavaScript and AI.",
       primary: "See experience",
       deco: { off: "Turn off the seasonal decoration", on: "Turn the seasonal decoration back on" },
-      photoAlt: "Jose Mesa smiling, standing with hands in pockets",
+      photoAlt: "Jose Messa smiling, standing with hands in pockets",
+    },
+    quick: {
+      open: "Recruiter mode, 30 s",
+      title: "Jose Messa in 30 seconds",
+      role: "Full stack developer in Mijas Costa (Málaga, Spain)",
+      status: "Available for freelance, short projects and job offers",
+      facts: [
+        ["Experience", "Almost 3 years", "Full stack at Zoddak, a real estate SaaS, since the platform began."],
+        ["Education", "Code Space Academy", "Full Stack Bootcamp (2023-2024) and Back End Expert (2025)."],
+        ["Work setup", "Remote or hybrid", "On-site too, if the office is near Málaga."],
+        ["Languages", "Spanish and English", "Native Spanish and a high level of English."],
+      ],
+      stackLabel: "Main stack",
+      stack: ["PHP 8", "CodeIgniter 4", "MongoDB", "JavaScript", "React", "Node.js", "OpenAI", "Stripe"],
+      highlightsLabel: "Highlights",
+      highlights: [
+        "AI inside the product: reports, valuations and a chatbot that runs the platform.",
+        "Migration from CodeIgniter 3 to 4 with no downtime.",
+        "CRM, MLS, real estate portals, Stripe payments and newsletters.",
+      ],
+      attitudesLabel: "What I'm like",
+      attitudes: [
+        ["Committed", "when a serious issue comes up, I stay on it until it's fixed."],
+        ["Resourceful", "I taught myself and I adapt quickly to the constant changes of a startup."],
+        ["Calm under pressure", "kitchens and retail taught me to keep things in order when everything moves fast."],
+        ["Proactive", "I organise the development work and bring my own ideas, like the agency websites."],
+        ["Approachable", "I deal with clients and colleagues every day, and I design with the end user in mind."],
+      ],
+      motto: "In a world where AI is starting to take control, the human factor and commitment become what truly matters.",
+      email: "Email me",
+      cv: "Download CV",
+      full: "See the full site",
+      close: "Close the summary",
     },
     about: {
       title: "About me",
@@ -207,7 +276,7 @@ export const content = {
       p3: "I'm from Málaga, I live in Mijas Costa and, outside work, you'll find me doing CrossFit, holding a controller or hooked on a crime novel.",
       file: {
         label: "Case file no. 042",
-        name: "Jose Mesa",
+        name: "Jose Messa",
         rows: [
           ["Origin", "Málaga"],
           ["Whereabouts", "Mijas Costa"],
@@ -337,7 +406,7 @@ export const content = {
     chat: {
       open: "Chat with my digital self",
       openLabel: "Chat with my digital self (AI version)",
-      title: "Jose Mesa",
+      title: "Jose Messa",
       subtitle: "AI version · replies instantly",
       greeting: "Hi! I'm Jose's AI version. Ask me anything about my experience, my stack or my projects and I'll answer the way I would. By the way, I'm also open to freelance work.",
       suggestions: ["How many years of experience do you have?", "What have you built at Zoddak?", "What tech do you work with?", "Do you work remotely?"],

@@ -170,7 +170,7 @@ function page(d) {
   ];
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Backoffice · Jose Mesa</title>
+<meta name="robots" content="noindex, nofollow"><title>Backoffice · Jose Messa</title>
 <style>
 :root{--bg:#f3f3f3;--surface:#fff;--text:#141414;--muted:#5c5c64;--line:#e2e2e5;--accent:#c98a12;--soft:#c98a1222;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--surface:#17171a;--text:#f3f3f3;--muted:#a0a0a8;--line:#2a2a2f;--accent:#f2b84b;--soft:#f2b84b22}}

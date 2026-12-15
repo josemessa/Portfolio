@@ -10,7 +10,7 @@ export default function Nav({ t, lang, theme, toggleLang, toggleTheme }) {
   return (
     <header className="nav">
       <div className="nav__inner">
-        <a href="#top" className="nav__brand" aria-label="Jose Mesa" onClick={close}>
+        <a href="#top" className="nav__brand" aria-label="Jose Messa" onClick={close}>
           <Logo className="nav__logo" />
           <span className="nav__role">Full stack developer</span>
         </a>

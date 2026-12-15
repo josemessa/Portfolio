@@ -32,7 +32,7 @@ export default function App() {
       <a className="skip" href="#experience">{t.nav.experience}</a>
       <Nav t={t.nav} {...prefs} />
       <main>
-        <Hero t={t.hero} cta={t.nav.cta} season={season} lang={prefs.lang} fx={fx("hero")} />
+        <Hero t={t.hero} quick={t.quick} cta={t.nav.cta} season={season} lang={prefs.lang} fx={fx("hero")} />
         <About t={t.about} stamp={deco?.stamp?.[prefs.lang]} />
         <Experience t={t.experience} />
         <Projects t={t.projects} />

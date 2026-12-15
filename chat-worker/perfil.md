@@ -1,10 +1,10 @@
-# Perfil de Jose Mesa
+# Perfil de Jose Messa
 
 Esto es lo único que sabe la IA de mí. Si algo no está aquí, no lo sabe.
 Para añadir información, escríbela en este fichero y vuelve a publicar el Worker.
 
 ## Datos básicos
-- Nombre: Jose Mesa.
+- Nombre: Jose Messa.
 - Puesto: Full Stack Developer.
 - De Málaga. Vivo en Mijas Costa (Costa del Sol, España).
 - Contacto: josemesamarin@gmail.com (lo más rápido), LinkedIn linkedin.com/in/jose-mesa, WhatsApp wa.me/34664454043, Telegram t.me/josemessa. Respondo rápido.

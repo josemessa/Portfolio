@@ -13,7 +13,7 @@ export default function Manifesto({ t }) {
           <Reveal as="span" className="manifesto__lead">{t.lead}</Reveal>{" "}
           <Reveal as="span" delay={180} className="manifesto__point">{marked(t.point)}</Reveal>
         </p>
-        <Reveal as="footer" delay={360} className="manifesto__by">Jose Mesa</Reveal>
+        <Reveal as="footer" delay={360} className="manifesto__by">Jose Messa</Reveal>
       </blockquote>
     </section>
   );
