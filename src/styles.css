@@ -133,8 +133,9 @@ button { font: inherit; color: inherit; }
   max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
   height: 68px; display: flex; align-items: center; gap: 2rem;
 }
-.nav__logo { width: 34px; height: auto; display: block; transition: color .2s; }
-.nav__brand:hover .nav__logo { color: var(--accent); }
+.nav__logo { width: 58px; height: auto; display: block; overflow: visible; }
+.nav__logo .logo__top { transition: transform .35s var(--ease); }
+.nav__brand:hover .logo__top { transform: translateY(-3px); }
 .nav__links { display: flex; align-items: center; gap: 1.75rem; margin-left: auto; font-size: .95rem; }
 .nav__links a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__links a:not(.btn):hover { color: var(--text); }
