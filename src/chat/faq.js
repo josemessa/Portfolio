@@ -1,6 +1,6 @@
 // Preguntas y respuestas del chat, en primera persona y SOLO con lo que ya cuenta la web.
 // Se usan cuando no hay IA configurada (o si falla) y sirven de base para el perfil de la IA
-// (chat-worker/perfil.md). Lo que aún no está en la web se deriva al email: no se inventa.
+// (docs/perfil.md). Lo que aún no está en la web se deriva al email: no se inventa.
 //
 // keys: palabras o trozos de frase que disparan la respuesta (sin tildes, en minúsculas;
 // se comparan con la pregunta normalizada). Cuantas más coinciden, más puntúa.

@@ -8,15 +8,14 @@ Notas para retomar el trabajo. Última actualización: 16/12/2026.
 
 - Botón flotante abajo a la izquierda que abre la ventana de chat (`src/chat/`).
 - Respuestas sin IA en `src/chat/faq.js`, en primera persona y solo con la información de la web.
-- Worker de Cloudflare preparado en `chat-worker/` como backoffice de visitas y del chat. Los pasos para ponerlo en marcha están en `chat-worker/README.md`.
+- Backoffice de visitas y del chat en Vercel: `api/` y `server/`, panel en https://josemessa.dev/admin. Detalles en `README.md`.
 
 **Falta:**
 
-1. ~~Responder las preguntas de recruiter~~: hecho el 15/12/2026. Las respuestas están en `chat-worker/perfil.md` y en `src/chat/faq.js`.
-2. ~~Decidir si se guardan las preguntas~~: hecho el 15/12/2026. Hay un backoffice con visitas y conversaciones (Cloudflare D1, panel en `/admin` del Worker).
-3. **Activar el Worker del backoffice** siguiendo los 7 pasos de `chat-worker/README.md`: cuenta de Cloudflare, base de datos D1, contraseña y `wrangler deploy`. No hace falta clave de IA: el 16/12/2026 se decidió que el chat conteste siempre con las respuestas preparadas.
-4. **Volver a publicar la web** con `npm run deploy` después de poner `VITE_CHAT_API` en `.env.production.local`.
-5. **Revisar de vez en cuando** la lista «Preguntas sin respuesta preparada» del backoffice y añadir respuestas a `src/chat/faq.js`.
+1. ~~Responder las preguntas de recruiter~~: hecho el 15/12/2026. Las respuestas están en `docs/perfil.md` y en `src/chat/faq.js`.
+2. ~~Decidir si se guardan las preguntas~~: hecho el 15/12/2026. Hay un backoffice con visitas y conversaciones (el 16/12/2026 pasó de Cloudflare a Vercel con Neon Postgres).
+3. ~~Activar el backoffice~~: el 16/12/2026 se publicó en Vercel junto a la web, en josemessa.dev. El chat contesta siempre con las respuestas preparadas, sin IA.
+4. **Revisar de vez en cuando** la lista «Preguntas sin respuesta preparada» del backoffice y añadir respuestas a `src/chat/faq.js`.
 
 ## Calendario de temas
 

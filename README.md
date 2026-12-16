@@ -2,3 +2,22 @@ Jose Manuel Mesa
 Fullstack web Developer
 
 josemesamarin@gmail.com
+
+## Publicación
+
+La web está en Vercel, en https://josemessa.dev (proyecto `portfolio` del equipo `messa8`).
+
+- `npm run dev`: la web en local (sin estadísticas).
+- `vercel deploy --prod`: publica la web y la API.
+- `npm run cv`: vuelve a generar los PDF del CV en `public/`. Hay que lanzarlo a mano cuando cambien los textos del CV, porque Vercel no tiene Chrome.
+
+## Backoffice
+
+Visitas de la web y conversaciones del chat, en https://josemessa.dev/admin (pide contraseña).
+
+- `api/`: las rutas (`/api/track`, `/api/log`, el panel y la limpieza nocturna).
+- `server/`: la lógica compartida y `schema.sql`, las tablas de la base de datos (Neon Postgres).
+- Contraseña: variable `ADMIN_PASSWORD`. Para cambiarla: `vercel env rm ADMIN_PASSWORD production`, `vercel env add ADMIN_PASSWORD production` y volver a publicar.
+- Tablas: `vercel env pull .env.local` y `npm run db:setup` (se puede repetir, no borra nada).
+- Para que no cuenten tus propias visitas, abre la web una vez en cada navegador con `?notrack=1`. Con `?notrack=0` vuelve a contar.
+- Los datos de más de un año se borran solos cada noche (programación `limpieza` en `vercel.json`).

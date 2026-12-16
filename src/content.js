@@ -7,7 +7,7 @@ export const contact = {
   whatsapp: "https://wa.me/34664454043",
   telegram: "https://t.me/josemessa",
   phone: "+34 664 454 043",
-  web: "https://josemessa.github.io/Portfolio/",
+  web: "https://josemessa.dev/",
 };
 
 export const content = {

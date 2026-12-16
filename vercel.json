@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "rewrites": [
+    { "source": "/admin", "destination": "/api/admin" },
+    { "source": "/admin/", "destination": "/api/admin" },
+    { "source": "/admin/datos.json", "destination": "/api/admin-json" }
+  ],
+  "functions": {
+    "api/cleanup.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "limpieza": {
+      "schedule": "30 3 * * *",
+      "timezone": "Europe/Madrid",
+      "function": "api/cleanup"
+    }
+  }
+}

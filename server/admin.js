@@ -1,8 +1,9 @@
 // Backoffice: /admin (panel) y /admin/datos.json (todo en JSON).
-// Protegido con contraseña (secreto ADMIN_PASSWORD) mediante la autenticación básica del navegador.
+// Protegido con contraseña (variable ADMIN_PASSWORD en Vercel) mediante la autenticación básica del navegador.
 // La página no lleva JavaScript y todo lo que escriben los visitantes se escapa antes de pintarlo.
 
-import { limiter } from "./http.js";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { db, ipOf, limiter } from "./http.js";
 import { madridDay } from "./store.js";
 
 const failed = limiter(10, 15 * 60 * 1000); // intentos fallidos de contraseña por IP
@@ -50,19 +51,16 @@ const SECURITY = {
 
 // ---------- Acceso ----------
 
-async function sameSecret(a, b) {
-  const enc = new TextEncoder();
-  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
-  return crypto.subtle.timingSafeEqual(x, y);
-}
+const hash = (v) => createHash("sha256").update(v).digest();
+const sameSecret = (a, b) => timingSafeEqual(hash(a), hash(b));
 
-async function authorized(request, env) {
+function authorized(request) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Basic ")) return false;
   let pass = "";
-  try { pass = new TextDecoder().decode(Uint8Array.from(atob(auth.slice(6)), (c) => c.charCodeAt(0))).split(":").slice(1).join(":"); }
+  try { pass = Buffer.from(auth.slice(6), "base64").toString("utf8").split(":").slice(1).join(":"); }
   catch { return false; }
-  return pass.length > 0 && sameSecret(pass, env.ADMIN_PASSWORD);
+  return pass.length > 0 && sameSecret(pass, process.env.ADMIN_PASSWORD);
 }
 
 const plain = (body, status, extra = {}) =>
@@ -70,36 +68,39 @@ const plain = (body, status, extra = {}) =>
 
 // ---------- Datos ----------
 
-async function load(env, days) {
+// Postgres devuelve COUNT y BIGINT como texto: se pasan a número en la propia consulta.
+async function load(sql, days) {
   const since = Date.now() - days * 86400000;
-  const all = async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results;
+  const all = (q) => sql.query(q, [since]);
   const [totals] = await all(
-    "SELECT COUNT(*) AS visits, ROUND(AVG(NULLIF(duration, 0))) AS avgSecs FROM visits WHERE ts >= ?", since);
+    `SELECT COUNT(*)::int AS visits, ROUND(AVG(NULLIF(duration, 0)))::int AS "avgSecs" FROM visits WHERE ts >= $1`);
   const [chatTotals] = await all(
-    "SELECT COUNT(*) AS chats, COALESCE(SUM(turns), 0) AS questions, COUNT(DISTINCT visit_id) AS visitsWithChat FROM chats WHERE updated >= ?", since);
+    `SELECT COUNT(*)::int AS chats, COALESCE(SUM(turns), 0)::int AS questions, COUNT(DISTINCT visit_id)::int AS "visitsWithChat"
+     FROM chats WHERE updated >= $1`);
   const [sources] = await all(
-    `SELECT SUM(source = 'ai') AS ai, SUM(source = 'local') AS local, SUM(source = 'fallback') AS fallback FROM messages
-     WHERE role = 'assistant' AND ts >= ?`, since);
+    `SELECT COUNT(*) FILTER (WHERE source = 'ai')::int AS ai, COUNT(*) FILTER (WHERE source = 'local')::int AS local,
+            COUNT(*) FILTER (WHERE source = 'fallback')::int AS fallback
+     FROM messages WHERE role = 'assistant' AND ts >= $1`);
   const group = (col) => all(
-    `SELECT ${col} AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY k ORDER BY n DESC LIMIT 10`, since);
+    `SELECT ${col} AS k, COUNT(*)::int AS n FROM visits WHERE ts >= $1 GROUP BY 1 ORDER BY n DESC LIMIT 10`);
   const [perDay, refs, countries, devices, langs, sections, clicks, chats, messages, unanswered] = await Promise.all([
-    all("SELECT day AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY day", since),
+    all("SELECT day AS k, COUNT(*)::int AS n FROM visits WHERE ts >= $1 GROUP BY day"),
     group("CASE WHEN src != '' THEN src || ' (enlace)' WHEN ref != '' THEN ref ELSE 'Directo' END"),
     group("country"),
     group("device"),
     group("lang"),
-    all("SELECT name AS k, COUNT(*) AS n FROM events WHERE kind = 'section' AND ts >= ? GROUP BY name", since),
-    all("SELECT name AS k, COUNT(*) AS n FROM events WHERE kind = 'click' AND ts >= ? GROUP BY name ORDER BY n DESC", since),
-    all(`SELECT id, started, updated, lang, country, device, turns FROM chats WHERE updated >= ?
-         ORDER BY updated DESC LIMIT ${CHAT_LIMIT}`, since),
-    all(`SELECT m.chat_id, m.ts, m.role, m.text, m.source FROM messages m
-         JOIN (SELECT id FROM chats WHERE updated >= ? ORDER BY updated DESC LIMIT ${CHAT_LIMIT}) c ON c.id = m.chat_id
-         ORDER BY m.ts`, since),
+    all("SELECT name AS k, COUNT(*)::int AS n FROM events WHERE kind = 'section' AND ts >= $1 GROUP BY name"),
+    all("SELECT name AS k, COUNT(*)::int AS n FROM events WHERE kind = 'click' AND ts >= $1 GROUP BY name ORDER BY n DESC"),
+    all(`SELECT id, started::float8 AS started, updated::float8 AS updated, lang, country, device, turns FROM chats
+         WHERE updated >= $1 ORDER BY updated DESC LIMIT ${CHAT_LIMIT}`),
+    all(`SELECT m.chat_id, m.ts::float8 AS ts, m.role, m.text, m.source FROM messages m
+         JOIN (SELECT id FROM chats WHERE updated >= $1 ORDER BY updated DESC LIMIT ${CHAT_LIMIT}) c ON c.id = m.chat_id
+         ORDER BY m.ts`),
     // Preguntas que acabaron en «Esa no la tengo preparada»: la pregunta va 1 ms antes que su respuesta.
-    all(`SELECT u.text AS k, COUNT(*) AS n, MAX(a.ts) AS last FROM messages a
+    all(`SELECT MIN(u.text) AS k, COUNT(*)::int AS n, MAX(a.ts)::float8 AS last FROM messages a
          JOIN messages u ON u.chat_id = a.chat_id AND u.ts = a.ts - 1 AND u.role = 'user'
-         WHERE a.role = 'assistant' AND a.source = 'fallback' AND a.ts >= ?
-         GROUP BY lower(trim(u.text)) ORDER BY last DESC LIMIT 100`, since),
+         WHERE a.role = 'assistant' AND a.source = 'fallback' AND a.ts >= $1
+         GROUP BY lower(trim(u.text)) ORDER BY last DESC LIMIT 100`),
   ]);
   const byChat = new Map(chats.map((c) => [c.id, { ...c, messages: [] }]));
   for (const m of messages) byChat.get(m.chat_id)?.messages.push(m);
@@ -256,27 +257,27 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 
 // ---------- Rutas ----------
 
-export async function handleAdmin(request, env, url) {
+// GET /admin y /admin/datos.json (vercel.json los reescribe a api/admin.js y api/admin-json.js).
+export async function handleAdmin(request, { asJson = false } = {}) {
   if (request.method !== "GET") return plain("Método no permitido", 405);
-  if (!env.ADMIN_PASSWORD) return plain("Falta configurar la contraseña: npx wrangler secret put ADMIN_PASSWORD", 503);
-  if (!env.DB) return plain("Falta la base de datos D1 (binding DB). Mira chat-worker/README.md.", 503);
+  if (!process.env.ADMIN_PASSWORD) return plain("Falta la contraseña: vercel env add ADMIN_PASSWORD production", 503);
+  const sql = db();
+  if (!sql) return plain("Falta la base de datos (DATABASE_URL). Mira README.md, apartado Backoffice.", 503);
 
-  if (!(await authorized(request, env))) {
-    const ip = request.headers.get("CF-Connecting-IP") || "?";
-    if (request.headers.get("Authorization") && failed(ip)) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
+  if (!authorized(request)) {
+    if (request.headers.get("Authorization") && failed(ipOf(request))) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
     return plain("Necesitas la contraseña del backoffice.", 401, { "WWW-Authenticate": 'Basic realm="Backoffice", charset="UTF-8"' });
   }
 
-  const asked = Number(url.searchParams.get("dias"));
+  const asked = Number(new URL(request.url).searchParams.get("dias"));
   const days = PERIODS.includes(asked) ? asked : 30;
-  const data = await load(env, days);
+  const data = await load(sql, days);
 
-  if (url.pathname === "/admin/datos.json") {
+  if (asJson) {
     return new Response(JSON.stringify(data, null, 2), {
       headers: { ...SECURITY, "Content-Type": "application/json; charset=utf-8",
         "Content-Disposition": `attachment; filename="backoffice-${madridDay(Date.now())}-${days}dias.json"` },
     });
   }
-  if (url.pathname !== "/admin" && url.pathname !== "/admin/") return plain("No encontrado", 404);
   return new Response(page(data), { headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
 }

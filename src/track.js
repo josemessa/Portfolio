@@ -1,10 +1,10 @@
-// Estadísticas de visitas para el backoffice (chat-worker/src/store.js).
+// Estadísticas de visitas para el backoffice (api/track.js y server/store.js).
 //
 // Sin cookies ni datos personales: el identificador de la visita es aleatorio y solo vive en
 // memoria mientras la página está abierta. Se cuenta: de dónde llega, idioma, ancho de pantalla,
 // hasta qué secciones baja, qué botones pulsa (los que llevan data-track) y cuánto tiempo pasa.
 //
-// No se registra nada si no hay Worker (VITE_CHAT_API), si el navegador lo maneja un robot o
+// No se registra nada si no hay API (fuera de Vercel), si el navegador lo maneja un robot o
 // una prueba automática, o si se ha abierto la web con ?notrack=1 (para no contar tus visitas;
 // ?notrack=0 lo vuelve a activar).
 

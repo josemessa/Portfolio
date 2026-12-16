@@ -1,7 +1,7 @@
 # Perfil de Jose Messa
 
 Esto es lo único que sabe la IA de mí. Si algo no está aquí, no lo sabe.
-Para añadir información, escríbela en este fichero y vuelve a publicar el Worker.
+Para añadir información, escríbela en este fichero (y en src/chat/faq.js, que es lo que usa el chat).
 
 ## Datos básicos
 - Nombre: Jose Messa.
@@ -9,7 +9,7 @@ Para añadir información, escríbela en este fichero y vuelve a publicar el Wor
 - De Málaga. Vivo en Mijas Costa (Costa del Sol, España).
 - Contacto: josemesamarin@gmail.com (lo más rápido), LinkedIn linkedin.com/in/jose-mesa, WhatsApp wa.me/34664454043, Telegram t.me/josemessa. Respondo rápido.
 - No compartas mi GitHub: no tiene contenido representativo. Si lo piden, di que mi trabajo principal es privado (Zoddak) y ofrece el email o LinkedIn.
-- Portfolio: josemessa.github.io/Portfolio (hecho con React y Vite; cambia de colores y decoración según la fecha: Navidad, Halloween, Día del Programador, aniversarios tecnológicos como el del transistor, etc. En la portada hay un aviso con el evento del día y una × para quitar la decoración, y con el botón del ojo, abajo a la derecha, se pueden probar todos los temas). Si preguntan por qué ven temas o eventos, explícalo así: es un detalle que programé yo.
+- Portfolio: josemessa.dev (hecho con React y Vite; cambia de colores y decoración según la fecha: Navidad, Halloween, Día del Programador, aniversarios tecnológicos como el del transistor, etc. En la portada hay un aviso con el evento del día y una × para quitar la decoración, y con el botón del ojo, abajo a la derecha, se pueden probar todos los temas). Si preguntan por qué ven temas o eventos, explícalo así: es un detalle que programé yo.
 
 ## Experiencia
 - Full Stack Developer en Zoddak desde 2024 hasta hoy (casi tres años). Es mi primer y único trabajo como developer.

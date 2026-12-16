@@ -1,11 +1,11 @@
 // Cómo responde el chat: siempre con las respuestas preparadas de faq.js (decisión de Jose:
-// sin IA, para que todo lo que diga sea suyo). Con Worker configurado (VITE_CHAT_API), cada
+// sin IA, para que todo lo que diga sea suyo). Publicada en Vercel (con API en /api), cada
 // pregunta y su respuesta se guardan para el backoffice (salvo con ?notrack=1).
 
 import { sendToApi, tracking, visitId } from "../track.js";
 import { FALLBACK, guessLang, localAnswer } from "./faq.js";
 
-// Las conversaciones solo se guardan si hay Worker y no se ha desactivado el registro.
+// Las conversaciones solo se guardan si hay API y no se ha desactivado el registro.
 export const saving = tracking;
 
 // Identificador de la conversación: se guarda con ella en la sesión y cambia al empezar otra.

@@ -1,11 +1,12 @@
--- Base de datos del backoffice: visitas de la web y conversaciones del chat.
+-- Base de datos del backoffice: visitas de la web y conversaciones del chat (Neon Postgres).
+-- Se crea con: npm run db:setup
 -- Fechas en milisegundos (Date.now()); "day" es la fecha en hora de Madrid (AAAA-MM-DD).
 
 CREATE TABLE IF NOT EXISTS visits (
-  id       TEXT PRIMARY KEY,        -- aleatorio, solo vive mientras la página está abierta
-  ts       INTEGER NOT NULL,
+  id       TEXT PRIMARY KEY,         -- aleatorio, solo vive mientras la página está abierta
+  ts       BIGINT NOT NULL,
   day      TEXT NOT NULL,
-  ref      TEXT NOT NULL DEFAULT '', -- web de la que viene ("" = directo)
+  ref      TEXT NOT NULL DEFAULT '', -- web de la que viene ('' = directo)
   src      TEXT NOT NULL DEFAULT '', -- ?utm_source= o ?ref= del enlace
   country  TEXT NOT NULL DEFAULT '',
   device   TEXT NOT NULL DEFAULT '',
@@ -17,8 +18,8 @@ CREATE INDEX IF NOT EXISTS visits_ts ON visits (ts);
 -- Secciones vistas y clics: cada uno cuenta una vez por visita.
 CREATE TABLE IF NOT EXISTS events (
   visit_id TEXT NOT NULL,
-  ts       INTEGER NOT NULL,
-  kind     TEXT NOT NULL,           -- section | click
+  ts       BIGINT NOT NULL,
+  kind     TEXT NOT NULL,            -- section | click
   name     TEXT NOT NULL,
   UNIQUE (visit_id, kind, name)
 );
@@ -27,8 +28,8 @@ CREATE INDEX IF NOT EXISTS events_ts ON events (ts);
 CREATE TABLE IF NOT EXISTS chats (
   id       TEXT PRIMARY KEY,
   visit_id TEXT,
-  started  INTEGER NOT NULL,
-  updated  INTEGER NOT NULL,
+  started  BIGINT NOT NULL,
+  updated  BIGINT NOT NULL,
   lang     TEXT NOT NULL DEFAULT '',
   country  TEXT NOT NULL DEFAULT '',
   device   TEXT NOT NULL DEFAULT '',
@@ -38,9 +39,9 @@ CREATE INDEX IF NOT EXISTS chats_updated ON chats (updated);
 
 CREATE TABLE IF NOT EXISTS messages (
   chat_id TEXT NOT NULL,
-  ts      INTEGER NOT NULL,
-  role    TEXT NOT NULL,            -- user | assistant
+  ts      BIGINT NOT NULL,
+  role    TEXT NOT NULL,             -- user | assistant
   text    TEXT NOT NULL,
-  source  TEXT                      -- ai | local (solo en las respuestas)
+  source  TEXT                       -- local | fallback (solo en las respuestas)
 );
 CREATE INDEX IF NOT EXISTS messages_chat ON messages (chat_id, ts);
