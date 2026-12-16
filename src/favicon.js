@@ -2,7 +2,8 @@ import { LOGO_BODY, LOGO_TOP } from "./components/Logo";
 
 // El favicon es un SVG estático, así que no ve las variables CSS. Lo regeneramos con
 // el acento y el color de texto actuales cada vez que cambia el tema o la temporada.
-const link = document.querySelector('link[rel="icon"]');
+// En móvil no existe (lo quita index.html), y entonces no se toca nada.
+const link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
 
 function paint() {
   if (!link) return;
