@@ -64,7 +64,7 @@ const WAIT_SCRIPT = `(() => {
 const WAIT_HASH = createHash("sha256").update(WAIT_SCRIPT).digest("base64");
 
 export const SECURITY = {
-  "Content-Security-Policy": `default-src 'none'; script-src 'sha256-${WAIT_HASH}'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
+  "Content-Security-Policy": `default-src 'none'; script-src 'sha256-${WAIT_HASH}'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
   "X-Frame-Options": "DENY",
   // same-origin y no no-referrer: con no-referrer el navegador manda "Origin: null" en los formularios
   // y no se podría comprobar que vienen del propio panel.
@@ -264,7 +264,10 @@ export function layout(active, extra, content) {
   const tab = (key, href, label) => `<a href="${href}"${key === active ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>${active === "linkedin" ? "Mi LinkedIn" : "Estadísticas"} · Backoffice</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/admin.webmanifest">
+<meta name="theme-color" content="#0d0d0f"><meta name="apple-mobile-web-app-title" content="Backoffice"><title>${active === "linkedin" ? "Mi LinkedIn" : "Estadísticas"} · Backoffice</title>
 <style>
 ${STYLE}</style></head><body><div class="wrap">
 <header>
