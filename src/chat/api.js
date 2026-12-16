@@ -1,10 +1,13 @@
 // Cómo responde el chat: siempre con las respuestas preparadas de faq.js, para que todo lo que
-// diga sea de Jose. Primero busca por palabras clave; si no encuentra nada y hay API, una IA
-// elige cuál de esas respuestas encaja (/api/pick), sin redactar nada. Publicada en Vercel,
+// diga sea de Jose. Una IA elige cuál de esas respuestas encaja (/api/pick), sin redactar nada;
+// las palabras clave solo deciden en las salidas de tono y cuando la IA no está disponible. Publicada en Vercel,
 // cada pregunta y su respuesta se guardan para el backoffice (salvo con ?notrack=1).
 
 import { API, sendToApi, tracking, visitId } from "../track.js";
-import { answerById, FALLBACK, guessLang, localAnswer } from "./faq.js";
+import { answerById, FALLBACK, guessLang, localMatch } from "./faq.js";
+
+// Insultos, amenazas y bromas: las palabras clave los detectan bien y no hace falta la IA.
+const LOCAL_ONLY = new Set(["provocacion", "amenaza", "madre", "broma"]);
 
 // Las conversaciones solo se guardan si hay API y no se ha desactivado el registro.
 export const saving = tracking;
@@ -32,25 +35,29 @@ export function logTurn(question, reply) {
 }
 
 // messages: [{ role: "user" | "assistant", text }]. Devuelve { text, source, lang }.
-// source: "local" si la encontraron las palabras clave, "ai" si la eligió la IA y "fallback"
+// source: "ai" si la eligió la IA, "local" si la encontraron las palabras clave y "fallback"
 // si no hay respuesta preparada (el backoffice las lista para añadir más).
 export async function ask(messages, lang) {
   const question = messages[messages.length - 1].text;
   // Responder en el idioma de la pregunta. Si es ambigua ("a otro pais??"), seguir en el
   // idioma de los mensajes anteriores del usuario y, si tampoco lo dicen, en el de la web.
   for (const m of messages) if (m.role === "user") lang = guessLang(m.text, lang);
-  const text = localAnswer(question, lang);
-  if (text !== FALLBACK[lang]) return { text, source: "local", lang };
+  const local = localMatch(question);
+  const fallback = { text: FALLBACK[lang], source: "fallback", lang };
+  const byKeywords = local ? { text: answerById(local.id, lang), source: "local", lang } : fallback;
+  if (local && LOCAL_ONLY.has(local.id)) return byKeywords;
 
   const prev = messages.slice(0, -1).reverse().find((m) => m.role === "user")?.text;
   const id = await pickWithAi(question, prev);
+  if (id === undefined) return byKeywords; // sin IA: como antes, por palabras clave
   const picked = id && answerById(id, lang);
-  return picked ? { text: picked, source: "ai", lang } : { text, source: "fallback", lang };
+  return picked ? { text: picked, source: "ai", lang } : fallback;
 }
 
-// Pregunta a /api/pick qué respuesta preparada encaja. Si no hay API o falla, null.
+// Pregunta a /api/pick qué respuesta preparada encaja: su id, null si ninguna encaja
+// o undefined si la IA no está disponible (sin API, límite alcanzado o error).
 async function pickWithAi(q, prev) {
-  if (!API) return null;
+  if (!API) return undefined;
   try {
     const res = await fetch(`${API}/pick`, {
       method: "POST",
@@ -58,8 +65,9 @@ async function pickWithAi(q, prev) {
       body: JSON.stringify({ q, prev }),
       signal: AbortSignal.timeout(8000),
     });
-    return res.ok ? (await res.json()).id : null;
+    const data = res.ok ? await res.json() : null;
+    return data && !data.error ? data.id : undefined;
   } catch {
-    return null;
+    return undefined;
   }
 }

@@ -466,8 +466,14 @@ const KEYS = FAQ.map((item) => item.keys.map((k) => k.toLowerCase().normalize("N
 // Palabras que indican que se pregunta por una tecnología ("¿sabes Kubernetes?" sí, "¿sabes cocinar?" no).
 const TECH = /\b(kubernetes|k8s|docker|aws|azure|gcp|google cloud|firebase|supabase|vercel|netlify|terraform|ansible|jenkins|github actions|ci ?cd|angular|vue|svelte|nuxt|next|nextjs|astro|tailwind|sass|typescript|ts|python|django|flask|fastapi|java|spring|kotlin|swift|c#|\.net|dotnet|go|golang|rust|ruby|rails|elixir|scala|perl|laravel|symfony|wordpress|drupal|magento|shopify|postgres|postgresql|oracle|sql server|sqlite|mariadb|elasticsearch|kafka|rabbitmq|graphql|grpc|websocket|redux|jest|cypress|playwright|selenium|figma|linux|bash|nginx|apache|microservicios|microservices|serverless|framework|lenguaje|language|libreria|library|base de datos|database|cloud|nube|devops|api|sdk)\b/;
 
-// Respuesta local: la entrada con más coincidencias (las claves largas pesan más).
+// Respuesta por palabras clave: la entrada con más coincidencias (las claves largas pesan más).
 export function localAnswer(question, lang) {
+  const best = localMatch(question);
+  return best ? pickVariant(best[lang]) : FALLBACK[lang];
+}
+
+// Entrada de FAQ que eligen las palabras clave, o null.
+export function localMatch(question) {
   const q = norm(question);
   let best = null, bestScore = 0;
   FAQ.forEach((item, i) => {
@@ -488,7 +494,7 @@ export function localAnswer(question, lang) {
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
   });
-  return best ? pickVariant(best[lang]) : FALLBACK[lang];
+  return best;
 }
 
 // Algunas respuestas tienen variantes para no repetirse: se elige una al azar.
