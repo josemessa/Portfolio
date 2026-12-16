@@ -98,11 +98,11 @@ function draftCard(p, canPublish) {
       ${p.error ? `<p class="flash flash--error">${esc(p.error)}</p>` : ""}
       <div class="actions">
         <button class="btn" name="accion" value="guardar">Guardar cambios</button>
-        <button class="btn" name="accion" value="imagen">Otra imagen</button>
+        <button class="btn" name="accion" value="imagen" data-wait="Dibujando otra imagen…">Otra imagen</button>
         <details class="confirm"><summary class="btn btn--primary">Publicar en LinkedIn…</summary>
           ${canPublish
             ? `<p>Se publicará ahora en tu perfil, visible para todo el mundo, con el texto de arriba (también los cambios sin guardar)${p.has_image ? " y la imagen" : ""}.</p>
-               <button class="btn btn--primary" name="accion" value="publicar">Sí, publicar ahora</button>`
+               <button class="btn btn--primary" name="accion" value="publicar" data-wait="Publicando en LinkedIn…">Sí, publicar ahora</button>`
             : `<p>Primero conecta tu cuenta de LinkedIn (arriba).</p>`}
         </details>
         <details class="confirm"><summary class="btn btn--danger">Descartar…</summary>
@@ -151,7 +151,7 @@ ${connectionCard(conn, request)}
     <div><label for="tema">Tema (opcional)</label>
     <input type="text" id="tema" name="tema" maxlength="200" placeholder="Por ejemplo: cómo revisar código sin frenar al equipo">
     <p class="hint">Si lo dejas vacío, la IA elige uno distinto a los anteriores. Tarda alrededor de medio minuto.</p></div>
-    <button class="btn btn--primary" name="accion" value="crear" style="margin-bottom:26px">Crear borrador</button>
+    <button class="btn btn--primary" name="accion" value="crear" data-wait="La IA está escribiendo el post y dibujando la imagen. Tarda unos 20 segundos…" style="margin-bottom:26px">Crear borrador</button>
   </form>
   <p class="hint">Cada lunes a las 9:00 se crea uno solo, salvo que ya tengas ${MAX_PENDING} sin revisar.</p>
 </section>

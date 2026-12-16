@@ -45,8 +45,26 @@ const CLICKS = {
 export const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// Único script del panel: al enviar un formulario con un botón data-wait, muestra la pantalla
+// de espera con el logo animado (crear un borrador con IA o publicar tarda varios segundos).
+// La política de seguridad solo deja ejecutar este script, identificado por su huella.
+const WAIT_SCRIPT = `(() => {
+  const box = document.getElementById("wait");
+  const msg = document.getElementById("wait-msg");
+  document.addEventListener("submit", (e) => {
+    const text = e.submitter && e.submitter.dataset.wait;
+    if (!text || e.defaultPrevented) return;
+    msg.textContent = text;
+    box.hidden = false;
+    document.body.setAttribute("aria-busy", "true");
+  });
+  // Al volver atrás, el navegador puede enseñar la página guardada con la espera puesta.
+  window.addEventListener("pageshow", () => { box.hidden = true; document.body.removeAttribute("aria-busy"); });
+})();`;
+const WAIT_HASH = createHash("sha256").update(WAIT_SCRIPT).digest("base64");
+
 export const SECURITY = {
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "Content-Security-Policy": `default-src 'none'; script-src 'sha256-${WAIT_HASH}'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
   "X-Frame-Options": "DENY",
   // same-origin y no no-referrer: con no-referrer el navegador manda "Origin: null" en los formularios
   // y no se podría comprobar que vienen del propio panel.
@@ -206,6 +224,17 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 .confirm{display:inline-block}.confirm summary{list-style:none}.confirm summary::-webkit-details-marker{display:none}
 .confirm[open]{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:4px}
 .confirm p{margin:10px 0}
+.wait{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.wait[hidden]{display:none}
+.wait__box{display:grid;justify-items:center;gap:6px;padding:32px 36px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 60px #0003;max-width:min(420px,90vw);text-align:center}
+.wait__logo{width:120px;height:auto;margin-bottom:10px;overflow:visible}
+.wait__bar{transform-box:fill-box;transform-origin:center;animation:wait-bar 1.4s cubic-bezier(.65,0,.35,1) infinite}
+.wait__jm{animation:wait-jm 1.4s ease-in-out infinite}
+@keyframes wait-bar{0%,100%{transform:translateX(-14%) scaleX(.55)}50%{transform:translateX(14%) scaleX(.55)}}
+@keyframes wait-jm{0%,100%{opacity:1}50%{opacity:.55}}
+.wait__msg{margin:0;font-weight:600;font-size:1.05rem}
+.wait__hint{margin:0;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.wait__bar,.wait__jm{animation:none}}
 .flash{padding:12px 16px;border-radius:12px;background:var(--soft);margin-bottom:16px}.flash--error{background:var(--danger-soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:14px}.head h2{margin:0}
 label{display:block;font-weight:550;margin-bottom:6px}
@@ -215,6 +244,18 @@ textarea{min-height:300px;resize:vertical;line-height:1.55}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){nav{margin-left:0}.msg{max-width:92%}}
 `;
+
+// Pantalla de espera: el logo con la barra ámbar barriendo, y el mensaje del botón pulsado.
+const WAIT = `<div id="wait" class="wait" hidden role="status" aria-live="polite">
+  <div class="wait__box">
+    <svg class="wait__logo" viewBox="-34 -8 174 100" aria-hidden="true">
+      <path class="wait__bar" d="M34 0L106 0L112.1 15L27.9 15Z" fill="var(--accent)"/>
+      <path class="wait__jm" d="M25.5 21L114.5 21L140 84L111 84L92 37L84 37L84 84L56 84L56 37L48 37L29 84L-34 84L-19.4 48L0.6 48L-6.7 66L7.3 66Z" fill="currentColor"/>
+    </svg>
+    <p id="wait-msg" class="wait__msg">Un momento…</p>
+    <p class="wait__hint">No cierres ni recargues la página.</p>
+  </div>
+</div>`;
 
 const LOGO = `<svg viewBox="-34 0 174 84" aria-hidden="true"><path d="M34 0L106 0L112.1 15L27.9 15Z" fill="var(--accent)"/><path d="M25.5 21L114.5 21L140 84L111 84L92 37L84 37L84 84L56 84L56 37L48 37L29 84L-34 84L-19.4 48L0.6 48L-6.7 66L7.3 66Z" fill="currentColor"/></svg>`;
 
@@ -232,7 +273,10 @@ ${STYLE}</style></head><body><div class="wrap">
   ${extra}
 </header>
 ${content}
-</div></body></html>`;
+</div>
+${WAIT}
+<script>${WAIT_SCRIPT}</script>
+</body></html>`;
 }
 
 // Aviso tras un cambio: { text, error }.
