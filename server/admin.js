@@ -1,9 +1,10 @@
-// Backoffice: /admin (panel) y /admin/datos.json (todo en JSON).
-// Protegido con contraseña (variable ADMIN_PASSWORD en Vercel) mediante la autenticación básica del navegador.
-// La página no lleva JavaScript y todo lo que escriben los visitantes se escapa antes de pintarlo.
+// Backoffice: /admin (estadísticas), /admin/datos.json (todo en JSON) y /admin/linkedin (admin-linkedin.js).
+// Protegido con usuario y contraseña (ADMIN_PASSWORD en Vercel) mediante la autenticación básica del navegador.
+// Las páginas no llevan JavaScript; los cambios van por formularios POST que solo se aceptan desde la propia web.
+// Todo lo que escriben los visitantes se escapa antes de pintarlo.
 
 import { createHash, timingSafeEqual } from "node:crypto";
-import { db, ipOf, limiter } from "./http.js";
+import { db, ipOf, limiter, sameOrigin } from "./http.js";
 import { madridDay } from "./store.js";
 
 const failed = limiter(10, 15 * 60 * 1000); // intentos fallidos de contraseña por IP
@@ -35,13 +36,17 @@ const CLICKS = {
   "temas-probar": "Probar temas",
   idioma: "Cambiar idioma",
   modo: "Modo claro / oscuro",
+  "cv-contacto": "Descargar CV (contacto)",
+  "recruiter-abrir": "Abrir modo recruiter",
+  "recruiter-email": "Escríbeme (modo recruiter)",
+  "recruiter-cv": "Descargar CV (modo recruiter)",
 };
 
-const esc = (v) =>
+export const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const SECURITY = {
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+export const SECURITY = {
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
@@ -72,8 +77,31 @@ function authorized(request) {
   return okUser && okPass;
 }
 
-const plain = (body, status, extra = {}) =>
+export const plain = (body, status, extra = {}) =>
   new Response(body, { status, headers: { ...SECURITY, "Content-Type": "text/plain; charset=utf-8", ...extra } });
+
+// Vuelve a una página del panel tras un formulario (303: el navegador la pide con GET).
+export const goTo = (path, extra = {}) => new Response(null, { status: 303, headers: { ...SECURITY, Location: path, ...extra } });
+export const html = (body) => new Response(body, { headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
+
+// Todas las rutas del panel pasan por aquí: contraseña, base de datos y, en los POST, que vengan de la propia web.
+export async function guarded(request, handler) {
+  if (!process.env.ADMIN_PASSWORD) return plain("Falta la contraseña: vercel env add ADMIN_PASSWORD production", 503);
+  const sql = db();
+  if (!sql) return plain("Falta la base de datos (DATABASE_URL). Mira README.md, apartado Backoffice.", 503);
+
+  if (!authorized(request)) {
+    if (request.headers.get("Authorization") && failed(ipOf(request))) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
+    return plain("Necesitas la contraseña del backoffice.", 401, { "WWW-Authenticate": 'Basic realm="Backoffice", charset="UTF-8"' });
+  }
+  if (request.method === "POST" && !sameOrigin(request)) return plain("Solo se aceptan cambios desde el propio panel.", 403);
+  try {
+    return await handler(sql, request);
+  } catch (err) {
+    console.error(err);
+    return plain("Algo ha fallado en el servidor. Vuelve atrás e inténtalo de nuevo.", 500);
+  }
+}
 
 // ---------- Datos ----------
 
@@ -84,7 +112,8 @@ async function load(sql, days) {
   const [totals] = await all(
     `SELECT COUNT(*)::int AS visits, ROUND(AVG(NULLIF(duration, 0)))::int AS "avgSecs" FROM visits WHERE ts >= $1`);
   const [chatTotals] = await all(
-    `SELECT COUNT(*)::int AS chats, COALESCE(SUM(turns), 0)::int AS questions, COUNT(DISTINCT visit_id)::int AS "visitsWithChat"
+    `SELECT COUNT(*)::int AS chats, COALESCE(SUM(turns), 0)::int AS questions, COUNT(DISTINCT visit_id)::int AS "visitsWithChat",
+            (SELECT COUNT(*)::int FROM chats) AS "allChats"
      FROM chats WHERE updated >= $1`);
   const [sources] = await all(
     `SELECT COUNT(*) FILTER (WHERE source = 'ai')::int AS ai, COUNT(*) FILTER (WHERE source = 'local')::int AS local,
@@ -117,6 +146,87 @@ async function load(sql, days) {
   for (const m of messages) byChat.get(m.chat_id)?.messages.push(m);
   return { days, since, totals, chatTotals, sources, perDay, refs, countries, cities, devices, systems, langs, sections, clicks, unanswered, chats: [...byChat.values()] };
 }
+
+// ---------- Estructura común de las páginas ----------
+
+const STYLE = `:root{--bg:#f3f3f3;--surface:#fff;--text:#141414;--muted:#5c5c64;--line:#e2e2e5;--accent:#c98a12;--soft:#c98a1222;--danger:#b3261e;--danger-soft:#b3261e1f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--surface:#17171a;--text:#f3f3f3;--muted:#a0a0a8;--line:#2a2a2f;--accent:#f2b84b;--soft:#f2b84b22;--danger:#ff8a80;--danger-soft:#ff8a8024}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Geist","Inter",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:28px}
+h1{margin:0;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+h1 svg{width:46px;height:auto}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tabs{margin-left:0;gap:4px}.tabs a{border-color:transparent;color:var(--muted);font-weight:550}.tabs a[aria-current]{background:var(--soft);border-color:transparent;color:var(--text);font-weight:600}
+nav a{padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.88rem}
+nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#141414;font-weight:600}
+nav a.json{border-style:dashed}
+h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi b{display:block;font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}.kpi span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line)}
+.chart span{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-width:2px}
+.chart__axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:6px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.9rem}
+.bars__n small{color:var(--muted);margin-left:8px;font-size:.78rem}
+.bars__track{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars__track span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.empty{color:var(--muted);margin:0}
+.conv{border-top:1px solid var(--line)}.conv:first-of-type{border-top:0}
+.conv summary{cursor:pointer;padding:12px 0;list-style:none;display:grid;gap:2px}
+.conv summary::-webkit-details-marker{display:none}
+.conv summary:hover .conv__q{color:var(--accent)}
+.conv__q{font-weight:550}.conv__meta{color:var(--muted);font-size:.82rem}
+.missed{margin:0;padding:0;list-style:none}.missed li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.missed li:first-child{border-top:0}.missed small{color:var(--muted);white-space:nowrap}
+.tag{font-size:.7rem;padding:1px 6px;border-radius:99px;background:var(--soft);color:var(--text)}
+.msgs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.msg--user{justify-self:end;background:var(--soft);border-color:transparent}
+.msg__who{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.82rem;margin-top:24px}
+.btn{font:inherit;font-size:.88rem;line-height:1.2;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#141414;font-weight:600}
+.btn--danger{color:var(--danger);border-color:var(--danger)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.confirm{display:inline-block}.confirm summary{list-style:none}.confirm summary::-webkit-details-marker{display:none}
+.confirm[open]{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:4px}
+.confirm p{margin:10px 0}
+.flash{padding:12px 16px;border-radius:12px;background:var(--soft);margin-bottom:16px}.flash--error{background:var(--danger-soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:14px}.head h2{margin:0}
+label{display:block;font-weight:550;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:300px;resize:vertical;line-height:1.55}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){nav{margin-left:0}.msg{max-width:92%}}
+`;
+
+const LOGO = `<svg viewBox="-34 0 174 84" aria-hidden="true"><path d="M34 0L106 0L112.1 15L27.9 15Z" fill="var(--accent)"/><path d="M25.5 21L114.5 21L140 84L111 84L92 37L84 37L84 84L56 84L56 37L48 37L29 84L-34 84L-19.4 48L0.6 48L-6.7 66L7.3 66Z" fill="currentColor"/></svg>`;
+
+// active: "stats" | "linkedin"; extra: lo que va a la derecha de la cabecera.
+export function layout(active, extra, content) {
+  const tab = (key, href, label) => `<a href="${href}"${key === active ? ' aria-current="page"' : ""}>${label}</a>`;
+  return `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>${active === "linkedin" ? "Mi LinkedIn" : "Estadísticas"} · Backoffice</title>
+<style>
+${STYLE}</style></head><body><div class="wrap">
+<header>
+  <h1>${LOGO}Backoffice</h1>
+  <nav class="tabs" aria-label="Secciones">${tab("stats", "/admin", "Estadísticas")}${tab("linkedin", "/admin/linkedin", "Mi LinkedIn")}</nav>
+  ${extra}
+</header>
+${content}
+</div></body></html>`;
+}
+
+// Aviso tras un cambio: { text, error }.
+export const flash = (n) => (n?.text ? `<p class="flash${n.error ? " flash--error" : ""}" role="status">${esc(n.text)}</p>` : "");
 
 // ---------- Página ----------
 
@@ -157,7 +267,7 @@ function daily(perDay, days) {
     <div class="chart__axis"><span>${esc(fmtDay(list[0].day))}</span><span>Hoy</span></div>`;
 }
 
-function chatItem(c) {
+function chatItem(c, days) {
   const first = c.messages.find((m) => m.role === "user")?.text || "(sin preguntas)";
   const missed = c.messages.filter((m) => m.source === "fallback").length;
   const meta = [country(c.country), c.city, DEVICE_LABEL[c.device] ?? c.device, c.os, LANGS[c.lang] ?? c.lang].filter(Boolean).join(" · ");
@@ -171,6 +281,10 @@ function chatItem(c) {
         <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "fallback" ? "Sin respuesta preparada" : m.source === "ai" ? "Respuesta preparada · elegida por IA" : "Respuesta preparada"}</span>
         <p>${esc(m.text)}</p>
       </li>`).join("")}</ol>
+    <form method="post" action="/admin/chats/borrar" class="actions" style="margin:0 0 16px">
+      <input type="hidden" name="id" value="${esc(c.id)}"><input type="hidden" name="dias" value="${days}">
+      <button class="btn btn--danger">Borrar esta conversación</button>
+    </form>
   </details>`;
 }
 
@@ -185,55 +299,9 @@ function page(d) {
     ["Conversaciones", d.chatTotals.chats],
     ["Preguntas al chat", d.chatTotals.questions],
   ];
-  return `<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Backoffice · Jose Messa</title>
-<style>
-:root{--bg:#f3f3f3;--surface:#fff;--text:#141414;--muted:#5c5c64;--line:#e2e2e5;--accent:#c98a12;--soft:#c98a1222;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d0f;--surface:#17171a;--text:#f3f3f3;--muted:#a0a0a8;--line:#2a2a2f;--accent:#f2b84b;--soft:#f2b84b22}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Geist","Inter",system-ui,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:28px}
-h1{margin:0;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
-h1 svg{width:46px;height:auto}
-nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-nav a{padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.88rem}
-nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#141414;font-weight:600}
-nav a.json{border-style:dashed}
-h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.kpi b{display:block;font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}.kpi span{color:var(--muted);font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
-.chart{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line)}
-.chart span{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-width:2px}
-.chart__axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:6px}
-.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.9rem}
-.bars__n small{color:var(--muted);margin-left:8px;font-size:.78rem}
-.bars__track{grid-column:1/-1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
-.bars__track span{display:block;height:100%;background:var(--accent);border-radius:99px}
-.empty{color:var(--muted);margin:0}
-.conv{border-top:1px solid var(--line)}.conv:first-of-type{border-top:0}
-.conv summary{cursor:pointer;padding:12px 0;list-style:none;display:grid;gap:2px}
-.conv summary::-webkit-details-marker{display:none}
-.conv summary:hover .conv__q{color:var(--accent)}
-.conv__q{font-weight:550}.conv__meta{color:var(--muted);font-size:.82rem}
-.missed{margin:0;padding:0;list-style:none}.missed li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.missed li:first-child{border-top:0}.missed small{color:var(--muted);white-space:nowrap}
-.tag{font-size:.7rem;padding:1px 6px;border-radius:99px;background:var(--soft);color:var(--text)}
-.msgs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
-.msg{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.msg--user{justify-self:end;background:var(--soft);border-color:transparent}
-.msg__who{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
-.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.note{color:var(--muted);font-size:.82rem;margin-top:24px}
-@media (max-width:640px){nav{margin-left:0}.msg{max-width:92%}}
-</style></head><body><div class="wrap">
-<header>
-  <h1><svg viewBox="-34 0 174 84" aria-hidden="true"><path d="M34 0L106 0L112.1 15L27.9 15Z" fill="var(--accent)"/><path d="M25.5 21L114.5 21L140 84L111 84L92 37L84 37L84 84L56 84L56 37L48 37L29 84L-34 84L-19.4 48L0.6 48L-6.7 66L7.3 66Z" fill="currentColor"/></svg>Backoffice</h1>
-  <nav aria-label="Periodo">${PERIODS.map((p) => `<a href="?dias=${p}"${p === d.days ? ' aria-current="page"' : ""}>${p === 365 ? "1 año" : `${p} días`}</a>`).join("")}
-    <a class="json" href="/admin/datos.json?dias=${d.days}">Descargar JSON</a></nav>
-</header>
+  const periods = `<nav aria-label="Periodo">${PERIODS.map((p) => `<a href="?dias=${p}"${p === d.days ? ' aria-current="page"' : ""}>${p === 365 ? "1 año" : `${p} días`}</a>`).join("")}
+    <a class="json" href="/admin/datos.json?dias=${d.days}">Descargar JSON</a></nav>`;
+  return layout("stats", periods, `${flash(d.notice)}
 
 <section class="kpis">${kpis.map(([k, val]) => `<div class="card kpi"><b>${esc(val)}</b><span>${esc(k)}</span></div>`).join("")}</section>
 
@@ -261,38 +329,56 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 </section>
 
 <section class="card">
-  <h2>Conversaciones del chat</h2>
-  ${d.chats.length ? d.chats.map(chatItem).join("") : `<p class="empty">Todavía nadie ha usado el chat en este periodo.</p>`}
+  <div class="head"><h2>Conversaciones del chat</h2>
+  ${d.chatTotals.allChats ? `<details class="confirm"><summary class="btn btn--danger">Borrar todas…</summary>
+    <form method="post" action="/admin/chats/borrar"><p>Se borrarán las ${d.chatTotals.allChats} conversaciones guardadas, de cualquier fecha. No se puede deshacer. Las visitas no se tocan.</p>
+    <input type="hidden" name="todas" value="1"><input type="hidden" name="dias" value="${d.days}">
+    <button class="btn btn--danger">Sí, borrar todas</button></form></details>` : ""}</div>
+  ${d.chats.length ? d.chats.map((c) => chatItem(c, d.days)).join("") : `<p class="empty">Todavía nadie ha usado el chat en este periodo.</p>`}
   ${d.chats.length === CHAT_LIMIT ? `<p class="note">Se muestran las ${CHAT_LIMIT} más recientes. El resto está en el JSON.</p>` : ""}
 </section>
 
-<p class="note">Sin cookies ni IPs: cada visita tiene un identificador aleatorio que solo dura mientras la página está abierta. No se cuentan los robots ni las visitas desde un navegador con <code>?notrack=1</code>. Los datos de más de un año se borran solos.</p>
-</div></body></html>`;
+<p class="note">Sin cookies ni IPs: cada visita tiene un identificador aleatorio que solo dura mientras la página está abierta. No se cuentan los robots ni las visitas desde un navegador con <code>?notrack=1</code>. Los datos de más de un año se borran solos.</p>`);
 }
 
 // ---------- Rutas ----------
 
-// GET /admin y /admin/datos.json (vercel.json los reescribe a api/admin.js y api/admin-json.js).
-export async function handleAdmin(request, { asJson = false } = {}) {
-  if (request.method !== "GET") return plain("Método no permitido", 405);
-  if (!process.env.ADMIN_PASSWORD) return plain("Falta la contraseña: vercel env add ADMIN_PASSWORD production", 503);
-  const sql = db();
-  if (!sql) return plain("Falta la base de datos (DATABASE_URL). Mira README.md, apartado Backoffice.", 503);
+const NOTICES = {
+  borrada: { text: "Conversación borrada." },
+  borradas: { text: "Se han borrado todas las conversaciones." },
+};
+const daysOf = (v) => (PERIODS.includes(Number(v)) ? Number(v) : 30);
 
-  if (!authorized(request)) {
-    if (request.headers.get("Authorization") && failed(ipOf(request))) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
-    return plain("Necesitas la contraseña del backoffice.", 401, { "WWW-Authenticate": 'Basic realm="Backoffice", charset="UTF-8"' });
-  }
+// GET /admin (api/admin.js)
+export const statsPage = (request) => guarded(request, async (sql) => {
+  const q = new URL(request.url).searchParams;
+  const data = await load(sql, daysOf(q.get("dias")));
+  return html(page({ ...data, notice: NOTICES[q.get("ok")] }));
+});
 
-  const asked = Number(new URL(request.url).searchParams.get("dias"));
-  const days = PERIODS.includes(asked) ? asked : 30;
+// GET /admin/datos.json (api/admin-json.js)
+export const statsJson = (request) => guarded(request, async (sql) => {
+  const days = daysOf(new URL(request.url).searchParams.get("dias"));
   const data = await load(sql, days);
+  return new Response(JSON.stringify(data, null, 2), {
+    headers: { ...SECURITY, "Content-Type": "application/json; charset=utf-8",
+      "Content-Disposition": `attachment; filename="backoffice-${madridDay(Date.now())}-${days}dias.json"` },
+  });
+});
 
-  if (asJson) {
-    return new Response(JSON.stringify(data, null, 2), {
-      headers: { ...SECURITY, "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": `attachment; filename="backoffice-${madridDay(Date.now())}-${days}dias.json"` },
-    });
+// POST /admin/chats/borrar (api/admin-chats.js): una conversación (id) o todas (todas=1).
+export const deleteChats = (request) => guarded(request, async (sql) => {
+  const form = await request.formData();
+  const days = daysOf(form.get("dias"));
+  if (form.get("todas") === "1") {
+    await sql.transaction([sql.query("DELETE FROM messages"), sql.query("DELETE FROM chats")]);
+    return goTo(`/admin?dias=${days}&ok=borradas`);
   }
-  return new Response(page(data), { headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
-}
+  const id = String(form.get("id") || "");
+  if (!/^[a-z0-9-]{8,40}$/i.test(id)) return plain("Conversación no válida.", 400);
+  await sql.transaction([
+    sql.query("DELETE FROM messages WHERE chat_id = $1", [id]),
+    sql.query("DELETE FROM chats WHERE id = $1", [id]),
+  ]);
+  return goTo(`/admin?dias=${days}&ok=borrada`);
+});

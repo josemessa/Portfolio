@@ -53,3 +53,28 @@ CREATE TABLE IF NOT EXISTS messages (
   source  TEXT                       -- local | ai (elegida por IA) | fallback (solo en las respuestas)
 );
 CREATE INDEX IF NOT EXISTS messages_chat ON messages (chat_id, ts);
+
+-- Mi LinkedIn: borradores semanales escritos por IA y lo publicado.
+CREATE TABLE IF NOT EXISTS linkedin_posts (
+  id         BIGSERIAL PRIMARY KEY,
+  created    BIGINT NOT NULL,
+  status     TEXT NOT NULL DEFAULT 'draft', -- draft | published
+  topic      TEXT NOT NULL DEFAULT '',      -- tema, para no repetirlo en las semanas siguientes
+  text       TEXT NOT NULL,
+  image      TEXT,                          -- imagen en base64 (JPEG)
+  image_type TEXT,
+  image_alt  TEXT NOT NULL DEFAULT '',
+  image_prompt TEXT NOT NULL DEFAULT '',    -- descripción para volver a dibujarla
+  model      TEXT NOT NULL DEFAULT '',
+  published  BIGINT,
+  post_urn   TEXT,                          -- identificador del post en LinkedIn
+  error      TEXT                           -- último fallo al crear la imagen o publicar
+);
+CREATE INDEX IF NOT EXISTS linkedin_posts_status ON linkedin_posts (status, created);
+
+-- Ajustes guardados por el panel. "linkedin": el permiso de LinkedIn, cifrado.
+CREATE TABLE IF NOT EXISTS settings (
+  key     TEXT PRIMARY KEY,
+  value   TEXT NOT NULL,
+  updated BIGINT NOT NULL
+);

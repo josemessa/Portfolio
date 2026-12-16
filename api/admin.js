@@ -1,4 +1,4 @@
-// GET /admin: el panel del backoffice, con contraseña (server/admin.js).
-import { handleAdmin } from "../server/admin.js";
+// GET /admin: estadísticas del backoffice, con contraseña (server/admin.js).
+import { statsPage } from "../server/admin.js";
 
-export const GET = (request) => handleAdmin(request);
+export const GET = statsPage;
