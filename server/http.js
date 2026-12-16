@@ -27,6 +27,24 @@ export const ipOf = (request) =>
   request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "?").split(",")[0].trim();
 export const countryOf = (request) => text(request.headers.get("x-vercel-ip-country"), 2);
 
+// Ciudad aproximada (Vercel la manda codificada para URL); a menudo es la de la operadora o la VPN.
+export function cityOf(request) {
+  try { return text(decodeURIComponent(request.headers.get("x-vercel-ip-city") || ""), 60); }
+  catch { return ""; }
+}
+
+// Sistema operativo, sin versión, a partir del navegador.
+export function osOf(request) {
+  const ua = request.headers.get("user-agent") || "";
+  if (/iPhone|iPad|iPod/.test(ua)) return "iOS";
+  if (/Android/.test(ua)) return "Android";
+  if (/CrOS/.test(ua)) return "ChromeOS";
+  if (/Windows/.test(ua)) return "Windows";
+  if (/Mac OS X|Macintosh/.test(ua)) return "macOS";
+  if (/Linux|X11/.test(ua)) return "Linux";
+  return "";
+}
+
 // Límite por IP en memoria: es aproximado (cada instancia lleva su cuenta),
 // suficiente para frenar abusos en un portfolio con poco tráfico.
 export function limiter(max, windowMs) {

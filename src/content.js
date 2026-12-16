@@ -240,7 +240,7 @@ export const content = {
       typing: "Escribiendo",
       note: "Respuestas generadas por IA a partir de mi perfil. Para algo importante,",
       noteLink: "escríbeme",
-      privacy: "Las conversaciones se guardan de forma anónima para mejorar las respuestas.",
+      privacy: "Las conversaciones se guardan, sin datos personales, para mejorar las respuestas.",
     },
   },
 
@@ -472,7 +472,7 @@ export const content = {
       typing: "Typing",
       note: "AI-generated answers based on my profile. For anything important,",
       noteLink: "email me",
-      privacy: "Conversations are stored anonymously to improve the answers.",
+      privacy: "Conversations are stored, without personal data, to improve the answers.",
     },
   },
 };

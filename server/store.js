@@ -1,10 +1,11 @@
 // Estadísticas de la web y registro del chat, guardados en Neon Postgres.
 //
 // Sin cookies ni datos personales: la visita lleva un identificador aleatorio que solo vive
-// mientras la página está abierta, el país lo da Vercel y la IP no se guarda nunca.
+// mientras la página está abierta, el país y la ciudad aproximada los da Vercel, el sistema
+// operativo sale del navegador y la IP no se guarda nunca.
 // Los datos de más de un año se borran cada noche (api/cleanup.js).
 
-import { countryOf, db, ipOf, json, limiter, text } from "./http.js";
+import { cityOf, countryOf, db, ipOf, json, limiter, osOf, text } from "./http.js";
 
 const limitedTrack = limiter(300, 10 * 60 * 1000); // eventos por IP cada 10 minutos
 const limitedLog = limiter(60, 10 * 60 * 1000);    // mensajes del chat por IP cada 10 minutos
@@ -54,10 +55,10 @@ export async function handleTrack(request) {
   if (b.type === "visit") {
     const own = new URL(request.headers.get("origin")).hostname.replace(/^www\./, "");
     await sql.query(
-      `INSERT INTO visits (id, ts, day, ref, src, country, device, lang) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      `INSERT INTO visits (id, ts, day, ref, src, country, city, device, os, lang) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        ON CONFLICT (id) DO NOTHING`,
       [b.id, now, madridDay(now), refHost(b.ref, own), text(b.src, 40).toLowerCase(),
-        countryOf(request), deviceOf(Number(b.w) || 0), b.lang === "en" ? "en" : "es"],
+        countryOf(request), cityOf(request), deviceOf(Number(b.w) || 0), osOf(request), b.lang === "en" ? "en" : "es"],
     );
   } else if (b.type === "event") {
     const kind = b.kind === "section" ? "section" : b.kind === "click" ? "click" : null;
@@ -94,10 +95,10 @@ export async function handleLog(request) {
 
   await sql.transaction([
     sql.query(
-      `INSERT INTO chats (id, visit_id, started, updated, lang, country, device, turns)
-       VALUES ($1, $2, $3, $3, $4, $5, $6, 1)
+      `INSERT INTO chats (id, visit_id, started, updated, lang, country, city, device, os, turns)
+       VALUES ($1, $2, $3, $3, $4, $5, $6, $7, $8, 1)
        ON CONFLICT (id) DO UPDATE SET updated = EXCLUDED.updated, turns = chats.turns + 1`,
-      [b.chat, visit, now, b.lang === "en" ? "en" : "es", countryOf(request), device],
+      [b.chat, visit, now, b.lang === "en" ? "en" : "es", countryOf(request), cityOf(request), device, osOf(request)],
     ),
     sql.query("INSERT INTO messages (chat_id, ts, role, text, source) VALUES ($1, $2, 'user', $3, NULL)", [b.chat, now, q]),
     sql.query("INSERT INTO messages (chat_id, ts, role, text, source) VALUES ($1, $2, 'assistant', $3, $4)", [b.chat, now + 1, a, source]),

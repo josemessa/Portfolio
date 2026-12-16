@@ -10,10 +10,14 @@ CREATE TABLE IF NOT EXISTS visits (
   src      TEXT NOT NULL DEFAULT '', -- ?utm_source= o ?ref= del enlace
   country  TEXT NOT NULL DEFAULT '',
   device   TEXT NOT NULL DEFAULT '',
+  city     TEXT NOT NULL DEFAULT '', -- aproximada, por la IP (la IP no se guarda)
+  os       TEXT NOT NULL DEFAULT '', -- Windows | macOS | Linux | Android | iOS | ChromeOS
   lang     TEXT NOT NULL DEFAULT '',
   duration INTEGER NOT NULL DEFAULT 0 -- segundos con la página visible
 );
 CREATE INDEX IF NOT EXISTS visits_ts ON visits (ts);
+ALTER TABLE visits ADD COLUMN IF NOT EXISTS city TEXT NOT NULL DEFAULT '';
+ALTER TABLE visits ADD COLUMN IF NOT EXISTS os TEXT NOT NULL DEFAULT '';
 
 -- Secciones vistas y clics: cada uno cuenta una vez por visita.
 CREATE TABLE IF NOT EXISTS events (
@@ -33,9 +37,13 @@ CREATE TABLE IF NOT EXISTS chats (
   lang     TEXT NOT NULL DEFAULT '',
   country  TEXT NOT NULL DEFAULT '',
   device   TEXT NOT NULL DEFAULT '',
+  city     TEXT NOT NULL DEFAULT '',
+  os       TEXT NOT NULL DEFAULT '',
   turns    INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS chats_updated ON chats (updated);
+ALTER TABLE chats ADD COLUMN IF NOT EXISTS city TEXT NOT NULL DEFAULT '';
+ALTER TABLE chats ADD COLUMN IF NOT EXISTS os TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS messages (
   chat_id TEXT NOT NULL,

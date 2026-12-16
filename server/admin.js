@@ -92,15 +92,17 @@ async function load(sql, days) {
      FROM messages WHERE role = 'assistant' AND ts >= $1`);
   const group = (col) => all(
     `SELECT ${col} AS k, COUNT(*)::int AS n FROM visits WHERE ts >= $1 GROUP BY 1 ORDER BY n DESC LIMIT 10`);
-  const [perDay, refs, countries, devices, langs, sections, clicks, chats, messages, unanswered] = await Promise.all([
+  const [perDay, refs, countries, cities, devices, systems, langs, sections, clicks, chats, messages, unanswered] = await Promise.all([
     all("SELECT day AS k, COUNT(*)::int AS n FROM visits WHERE ts >= $1 GROUP BY day"),
     group("CASE WHEN src != '' THEN src || ' (enlace)' WHEN ref != '' THEN ref ELSE 'Directo' END"),
     group("country"),
+    group("CASE WHEN city != '' THEN city ELSE 'Desconocida' END"),
     group("device"),
+    group("CASE WHEN os != '' THEN os ELSE 'Desconocido' END"),
     group("lang"),
     all("SELECT name AS k, COUNT(*)::int AS n FROM events WHERE kind = 'section' AND ts >= $1 GROUP BY name"),
     all("SELECT name AS k, COUNT(*)::int AS n FROM events WHERE kind = 'click' AND ts >= $1 GROUP BY name ORDER BY n DESC"),
-    all(`SELECT id, started::float8 AS started, updated::float8 AS updated, lang, country, device, turns FROM chats
+    all(`SELECT id, started::float8 AS started, updated::float8 AS updated, lang, country, city, device, os, turns FROM chats
          WHERE updated >= $1 ORDER BY updated DESC LIMIT ${CHAT_LIMIT}`),
     all(`SELECT m.chat_id, m.ts::float8 AS ts, m.role, m.text, m.source FROM messages m
          JOIN (SELECT id FROM chats WHERE updated >= $1 ORDER BY updated DESC LIMIT ${CHAT_LIMIT}) c ON c.id = m.chat_id
@@ -113,7 +115,7 @@ async function load(sql, days) {
   ]);
   const byChat = new Map(chats.map((c) => [c.id, { ...c, messages: [] }]));
   for (const m of messages) byChat.get(m.chat_id)?.messages.push(m);
-  return { days, since, totals, chatTotals, sources, perDay, refs, countries, devices, langs, sections, clicks, unanswered, chats: [...byChat.values()] };
+  return { days, since, totals, chatTotals, sources, perDay, refs, countries, cities, devices, systems, langs, sections, clicks, unanswered, chats: [...byChat.values()] };
 }
 
 // ---------- Página ----------
@@ -158,7 +160,7 @@ function daily(perDay, days) {
 function chatItem(c) {
   const first = c.messages.find((m) => m.role === "user")?.text || "(sin preguntas)";
   const missed = c.messages.filter((m) => m.source === "fallback").length;
-  const meta = [country(c.country), DEVICE_LABEL[c.device] ?? c.device, LANGS[c.lang] ?? c.lang].filter(Boolean).join(" · ");
+  const meta = [country(c.country), c.city, DEVICE_LABEL[c.device] ?? c.device, c.os, LANGS[c.lang] ?? c.lang].filter(Boolean).join(" · ");
   return `<details class="conv">
     <summary>
       <span class="conv__q">${esc(first.length > 110 ? `${first.slice(0, 110)}…` : first)}</span>
@@ -244,8 +246,12 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 </section>
 <section class="grid">
   <div class="card"><h2>Países</h2>${bars(d.countries, v, country)}</div>
-  <div class="card"><h2>Dispositivo</h2>${bars(d.devices, v, (k) => DEVICE_LABEL[k] ?? k)}</div>
+  <div class="card"><h2>Ciudades <small style="color:var(--muted);font-weight:400">· aproximadas</small></h2>${bars(d.cities, v)}</div>
   <div class="card"><h2>Idioma de la web</h2>${bars(d.langs, v, (k) => LANGS[k] ?? k)}</div>
+</section>
+<section class="grid">
+  <div class="card"><h2>Dispositivo</h2>${bars(d.devices, v, (k) => DEVICE_LABEL[k] ?? k)}</div>
+  <div class="card"><h2>Sistema operativo</h2>${bars(d.systems, v)}</div>
 </section>
 
 <section class="card">

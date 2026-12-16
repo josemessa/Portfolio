@@ -1,6 +1,7 @@
 // Estadísticas de visitas para el backoffice (api/track.js y server/store.js).
 //
-// Sin cookies ni datos personales: el identificador de la visita es aleatorio y solo vive en
+// Sin cookies ni datos personales (país, ciudad aproximada y sistema operativo los saca el servidor):
+// el identificador de la visita es aleatorio y solo vive en
 // memoria mientras la página está abierta. Se cuenta: de dónde llega, idioma, ancho de pantalla,
 // hasta qué secciones baja, qué botones pulsa (los que llevan data-track) y cuánto tiempo pasa.
 //
