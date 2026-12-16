@@ -48,7 +48,9 @@ export const esc = (v) =>
 export const SECURITY = {
   "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "X-Frame-Options": "DENY",
-  "Referrer-Policy": "no-referrer",
+  // same-origin y no no-referrer: con no-referrer el navegador manda "Origin: null" en los formularios
+  // y no se podría comprobar que vienen del propio panel.
+  "Referrer-Policy": "same-origin",
   "X-Content-Type-Options": "nosniff",
   "X-Robots-Tag": "noindex, nofollow",
   "Cache-Control": "no-store",
@@ -84,6 +86,14 @@ export const plain = (body, status, extra = {}) =>
 export const goTo = (path, extra = {}) => new Response(null, { status: 303, headers: { ...SECURITY, Location: path, ...extra } });
 export const html = (body) => new Response(body, { headers: { ...SECURITY, "Content-Type": "text/html; charset=utf-8" } });
 
+// Un formulario enviado desde el propio panel: lo dice el navegador con Sec-Fetch-Site
+// (todos los actuales) o, si no la manda, con la cabecera Origin.
+function fromPanel(request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  return sameOrigin(request);
+}
+
 // Todas las rutas del panel pasan por aquí: contraseña, base de datos y, en los POST, que vengan de la propia web.
 export async function guarded(request, handler) {
   if (!process.env.ADMIN_PASSWORD) return plain("Falta la contraseña: vercel env add ADMIN_PASSWORD production", 503);
@@ -94,7 +104,7 @@ export async function guarded(request, handler) {
     if (request.headers.get("Authorization") && failed(ipOf(request))) return plain("Demasiados intentos. Prueba dentro de 15 minutos.", 429);
     return plain("Necesitas la contraseña del backoffice.", 401, { "WWW-Authenticate": 'Basic realm="Backoffice", charset="UTF-8"' });
   }
-  if (request.method === "POST" && !sameOrigin(request)) return plain("Solo se aceptan cambios desde el propio panel.", 403);
+  if (request.method === "POST" && !fromPanel(request)) return plain("Solo se aceptan cambios desde el propio panel.", 403);
   try {
     return await handler(sql, request);
   } catch (err) {
