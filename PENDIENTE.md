@@ -1,21 +1,22 @@
 # Pendiente
 
-Notas para retomar el trabajo. Última actualización: 15/12/2026.
+Notas para retomar el trabajo. Última actualización: 16/12/2026.
 
 ## Chatbot ("Pregúntame")
 
-**Ya hecho** (en `main`, todavía sin publicar en la web):
+**Ya hecho** (en `main` y publicado):
 
 - Botón flotante abajo a la izquierda que abre la ventana de chat (`src/chat/`).
 - Respuestas sin IA en `src/chat/faq.js`, en primera persona y solo con la información de la web.
-- Worker de Cloudflare preparado en `chat-worker/` para usar una IA gratuita (Gemini o Groq). Los pasos para ponerlo en marcha están en `chat-worker/README.md`.
+- Worker de Cloudflare preparado en `chat-worker/` como backoffice de visitas y del chat. Los pasos para ponerlo en marcha están en `chat-worker/README.md`.
 
 **Falta:**
 
 1. ~~Responder las preguntas de recruiter~~: hecho el 15/12/2026. Las respuestas están en `chat-worker/perfil.md` y en `src/chat/faq.js`.
 2. ~~Decidir si se guardan las preguntas~~: hecho el 15/12/2026. Hay un backoffice con visitas y conversaciones (Cloudflare D1, panel en `/admin` del Worker).
-3. **Activar el Worker** (IA + backoffice) siguiendo los 8 pasos de `chat-worker/README.md`: cuenta de Cloudflare, clave de Gemini, base de datos D1, secretos y `wrangler deploy`.
-4. **Volver a publicar la web** con `npm run deploy` después de poner `VITE_CHAT_API` en `.env.production.local`. Hasta entonces la web publicada no registra visitas y el chat usa solo las respuestas escritas a mano.
+3. **Activar el Worker del backoffice** siguiendo los 7 pasos de `chat-worker/README.md`: cuenta de Cloudflare, base de datos D1, contraseña y `wrangler deploy`. No hace falta clave de IA: el 16/12/2026 se decidió que el chat conteste siempre con las respuestas preparadas.
+4. **Volver a publicar la web** con `npm run deploy` después de poner `VITE_CHAT_API` en `.env.production.local`.
+5. **Revisar de vez en cuando** la lista «Preguntas sin respuesta preparada» del backoffice y añadir respuestas a `src/chat/faq.js`.
 
 ## Calendario de temas
 

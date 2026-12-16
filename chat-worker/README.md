@@ -1,13 +1,12 @@
-# Worker del portfolio: chat con IA y backoffice
+# Worker del portfolio: backoffice de visitas y del chat
 
-Este Worker de Cloudflare hace dos cosas para la web:
+Este Worker de Cloudflare es el **backoffice** de la web: guarda las visitas y las conversaciones del chat en una base de datos (D1) y te las enseña en un panel privado con contraseña, `https://portfolio-chat.TU-USUARIO.workers.dev/admin`.
 
-- **Chat con IA.** La web le manda la pregunta, el Worker le añade `perfil.md` y las reglas, y se la pasa a una IA gratuita (Gemini). Si la IA falla o se acaba la cuota, la web contesta sola con las respuestas preparadas de `src/chat/faq.js`.
-- **Backoffice.** Guarda las visitas de la web y las conversaciones del chat en una base de datos (D1) y te las enseña en un panel privado con contraseña: `https://portfolio-chat.TU-USUARIO.workers.dev/admin`.
+El chat **no usa IA**: contesta siempre con las respuestas preparadas de `src/chat/faq.js`, para que todo lo que diga sea tuyo. Las preguntas que no sabe contestar aparecen en el backoffice, y así sabes qué respuestas añadir.
 
-Todo es gratuito: la cuenta de Cloudflare, el Worker, la base de datos y la IA. Las claves y la contraseña se guardan en Cloudflare y nunca llegan al navegador.
+Todo es gratuito: la cuenta de Cloudflare, el Worker y la base de datos. La contraseña se guarda en Cloudflare y nunca llega al navegador.
 
-Mientras el Worker no esté conectado, la web funciona igual que ahora: chat con respuestas preparadas y sin estadísticas.
+Mientras el Worker no esté conectado, la web funciona igual: el chat responde, pero no se guardan estadísticas.
 
 ## Puesta en marcha (una sola vez)
 
@@ -19,13 +18,7 @@ Necesitas unos 15 minutos. Todos los comandos se ejecutan desde la carpeta `chat
 2. Confirma el email con el enlace que te llega.
 3. Ya dentro, si te pregunta qué quieres hacer o te ofrece añadir un dominio, sáltalo: para esto no hace falta ningún dominio.
 
-### 2. Pide la clave de la IA (Gemini)
-
-Entra en https://aistudio.google.com con tu cuenta de Google y pulsa **Get API key** y luego **Create API key**. Copia la clave. El nivel gratuito no pide tarjeta.
-
-En la misma web, mira qué modelo "Flash" está en el nivel gratuito. Si no es `gemini-2.5-flash`, cambia `GEMINI_MODEL` en `wrangler.toml`.
-
-### 3. Conecta tu ordenador con Cloudflare
+### 2. Conecta tu ordenador con Cloudflare
 
 ```bash
 cd chat-worker
@@ -34,7 +27,7 @@ npx wrangler@latest login
 
 Se abre el navegador: pulsa **Allow**. Usa siempre `npx wrangler@latest` para tener la versión al día.
 
-### 4. Crea la base de datos del backoffice
+### 3. Crea la base de datos del backoffice
 
 ```bash
 npx wrangler@latest d1 create portfolio-data
@@ -46,16 +39,15 @@ Te devuelve un bloque con una línea `database_id = "…"`. Copia ese valor y p�
 npx wrangler@latest d1 migrations apply portfolio-data --remote
 ```
 
-### 5. Guarda la contraseña del backoffice y la clave de la IA
+### 4. Guarda la contraseña del backoffice
 
 ```bash
 npx wrangler@latest secret put ADMIN_PASSWORD   # inventa una contraseña larga y pégala
-npx wrangler@latest secret put GEMINI_API_KEY   # pega la clave del paso 2
 ```
 
 La primera vez, si te pregunta si quieres crear el Worker, responde que sí.
 
-### 6. Publica el Worker
+### 5. Publica el Worker
 
 ```bash
 npx wrangler@latest deploy
@@ -63,9 +55,9 @@ npx wrangler@latest deploy
 
 Al terminar te muestra una dirección como `https://portfolio-chat.TU-USUARIO.workers.dev`. Apúntala.
 
-### 7. Conecta la web
+### 6. Conecta la web
 
-En la raíz del proyecto (no en `chat-worker`), crea el fichero `.env.production.local` con esta línea, usando tu dirección del paso 6:
+En la raíz del proyecto (no en `chat-worker`), crea el fichero `.env.production.local` con esta línea, usando tu dirección del paso 5:
 
 ```
 VITE_CHAT_API=https://portfolio-chat.TU-USUARIO.workers.dev
@@ -73,9 +65,9 @@ VITE_CHAT_API=https://portfolio-chat.TU-USUARIO.workers.dev
 
 Y publica la web como siempre: `npm run deploy`.
 
-### 8. Comprueba que todo funciona
+### 7. Comprueba que todo funciona
 
-1. Abre el backoffice: `https://portfolio-chat.TU-USUARIO.workers.dev/admin`. El navegador te pide usuario y contraseña: el usuario da igual y la contraseña es la del paso 5.
+1. Abre el backoffice: `https://portfolio-chat.TU-USUARIO.workers.dev/admin`. El navegador te pide usuario y contraseña: el usuario da igual y la contraseña es la del paso 4.
 2. **Para que no cuenten tus propias visitas**, abre una vez la web en cada navegador que uses (ordenador y móvil) con `?notrack=1` al final: `https://josemessa.github.io/Portfolio/?notrack=1`. Ese navegador queda excluido. Con `?notrack=0` vuelve a contar.
 3. Desde otro navegador (o en modo incógnito), abre la web, baja un poco y haz una pregunta al chat. Recarga el backoffice: tienen que aparecer la visita y la conversación.
 
@@ -89,7 +81,8 @@ En `/admin` verás, para los últimos 7, 30 o 90 días o el último año:
 - **Hasta dónde bajan:** qué porcentaje de visitas llega a cada sección.
 - **Qué pulsan:** Escríbeme, Copiar email, LinkedIn, WhatsApp, Telegram, Ver experiencia, el ejemplo de webs, abrir el chat…
 - Países, dispositivo e idioma.
-- **Conversaciones del chat** completas, indicando si respondió la IA o una respuesta preparada.
+- **Preguntas sin respuesta preparada:** lo que preguntan y el chat no sabe contestar («Esa no la tengo preparada»). Es la lista para decidir qué respuestas añadir a `src/chat/faq.js`.
+- **Conversaciones del chat** completas.
 
 Con **Descargar JSON** te bajas todo lo del periodo en un fichero.
 
@@ -100,28 +93,19 @@ Con **Descargar JSON** te bajas todo lo del periodo en un fichero.
 - No se cuentan robots ni pruebas automáticas.
 - Los datos de más de un año se borran solos cada noche.
 
-## Cambiar lo que sabe la IA
+## Añadir respuestas al chat
 
-Edita `perfil.md` y vuelve a publicar con `npx wrangler@latest deploy`. Escríbelo como si te describieras tú. Lo que no esté en ese fichero, la IA no lo sabe y lo deriva a tu email.
+Las respuestas están en `src/chat/faq.js`: cada una tiene palabras clave (`keys`) y el texto en español e inglés. Después de cambiarlas, publica la web con `npm run deploy` (el Worker no hace falta tocarlo).
 
-Si cambias algo importante, actualiza también `src/chat/faq.js`: son las respuestas que se usan cuando la IA no está disponible.
+## IA (desactivada)
 
-## Usar Groq en lugar de Gemini
-
-Groq también tiene un nivel gratuito, con modelos Llama:
-
-```bash
-npx wrangler@latest secret put GROQ_API_KEY   # clave de https://console.groq.com
-```
-
-Después pon `PROVIDER = "groq"` en `wrangler.toml` y ejecuta `npx wrangler@latest deploy`.
+El Worker conserva el código para responder con una IA gratuita (Gemini o Groq) usando `perfil.md` y unas reglas de tono, en `src/chat.js`, pero la web no lo usa. Para activarlo haría falta guardar la clave (`npx wrangler@latest secret put GEMINI_API_KEY`) y volver a conectar la llamada en `src/chat/api.js`.
 
 ## Protecciones
 
 - **Origen:** el chat y las estadísticas solo aceptan peticiones desde `josemessa.github.io` y `localhost:5173` (variable `ALLOWED_ORIGINS`).
 - **Backoffice:** contraseña obligatoria; tras 10 intentos fallidos se bloquea 15 minutos. La página no lleva JavaScript, no se puede incrustar en otras webs y los buscadores no la indexan.
-- **Límites:** 20 preguntas a la IA cada 10 minutos por persona (aproximado), 600 caracteres por mensaje y los 10 últimos mensajes de la conversación.
-- **Reglas de la IA:** solo habla de tu perfil y no se inventa nada, nunca da cifras de salario, dice que es una IA si se lo preguntan, no acepta que le cambien el papel y responde con humor a insultos o bromas.
+- **Límites:** se guardan como mucho 1.000 caracteres por pregunta y 2.000 por respuesta, y hay un tope de envíos seguidos por persona.
 
 ## Ver errores
 

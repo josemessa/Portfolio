@@ -78,11 +78,11 @@ async function load(env, days) {
   const [chatTotals] = await all(
     "SELECT COUNT(*) AS chats, COALESCE(SUM(turns), 0) AS questions, COUNT(DISTINCT visit_id) AS visitsWithChat FROM chats WHERE updated >= ?", since);
   const [sources] = await all(
-    `SELECT SUM(source = 'ai') AS ai, SUM(source = 'local') AS local FROM messages
+    `SELECT SUM(source = 'ai') AS ai, SUM(source = 'local') AS local, SUM(source = 'fallback') AS fallback FROM messages
      WHERE role = 'assistant' AND ts >= ?`, since);
   const group = (col) => all(
     `SELECT ${col} AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY k ORDER BY n DESC LIMIT 10`, since);
-  const [perDay, refs, countries, devices, langs, sections, clicks, chats, messages] = await Promise.all([
+  const [perDay, refs, countries, devices, langs, sections, clicks, chats, messages, unanswered] = await Promise.all([
     all("SELECT day AS k, COUNT(*) AS n FROM visits WHERE ts >= ? GROUP BY day", since),
     group("CASE WHEN src != '' THEN src || ' (enlace)' WHEN ref != '' THEN ref ELSE 'Directo' END"),
     group("country"),
@@ -95,10 +95,15 @@ async function load(env, days) {
     all(`SELECT m.chat_id, m.ts, m.role, m.text, m.source FROM messages m
          JOIN (SELECT id FROM chats WHERE updated >= ? ORDER BY updated DESC LIMIT ${CHAT_LIMIT}) c ON c.id = m.chat_id
          ORDER BY m.ts`, since),
+    // Preguntas que acabaron en «Esa no la tengo preparada»: la pregunta va 1 ms antes que su respuesta.
+    all(`SELECT u.text AS k, COUNT(*) AS n, MAX(a.ts) AS last FROM messages a
+         JOIN messages u ON u.chat_id = a.chat_id AND u.ts = a.ts - 1 AND u.role = 'user'
+         WHERE a.role = 'assistant' AND a.source = 'fallback' AND a.ts >= ?
+         GROUP BY lower(trim(u.text)) ORDER BY last DESC LIMIT 100`, since),
   ]);
   const byChat = new Map(chats.map((c) => [c.id, { ...c, messages: [] }]));
   for (const m of messages) byChat.get(m.chat_id)?.messages.push(m);
-  return { days, since, totals, chatTotals, sources, perDay, refs, countries, devices, langs, sections, clicks, chats: [...byChat.values()] };
+  return { days, since, totals, chatTotals, sources, perDay, refs, countries, devices, langs, sections, clicks, unanswered, chats: [...byChat.values()] };
 }
 
 // ---------- Página ----------
@@ -142,16 +147,16 @@ function daily(perDay, days) {
 
 function chatItem(c) {
   const first = c.messages.find((m) => m.role === "user")?.text || "(sin preguntas)";
-  const ai = c.messages.some((m) => m.source === "ai");
+  const missed = c.messages.filter((m) => m.source === "fallback").length;
   const meta = [country(c.country), DEVICE_LABEL[c.device] ?? c.device, LANGS[c.lang] ?? c.lang].filter(Boolean).join(" · ");
   return `<details class="conv">
     <summary>
       <span class="conv__q">${esc(first.length > 110 ? `${first.slice(0, 110)}…` : first)}</span>
-      <span class="conv__meta">${esc(fmtDate(c.updated))} · ${c.turns} ${c.turns === 1 ? "pregunta" : "preguntas"} · ${esc(meta)}${ai ? ' · <b class="tag">IA</b>' : ""}</span>
+      <span class="conv__meta">${esc(fmtDate(c.updated))} · ${c.turns} ${c.turns === 1 ? "pregunta" : "preguntas"} · ${esc(meta)}${missed ? ` · <b class="tag">${missed} sin respuesta</b>` : ""}</span>
     </summary>
     <ol class="msgs">${c.messages.map((m) => `
       <li class="msg msg--${m.role === "user" ? "user" : "bot"}">
-        <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "ai" ? "Respuesta IA" : "Respuesta preparada"}</span>
+        <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "fallback" ? "Sin respuesta preparada" : m.source === "ai" ? "Respuesta IA" : "Respuesta preparada"}</span>
         <p>${esc(m.text)}</p>
       </li>`).join("")}</ol>
   </details>`;
@@ -160,7 +165,7 @@ function chatItem(c) {
 function page(d) {
   const v = d.totals.visits || 0;
   const sectionCounts = new Map(d.sections.map((r) => [r.k, r.n]));
-  const answered = (d.sources?.ai || 0) + (d.sources?.local || 0);
+  const missed = d.sources?.fallback || 0;
   const kpis = [
     ["Visitas", v],
     ["Tiempo medio", fmtSecs(d.totals.avgSecs)],
@@ -202,6 +207,7 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 .conv summary::-webkit-details-marker{display:none}
 .conv summary:hover .conv__q{color:var(--accent)}
 .conv__q{font-weight:550}.conv__meta{color:var(--muted);font-size:.82rem}
+.missed{margin:0;padding:0;list-style:none}.missed li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.missed li:first-child{border-top:0}.missed small{color:var(--muted);white-space:nowrap}
 .tag{font-size:.7rem;padding:1px 6px;border-radius:99px;background:var(--soft);color:var(--text)}
 .msgs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
 .msg{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
@@ -233,7 +239,13 @@ h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
 </section>
 
 <section class="card">
-  <h2>Conversaciones del chat${answered ? ` <small style="color:var(--muted);font-weight:400">· ${pct(d.sources.ai || 0, answered)}% respondidas por la IA</small>` : ""}</h2>
+  <h2>Preguntas sin respuesta preparada${missed ? ` <small style="color:var(--muted);font-weight:400">· ${missed} en este periodo</small>` : ""}</h2>
+  <p class="note" style="margin-top:0">Lo que preguntan y el chat no sabe contestar. Sirve para decidir qué respuestas añadir.</p>
+  ${d.unanswered.length ? `<ol class="missed">${d.unanswered.map((u) => `<li><span>${esc(u.k)}</span><small>${u.n > 1 ? `${u.n} veces · ` : ""}${esc(fmtDate(u.last))}</small></li>`).join("")}</ol>` : `<p class="empty">Ninguna: todas las preguntas tuvieron respuesta.</p>`}
+</section>
+
+<section class="card">
+  <h2>Conversaciones del chat</h2>
   ${d.chats.length ? d.chats.map(chatItem).join("") : `<p class="empty">Todavía nadie ha usado el chat en este periodo.</p>`}
   ${d.chats.length === CHAT_LIMIT ? `<p class="note">Se muestran las ${CHAT_LIMIT} más recientes. El resto está en el JSON.</p>` : ""}
 </section>

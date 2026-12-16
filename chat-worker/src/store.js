@@ -98,7 +98,7 @@ export async function handleLog(request, env, headers) {
     env.DB.prepare("INSERT INTO messages (chat_id, ts, role, text, source) VALUES (?, ?, 'user', ?, NULL)")
       .bind(b.chat, now, q),
     env.DB.prepare("INSERT INTO messages (chat_id, ts, role, text, source) VALUES (?, ?, 'assistant', ?, ?)")
-      .bind(b.chat, now + 1, a, b.source === "ai" ? "ai" : "local"),
+      .bind(b.chat, now + 1, a, ["ai", "local", "fallback"].includes(b.source) ? b.source : "local"),
   ]);
   return json({ ok: true }, 200, headers);
 }

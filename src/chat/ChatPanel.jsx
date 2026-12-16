@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowCounterClockwise, PaperPlaneRight, X } from "@phosphor-icons/react";
 import photo from "../assets/Imagenes/foto-avatar.webp";
 import { contact } from "../content.js";
-import { ask, hasAI, logTurn, newChat, saving } from "./api.js";
+import { ask, logTurn, newChat, saving } from "./api.js";
 
 const MAX = 500; // caracteres por pregunta
 
@@ -73,7 +73,7 @@ export default function ChatPanel({ t, lang, open, onClose }) {
     if (field.current) field.current.style.height = "";
     setBusy(true);
     // Las respuestas locales son instantáneas: una pequeña pausa hace que se lea como un chat.
-    const [reply] = await Promise.all([ask(next, lang), new Promise((r) => setTimeout(r, hasAI ? 0 : 650))]);
+    const [reply] = await Promise.all([ask(next, lang), new Promise((r) => setTimeout(r, 650))]);
     setMessages((m) => [...m, { role: "assistant", text: reply.text }]);
     setBusy(false);
     logTurn(text, reply);

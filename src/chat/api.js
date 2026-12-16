@@ -1,14 +1,10 @@
-// Cómo responde el chat:
-// - Si hay Worker configurado (VITE_CHAT_API = URL del Worker de chat-worker/), le pregunta a la IA.
-// - Si no lo hay, o falla (sin cuota, sin red...), responde con las preguntas de faq.js.
-// Con Worker, cada pregunta y su respuesta se guardan para el backoffice (salvo con ?notrack=1).
+// Cómo responde el chat: siempre con las respuestas preparadas de faq.js (decisión de Jose:
+// sin IA, para que todo lo que diga sea suyo). Con Worker configurado (VITE_CHAT_API), cada
+// pregunta y su respuesta se guardan para el backoffice (salvo con ?notrack=1).
 
-import { API, sendToApi, tracking, visitId } from "../track.js";
-import { guessLang, localAnswer } from "./faq.js";
-const TIMEOUT = 20000;
-const HISTORY = 8; // mensajes previos que se envían como contexto
+import { sendToApi, tracking, visitId } from "../track.js";
+import { FALLBACK, guessLang, localAnswer } from "./faq.js";
 
-export const hasAI = Boolean(API);
 // Las conversaciones solo se guardan si hay Worker y no se ha desactivado el registro.
 export const saving = tracking;
 
@@ -34,33 +30,13 @@ export function logTurn(question, reply) {
   sendToApi("/log", { chat: chatId(), visit: visitId, lang: reply.lang, q: question, a: reply.text, source: reply.source });
 }
 
-// messages: [{ role: "user" | "assistant", text }]. Devuelve { text, source: "ai" | "local", lang }.
+// messages: [{ role: "user" | "assistant", text }]. Devuelve { text, source, lang }.
+// source: "local" si hay respuesta preparada, "fallback" si no (el backoffice las lista para añadir más).
 export async function ask(messages, lang) {
   const question = messages[messages.length - 1].text;
   // Responder en el idioma de la pregunta. Si es ambigua ("a otro pais??"), seguir en el
   // idioma de los mensajes anteriores del usuario y, si tampoco lo dicen, en el de la web.
   for (const m of messages) if (m.role === "user") lang = guessLang(m.text, lang);
-  if (!API) return { text: localAnswer(question, lang), source: "local", lang };
-
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
-  try {
-    const res = await fetch(`${API}/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        lang,
-        messages: messages.slice(-HISTORY).map(({ role, text }) => ({ role, content: text })),
-      }),
-      signal: ctrl.signal,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!data.reply) throw new Error("sin respuesta");
-    return { text: data.reply, source: "ai", lang };
-  } catch {
-    return { text: localAnswer(question, lang), source: "local", lang };
-  } finally {
-    clearTimeout(timer);
-  }
+  const text = localAnswer(question, lang);
+  return { text, source: text === FALLBACK[lang] ? "fallback" : "local", lang };
 }

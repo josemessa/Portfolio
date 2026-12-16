@@ -32,5 +32,5 @@ crons = ["30 3 * * *"]
 
 # Las claves NO van aquí: son secretos.
 #   npx wrangler secret put ADMIN_PASSWORD   contraseña del backoffice (/admin)
-#   npx wrangler secret put GEMINI_API_KEY
-#   npx wrangler secret put GROQ_API_KEY     (solo si usas Groq)
+#   (IA desactivada: la web contesta con sus respuestas preparadas. Solo si algún día se activa:
+#    npx wrangler secret put GEMINI_API_KEY  o  GROQ_API_KEY)
