@@ -1,6 +1,6 @@
 // Preguntas y respuestas del chat, en primera persona y SOLO con lo que ya cuenta la web.
-// Se usan cuando no hay IA configurada (o si falla) y sirven de base para el perfil de la IA
-// (docs/perfil.md). Lo que aún no está en la web se deriva al email: no se inventa.
+// El chat responde siempre con ellas: primero por palabras clave y, si no encuentra nada, una IA
+// elige cuál encaja (server/pick.js), sin redactar texto. Lo que aún no está aquí se deriva al email.
 //
 // keys: palabras o trozos de frase que disparan la respuesta (sin tildes, en minúsculas;
 // se comparan con la pregunta normalizada). Cuantas más coinciden, más puntúa.
@@ -207,9 +207,9 @@ export const FAQ = [
   },
   {
     id: "busco",
-    keys: ["que buscas", "que puesto", "tipo de puesto", "que tipo de trabajo", "que sector", "sector", "que te gusta mas", "que prefieres", "frontend o backend", "backend o frontend", "preferencia", "preferencias", "tipo de proyecto", "que proyectos te gustan", "proyectos te gustaria", "en que te gustaria trabajar", "what are you looking for", "what kind of role", "what role", "which industry", "industry", "do you prefer", "preference", "preferences", "kind of project", "type of project", "what projects would you like"],
-    es: "Lo que más disfruto es el frontend: el diseño de interfaces, los estilos y la experiencia de usuario. Aun así, no descartaría ninguna propuesta por el tipo de desarrollo ni por el sector; me adapto bien a cualquier ámbito.",
-    en: "What I enjoy most is frontend work: interface design, styling and user experience. Even so, I wouldn't rule out any offer because of the type of development or the industry; I adapt well to any field.",
+    keys: ["que buscas", "que estas buscando", "estas buscando", "que andas buscando", "que busca", "laboralmente", "a nivel laboral", "a nivel profesional", "profesionalmente", "que tipo de oferta", "que tipo de empleo", "que puesto", "tipo de puesto", "que tipo de trabajo", "que sector", "sector", "que te gusta mas", "que prefieres", "frontend o backend", "backend o frontend", "preferencia", "preferencias", "tipo de proyecto", "que proyectos te gustan", "proyectos te gustaria", "en que te gustaria trabajar", "what are you looking for", "what you are looking for", "what are you after", "professionally", "career-wise", "what kind of role", "what role", "which industry", "industry", "do you prefer", "preference", "preferences", "kind of project", "type of project", "what projects would you like"],
+    es: "Lo que más disfruto es el frontend: el diseño de interfaces, los estilos y la experiencia de usuario. Aun así, no descartaría ninguna propuesta por el tipo de desarrollo ni por el sector; me adapto bien a cualquier ámbito. Me interesa un contrato indefinido, aunque también estoy abierto a trabajos freelance.",
+    en: "What I enjoy most is frontend work: interface design, styling and user experience. Even so, I wouldn't rule out any offer because of the type of development or the industry; I adapt well to any field. I'm interested in a permanent contract, although I'm also open to freelance work.",
   },
   {
     id: "motivos",
@@ -237,7 +237,7 @@ export const FAQ = [
   },
   {
     id: "empresa",
-    keys: ["que buscas en una empresa", "en una empresa", "que valoras", "empresa ideal", "equipo ideal", "que esperas", "que te importa", "what do you look for in a company", "in a company", "ideal company", "what do you value", "what matters to you"],
+    keys: ["que buscas en una empresa", "en una empresa", "que valoras", "empresa ideal", "equipo ideal", "que esperas", "que te importa", "what do you look for in a company", "are you looking for in a company", "in a company", "ideal company", "what do you value", "what matters to you"],
     es: "Lo que más valoro es poder seguir aprendiendo, rodeado de un buen ambiente de trabajo. Me atraen los proyectos con impacto y de cierta envergadura, y también valoro mucho que la empresa facilite la conciliación familiar.",
     en: "What I value most is being able to keep learning, in a good working atmosphere. I'm drawn to impactful, large-scale projects, and I also value a company that supports work-life balance for families.",
   },
@@ -488,9 +488,16 @@ export function localAnswer(question, lang) {
     if (item.id === "experiencia" && /experiencia con|experience with/.test(q)) score *= 0.5; // pesa más el tema concreto
     if (score > bestScore) { best = item; bestScore = score; }
   });
-  const answer = best ? best[lang] : FALLBACK[lang];
-  // Algunas respuestas tienen variantes para no repetirse: se elige una al azar.
-  return Array.isArray(answer) ? answer[Math.floor(Math.random() * answer.length)] : answer;
+  return best ? pickVariant(best[lang]) : FALLBACK[lang];
+}
+
+// Algunas respuestas tienen variantes para no repetirse: se elige una al azar.
+const pickVariant = (answer) => (Array.isArray(answer) ? answer[Math.floor(Math.random() * answer.length)] : answer);
+
+// Respuesta preparada por su id (la que elige la IA en /api/pick); null si no existe.
+export function answerById(id, lang) {
+  const item = FAQ.find((f) => f.id === id);
+  return item ? pickVariant(item[lang]) : null;
 }
 
 // Idioma de la pregunta: un recruiter puede escribir en inglés aunque la web esté en español

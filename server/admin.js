@@ -166,7 +166,7 @@ function chatItem(c) {
     </summary>
     <ol class="msgs">${c.messages.map((m) => `
       <li class="msg msg--${m.role === "user" ? "user" : "bot"}">
-        <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "fallback" ? "Sin respuesta preparada" : m.source === "ai" ? "Respuesta IA" : "Respuesta preparada"}</span>
+        <span class="msg__who">${m.role === "user" ? "Visitante" : m.source === "fallback" ? "Sin respuesta preparada" : m.source === "ai" ? "Respuesta preparada · elegida por IA" : "Respuesta preparada"}</span>
         <p>${esc(m.text)}</p>
       </li>`).join("")}</ol>
   </details>`;

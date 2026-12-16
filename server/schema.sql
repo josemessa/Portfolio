@@ -42,6 +42,6 @@ CREATE TABLE IF NOT EXISTS messages (
   ts      BIGINT NOT NULL,
   role    TEXT NOT NULL,             -- user | assistant
   text    TEXT NOT NULL,
-  source  TEXT                       -- local | fallback (solo en las respuestas)
+  source  TEXT                       -- local | ai (elegida por IA) | fallback (solo en las respuestas)
 );
 CREATE INDEX IF NOT EXISTS messages_chat ON messages (chat_id, ts);
