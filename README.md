@@ -29,10 +29,12 @@ Visitas de la web y conversaciones del chat, en https://josemessa.dev/admin (usu
 
 Pestaña del backoffice (https://josemessa.dev/admin/linkedin) para publicar en LinkedIn posts escritos con IA, siempre revisados antes.
 
-- Cada lunes a las 9:00 (programación `linkedin-semanal`) la IA prepara un borrador con texto e imagen. También se puede pedir uno al momento, con un tema opcional.
+- Cada día laborable a las 9:00 (programación `linkedin-diario`) se revisa si toca: la IA prepara un borrador nuevo cuando han pasado 15 días desde el anterior y hay menos de 3 pendientes. También se puede pedir uno al momento, con tema y tipo opcionales.
+- Hay dos tipos y se van alternando: **Consejo** (algo práctico del oficio) y **Novedad o evento** (estilo blog, sobre una novedad o un evento importante del sector). Para las novedades la IA busca en internet (búsqueda `parallel_search` del AI Gateway, gratuita en modo rápido hasta el 31/01/2027) y el borrador muestra las fuentes para comprobarlas antes de publicar. Los dos tipos están escritos en primera persona, con la voz de Jose.
 - En el panel se puede editar el texto, pedir otra imagen, descartarlo o publicarlo. Nada se publica sin pulsar «Sí, publicar ahora».
+- Nunca se publica en fin de semana: lo que se aprueba en sábado o domingo queda programado para el lunes a las 9:00 y se puede cancelar desde el panel. Si ese día falla la publicación, el post vuelve a pendientes con el motivo.
 - Texto: `openai/gpt-5-mini`; imagen: `recraft/recraft-v2`, pasada a JPEG. Los dos entran en el plan gratuito de Vercel AI Gateway (unos 3 céntimos por borrador). Para cambiar de modelo: variables `LINKEDIN_TEXT_MODEL` y `LINKEDIN_IMAGE_MODEL`.
-- La IA solo sabe de Jose lo que ya cuenta la web (`server/writer.js`) y tiene prohibido inventarse experiencias, cifras o noticias.
+- La IA solo sabe de Jose lo que ya cuenta la web (`server/writer.js`) y tiene prohibido inventarse experiencias, cifras o noticias. Nunca habla de buscar trabajo ni de dejar Zoddak.
 - Código: `server/writer.js` (IA), `server/linkedin.js` (conexión y publicación), `server/admin-linkedin.js` (la página).
 
 Para conectar LinkedIn hace falta una app en https://www.linkedin.com/developers/apps:

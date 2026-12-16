@@ -58,7 +58,7 @@ CREATE INDEX IF NOT EXISTS messages_chat ON messages (chat_id, ts);
 CREATE TABLE IF NOT EXISTS linkedin_posts (
   id         BIGSERIAL PRIMARY KEY,
   created    BIGINT NOT NULL,
-  status     TEXT NOT NULL DEFAULT 'draft', -- draft | published
+  status     TEXT NOT NULL DEFAULT 'draft', -- draft | scheduled | published
   topic      TEXT NOT NULL DEFAULT '',      -- tema, para no repetirlo en las semanas siguientes
   text       TEXT NOT NULL,
   image      TEXT,                          -- imagen en base64 (JPEG)
@@ -78,3 +78,8 @@ CREATE TABLE IF NOT EXISTS settings (
   value   TEXT NOT NULL,
   updated BIGINT NOT NULL
 );
+-- Tipo de post (consejo | actualidad), fuentes de las noticias (JSON) y publicación programada
+-- (si se aprueba en fin de semana, se publica el lunes a las 9:00).
+ALTER TABLE linkedin_posts ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'consejo';
+ALTER TABLE linkedin_posts ADD COLUMN IF NOT EXISTS sources TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE linkedin_posts ADD COLUMN IF NOT EXISTS publish_at BIGINT;
