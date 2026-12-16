@@ -54,13 +54,22 @@ const SECURITY = {
 const hash = (v) => createHash("sha256").update(v).digest();
 const sameSecret = (a, b) => timingSafeEqual(hash(a), hash(b));
 
+// Usuario "josemessa" (se puede cambiar con la variable ADMIN_USER) y la contraseña de ADMIN_PASSWORD.
+const USER = process.env.ADMIN_USER || "josemessa";
+
 function authorized(request) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Basic ")) return false;
-  let pass = "";
-  try { pass = Buffer.from(auth.slice(6), "base64").toString("utf8").split(":").slice(1).join(":"); }
-  catch { return false; }
-  return pass.length > 0 && sameSecret(pass, process.env.ADMIN_PASSWORD);
+  let user = "", pass = "";
+  try {
+    const [u, ...rest] = Buffer.from(auth.slice(6), "base64").toString("utf8").split(":");
+    user = u;
+    pass = rest.join(":");
+  } catch { return false; }
+  // Se comparan los dos siempre, para no dar pistas de cuál de ellos falla.
+  const okUser = sameSecret(user, USER);
+  const okPass = pass.length > 0 && sameSecret(pass, process.env.ADMIN_PASSWORD);
+  return okUser && okPass;
 }
 
 const plain = (body, status, extra = {}) =>

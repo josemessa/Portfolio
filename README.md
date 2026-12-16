@@ -13,7 +13,7 @@ La web está en Vercel, en https://josemessa.dev (proyecto `portfolio` del equip
 
 ## Backoffice
 
-Visitas de la web y conversaciones del chat, en https://josemessa.dev/admin (pide contraseña).
+Visitas de la web y conversaciones del chat, en https://josemessa.dev/admin (usuario `josemessa` y contraseña).
 
 - `api/`: las rutas (`/api/track`, `/api/log`, el panel y la limpieza nocturna).
 - `server/`: la lógica compartida y `schema.sql`, las tablas de la base de datos (Neon Postgres).
