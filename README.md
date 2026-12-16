@@ -8,7 +8,8 @@ josemesamarin@gmail.com
 La web está en Vercel, en https://josemessa.dev (proyecto `portfolio` del equipo `messa8`).
 
 - `npm run dev`: la web en local (sin estadísticas).
-- `vercel deploy --prod`: publica la web y la API.
+- `npm run deploy` (o `vercel deploy --prod`): publica la web y la API.
+- La antigua dirección de GitHub Pages solo redirige a josemessa.dev (carpeta `github-pages/`, se publica con `npm run deploy:github`).
 - `npm run cv`: vuelve a generar los PDF del CV en `public/`. Hay que lanzarlo a mano cuando cambien los textos del CV, porque Vercel no tiene Chrome.
 
 ## Backoffice
