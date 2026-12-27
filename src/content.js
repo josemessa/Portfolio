@@ -73,7 +73,7 @@ export const content = {
       highlightsLabel: "Lo más destacado",
       highlights: [
         "IA dentro del producto: informes, valoraciones y un chatbot que maneja la plataforma.",
-        "Migración de CodeIgniter 3 a 4 sin parar el servicio.",
+        "Actualizaciones de servicios y stack tecnológico sin parar el servicio.",
         "CRM, MLS, portales inmobiliarios, pagos con Stripe y newsletters.",
       ],
       attitudesLabel: "Cómo soy",
@@ -118,7 +118,7 @@ export const content = {
         "Zoddak es una plataforma SaaS para agencias inmobiliarias de la Costa del Sol y la Costa Blanca. Estoy en el equipo desde el inicio del desarrollo de la plataforma y trabajo en todo el producto: backend, frontend, integraciones con terceros y datos.",
       stats: [
         { value: "Casi 3", label: "años en el producto, desde el día uno" },
-        { value: "1.200+", label: "commits desde la migración a CI4" },
+        { value: "1.200+", label: "commits en Zoddak" },
       ],
       visit: "Visitar zoddak.com",
       items: {
@@ -127,8 +127,8 @@ export const content = {
           body: "Informes y valoraciones de inmuebles generados con la API de OpenAI, y un chatbot avanzado que reúne las funciones más complejas de la plataforma y las pone al alcance de una simple conversación, también en móvil.",
         },
         migration: {
-          title: "Migración a CodeIgniter 4",
-          body: "Paso de la base heredada en CI3 a CI4 con una capa de compatibilidad, sin parar el servicio.",
+          title: "Actualizaciones sin parar el servicio",
+          body: "Migraciones y actualizaciones del stack tecnológico con una capa de compatibilidad, sin downtime.",
         },
         crm: {
           title: "CRM y MLS",
@@ -188,7 +188,7 @@ export const content = {
     stack: {
       title: "Con qué trabajo",
       groups: [
-        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "APIs REST", "Composer", "Node.js"] },
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "APIs REST", "Composer", "Node.js"] },
         { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML y CSS", "Bootstrap", "Leaflet"] },
         { name: "Datos e integraciones", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark", "Google Maps", "Catastro"] },
         { name: "Herramientas", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },
@@ -305,7 +305,7 @@ export const content = {
       highlightsLabel: "Highlights",
       highlights: [
         "AI inside the product: reports, valuations and a chatbot that runs the platform.",
-        "Migration from CodeIgniter 3 to 4 with no downtime.",
+        "Service and tech stack updates without downtime.",
         "CRM, MLS, real estate portals, Stripe payments and newsletters.",
       ],
       attitudesLabel: "What I'm like",
@@ -350,7 +350,7 @@ export const content = {
         "Zoddak is a SaaS platform for real estate agencies on the Costa del Sol and Costa Blanca. I've been on the team since development of the platform began, and I work across the whole product: backend, frontend, third-party integrations and data.",
       stats: [
         { value: "Almost 3", label: "years on the product, since day one" },
-        { value: "1,200+", label: "commits since the CI4 migration" },
+        { value: "1,200+", label: "commits on Zoddak" },
       ],
       visit: "Visit zoddak.com",
       items: {
@@ -359,8 +359,8 @@ export const content = {
           body: "Property reports and valuations generated with the OpenAI API, plus an advanced chatbot that brings the platform's most complex features within reach of a simple conversation, mobile included.",
         },
         migration: {
-          title: "Migration to CodeIgniter 4",
-          body: "Moved the legacy CI3 codebase to CI4 through a compatibility layer, without taking the service down.",
+          title: "Updates without downtime",
+          body: "Tech stack migrations and upgrades through a compatibility layer, without taking the service down.",
         },
         crm: {
           title: "CRM and MLS",
@@ -420,7 +420,7 @@ export const content = {
     stack: {
       title: "What I work with",
       groups: [
-        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "CodeIgniter 3", "REST APIs", "Composer", "Node.js"] },
+        { name: "Backend", items: ["PHP 8", "CodeIgniter 4", "REST APIs", "Composer", "Node.js"] },
         { name: "Frontend", items: ["JavaScript", "jQuery", "React", "HTML & CSS", "Bootstrap", "Leaflet"] },
         { name: "Data & integrations", items: ["MongoDB", "MySQL", "Redis", "OpenAI", "Stripe", "Postmark", "Google Maps", "Spanish Cadastre"] },
         { name: "Tools", items: ["Git", "Linux", "PHPUnit", "Vite", "Claude Code"] },

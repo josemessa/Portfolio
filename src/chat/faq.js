@@ -34,26 +34,26 @@ export const FAQ = [
   {
     id: "funciones",
     keys: ["que haces", "funciones", "responsabilidades", "dia a dia", "en que trabajas", "que has hecho", "logros", "what do you do", "responsibilities", "day to day", "achievements", "what have you built", "what did you build", "que construiste", "que has construido", "que has desarrollado"],
-    es: "Zoddak lo he construido desde sus inicios, y he trabajado en todas sus partes: IA integrada (informes, valoraciones y un chatbot avanzado con la API de OpenAI), la migración de CodeIgniter 3 a 4 sin parar el servicio, el CRM y el MLS, integraciones con portales inmobiliarios (publicación de inmuebles y captura de leads), pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
-    en: "I've built Zoddak from its very beginning, and I've worked on every part of it: built-in AI (reports, valuations and an advanced chatbot using the OpenAI API), the CodeIgniter 3 to 4 migration without downtime, the CRM and MLS, portal integrations (publishing listings and capturing leads), Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
+    es: "Zoddak lo he construido desde sus inicios, y he trabajado en todas sus partes: IA integrada (informes, valoraciones y un chatbot avanzado con la API de OpenAI), actualizaciones del stack sin parar el servicio, el CRM y el MLS, integraciones con portales inmobiliarios (publicación de inmuebles y captura de leads), pagos y suscripciones con Stripe, y emails, newsletters y PDFs con Postmark.",
+    en: "I've built Zoddak from its very beginning, and I've worked on every part of it: built-in AI (reports, valuations and an advanced chatbot using the OpenAI API), service and stack updates without downtime, the CRM and MLS, portal integrations (publishing listings and capturing leads), Stripe payments and plans, and email, newsletters and PDFs with Postmark.",
   },
   {
     id: "anos",
     keys: ["cuantos anos", "anos de experiencia", "desde cuando", "seniority", "senior", "junior", "how many years", "years of experience", "since when"],
-    es: "Soy full stack desde 2024, así que llevo casi tres años, todos en Zoddak y desde el primer día del producto. En ese tiempo he trabajado en todas las capas y llevo más de 1.200 commits solo desde la migración a CodeIgniter 4.",
-    en: "I've been a full stack developer since 2024, so almost three years, all of them at Zoddak and since the product's first day. In that time I've worked across every layer, with 1,200+ commits just since the migration to CodeIgniter 4.",
+    es: "Soy full stack desde 2024, así que llevo casi tres años, todos en Zoddak y desde el primer día del producto. En ese tiempo he trabajado en todas las capas y acumulo más de 1.200 commits en el producto.",
+    en: "I've been a full stack developer since 2024, so almost three years, all of them at Zoddak and since the product's first day. In that time I've worked across every layer, with 1,200+ commits on the product.",
   },
   {
     id: "stack",
     keys: ["stack", "tecnologias", "lenguajes", "herramientas", "con que trabajas", "tech", "technologies", "languages", "tools", "what do you work with"],
-    es: "En el trabajo, backend con PHP 8, CodeIgniter 4 y 3, APIs REST y Composer. Frontend con JavaScript, jQuery, React, HTML y CSS, Bootstrap y Leaflet. Datos con MongoDB, MySQL y Redis, e integraciones con OpenAI, Stripe y Postmark. Y en el día a día, Git, Linux, PHPUnit, Vite y Claude Code. En mis proyectos propios he trabajado sobre todo con React y Node.js.",
-    en: "At work, backend with PHP 8, CodeIgniter 4 and 3, REST APIs and Composer. Frontend with JavaScript, jQuery, React, HTML and CSS, Bootstrap and Leaflet. Data with MongoDB, MySQL and Redis, and integrations with OpenAI, Stripe and Postmark. Day to day: Git, Linux, PHPUnit, Vite and Claude Code. In my own projects I've mostly worked with React and Node.js.",
+    es: "En el trabajo, backend con PHP 8, CodeIgniter 4, APIs REST y Composer. Frontend con JavaScript, jQuery, React, HTML y CSS, Bootstrap y Leaflet. Datos con MongoDB, MySQL y Redis, e integraciones con OpenAI, Stripe y Postmark. Y en el día a día, Git, Linux, PHPUnit, Vite y Claude Code. En mis proyectos propios he trabajado sobre todo con React y Node.js.",
+    en: "At work, backend with PHP 8, CodeIgniter 4, REST APIs and Composer. Frontend with JavaScript, jQuery, React, HTML and CSS, Bootstrap and Leaflet. Data with MongoDB, MySQL and Redis, and integrations with OpenAI, Stripe and Postmark. Day to day: Git, Linux, PHPUnit, Vite and Claude Code. In my own projects I've mostly worked with React and Node.js.",
   },
   {
     id: "backend",
     keys: ["php", "codeigniter", "backend", "back end", "api rest", "laravel", "symfony"],
-    es: "El backend es donde más horas llevo: PHP 8 con CodeIgniter 4, APIs REST y Composer. Además migré la base heredada de CodeIgniter 3 a 4 con una capa de compatibilidad, sin parar el servicio. También he trabajado con Node.js en mi formación y en proyectos propios como EmbarcApp y Azoopta. Con Laravel o Symfony no he trabajado en producción, aunque el paso desde CodeIgniter es natural.",
-    en: "Backend is where I've spent the most hours: PHP 8 with CodeIgniter 4, REST APIs and Composer. I also migrated the legacy CodeIgniter 3 codebase to 4 through a compatibility layer, without downtime. I've also worked with Node.js in my training and in my own projects such as EmbarcApp and Azoopta. I haven't used Laravel or Symfony in production, though moving over from CodeIgniter is a natural step.",
+    es: "El backend es donde más horas llevo: PHP 8 con CodeIgniter 4, APIs REST y Composer. También he actualizado el stack tecnológico del producto con una capa de compatibilidad, sin parar el servicio. Y he trabajado con Node.js en mi formación y en proyectos propios como EmbarcApp y Azoopta. Con Laravel o Symfony no he trabajado en producción, aunque el salto es natural.",
+    en: "Backend is where I've spent the most hours: PHP 8 with CodeIgniter 4, REST APIs and Composer. I've also updated the product's tech stack through a compatibility layer, without downtime. I've worked with Node.js in my training and in my own projects such as EmbarcApp and Azoopta. I haven't used Laravel or Symfony in production, though the transition is a natural one.",
   },
   {
     id: "reactnode",
@@ -82,8 +82,8 @@ export const FAQ = [
   {
     id: "migracion",
     keys: ["migracion", "migrar", "legacy", "heredado", "ci3", "ci4", "refactor", "migration"],
-    es: "Migré la base heredada de Zoddak de CodeIgniter 3 a CodeIgniter 4 con una capa de compatibilidad, para poder hacerlo poco a poco y sin parar el servicio. Desde esa migración llevo más de 1.200 commits.",
-    en: "I migrated Zoddak's legacy codebase from CodeIgniter 3 to CodeIgniter 4 through a compatibility layer, so it could be done gradually and without downtime. I've made 1,200+ commits since that migration.",
+    es: "Actualicé el stack tecnológico de Zoddak con una capa de compatibilidad, para poder hacerlo poco a poco y sin parar el servicio. Desde entonces llevo más de 1.200 commits en el producto.",
+    en: "I updated Zoddak's tech stack through a compatibility layer, so it could be done gradually and without downtime. I've made 1,200+ commits on the product since then.",
   },
   {
     id: "webs",
@@ -118,8 +118,8 @@ export const FAQ = [
   {
     id: "testing",
     keys: ["test", "tests", "testing", "phpunit", "calidad", "quality", "tdd"],
-    es: "Escribo tests con PHPUnit en Zoddak. En una migración grande como la de CodeIgniter 3 a 4 sin parar el servicio, tener tests es lo que te deja dormir tranquilo.",
-    en: "I write tests with PHPUnit at Zoddak. On a big migration like CodeIgniter 3 to 4 without downtime, tests are what let you sleep at night.",
+    es: "Escribo tests con PHPUnit en Zoddak. En actualizaciones grandes del stack sin parar el servicio, tener tests es lo que te deja dormir tranquilo.",
+    en: "I write tests with PHPUnit at Zoddak. On big stack updates without downtime, tests are what let you sleep at night.",
   },
   {
     id: "retos",
